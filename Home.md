@@ -6,9 +6,9 @@ Our tutoring team is made up of developers from FI MUNI partner company InQool a
 
 As a main channel for communication we will use the FI MUNI discord server. You can also contact us via faculty emails, but there is a high chance that you will get your answers much quicker in the chat group.
 
-To join use this link: [](https://discord.gg/fXfJfxK)
+To join use this link: [discord.gg](https://discord.gg/fXfJfxK)
 
-After joining and accepting the general rules of this discord server, head over to #výběr-předmětů channel and by writing !subject add pv247 join our course chat. You can then find it in the PV2XX - PV250 section. All course teacher will have a PV247 role. Also it would be helpful (but not absolutely necessary) to use a nickname by which we can know which student you are.
+After joining and accepting the general rules of this discord server, head over to **#výběr-předmětů** channel and by writing `!subject add pv247` join our course chat. You can then find it in the **PV2XX - PV250** section. All course teachers will have a PV247 role. Also it would be helpful (but not absolutely necessary) to use a nickname by which we can know which student you are.
 
 ## Seminars
 
