@@ -43,4 +43,4 @@ For (almost) every lecture there will be a weekly assignment for you to do. You 
 
 Majority of points are awarded for the team project you will be working on near the end of the course. Before 8th lecture you should all have a team and a project topic selected and accepted. Contact us with you project ideas anytime and we will put together an appropriate scope for it. Projects will be presented during the last seminar.
 
-### [[Requirements|Projects]]
+### [[Instructions|Projects]]
