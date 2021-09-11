@@ -1,0 +1,1 @@
+![InQool](assets/IQ%20logo%20-%20zakladne%20-%20red.svg)
