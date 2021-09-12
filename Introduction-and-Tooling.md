@@ -53,7 +53,7 @@ Another feature of Github is draft pull requests. By creating a draft pull reque
 
 ### Actions
 
-Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger various events like new issue/PR, new comment, etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments one of which set's up the submission instructions and the second one runs the build and lint on submission.
+Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger various events like new issue/PR, new comment, etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments, one of which sets up the submission instructions and the second one runs the build and lint on submission.
 
 ## Node package manager
 
