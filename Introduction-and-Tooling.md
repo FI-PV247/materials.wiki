@@ -37,7 +37,7 @@ Discussion around which frontend framework to use keeps constantly evolving and 
 
 ## Github
 
-During this course, we will be using Github for distributing, submitting, and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open-source version control system that also powers many more services like Gitlab, Bitbucket, and others. The main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation, and much more.
+During this course, we will be using Github for distributing, submitting, and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open-source version control system that also powers many more services like Gitlab, Bitbucket, and others. The main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation, and much more. If you feel like you could use a refresh on how git is used you can check out [this multi-part course](https://dev.to/ifierygod/git-and-github-the-complete-guides-chapter-1-23cp) on `dev.to` and/or this [interactive github course](https://lab.github.com/githubtraining/introduction-to-github).
 
 ### Repositories
 
@@ -53,13 +53,14 @@ Another feature of Github is draft pull requests. By creating a draft pull reque
 
 ### Actions
 
-Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. On top of this, a user can also make code reviews, branch management, etc.
+Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger on various events like new issue/PR, new comment etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments one of which set's up the submission instructions and the second one runs the build and lint on submission.
 
 ## Node package manager
 
 Npm is the world’s largest software registry, similar to the NuGet in C# world. Open-source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that is relevant to the project. By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode, or running linter. Many packages also use custom attributes in `package.json` to save their settings.
 
 ### Example
+
 <details>
   <summary>Example of <b>package.json</b> from one of our projects</summary>
 
