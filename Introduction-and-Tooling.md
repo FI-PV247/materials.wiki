@@ -228,6 +228,10 @@ From version `npm@5.2.0` there is alongside **npm** also installed a binary call
 
 While npm provides public free package hosting, they also provide the CLI tool for working with the packages locally. Every project with `package.json` is also a publishable package that you can import into other projects. You can use `npm init` to create a minimal viable `package.json` by filling out few prompts. After that, you are ready to install dependencies and add scripts.
 
+### Yarn
+
+Yarn is an alternative to using npm as your package manager. Historically it was created because npm had many issues but nowadays the difference is not that big and it's more of a preferrence. In InQool we still preffer yarn and would suggest anyone to use it as well.
+
 ## Formatters and Linters
 
 While at first glance being really similar, formatters and linters both aim to fix different problems. Formatters mainly take care of indentation, new lines, and automatic wrapping, linters take care of various coding conventions and rules you want to follow, like handling of unused variables, usage of let/var etc. Generally linters just provide warning messages about broken rules, but many also have autofix actions which blur the line between linters and formatters even more.
