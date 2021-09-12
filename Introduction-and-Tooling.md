@@ -23,7 +23,7 @@ https://en.wikipedia.org/wiki/Front-end_web_development
 
 ## Frontend frameworks
 
-Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seems to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
+Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seem to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
 
 <p align="center">
   <img src="https://stateofx-images.netlify.app/captures/js2020/en-US/front_end_frameworks_section_streams.png" alt="Popularity of frontend frameworks according to usage" />
@@ -53,7 +53,7 @@ Another feature of Github is draft pull requests. By creating a draft pull reque
 
 ### Actions
 
-Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger on various events like new issue/PR, new comment etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments one of which set's up the submission instructions and the second one runs the build and lint on submission.
+Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger various events like new issue/PR, new comment, etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments one of which set's up the submission instructions and the second one runs the build and lint on submission.
 
 ## Node package manager
 
@@ -228,13 +228,13 @@ From version `npm@5.2.0` there is alongside **npm** also installed a binary call
 
 While npm provides public free package hosting, they also provide the CLI tool for working with the packages locally. Every project with `package.json` is also a publishable package that you can import into other projects. You can use `npm init` to create a minimal viable `package.json` by filling out few prompts. After that, you are ready to install dependencies and add scripts.
 
-## Formatters and linters
+## Formatters and Linters
 
 While at first glance being really similar, formatters and linters both aim to fix different problems. Formatters mainly take care of indentation, new lines, and automatic wrapping, linters take care of various coding conventions and rules you want to follow, like handling of unused variables, usage of let/var etc. Generally linters just provide warning messages about broken rules, but many also have autofix actions which blur the line between linters and formatters even more.
 
 ### Prettier
 
-Popular formatter for javascript, typescript, and many other file formats commonly used in web development like JSON, HTML and CSS (you can find the full list [here](https://prettier.io/docs/en/index.html) with an option to add a [plugin](https://prettier.io/docs/en/plugins.html) to support more file types). You can read up more about their philosophy and what exactly they aim to achieve on their website. For us, the most important part is that prettier builds on having as few options as possible to make it easy to start using and provide robust and consistent formatting.
+Popular formatter for javascript, typescript, and many other file formats commonly used in web development like JSON, HTML, and CSS (you can find the full list [here](https://prettier.io/docs/en/index.html) with an option to add a [plugin](https://prettier.io/docs/en/plugins.html) to support more file types). You can read up more about their philosophy and what exactly they aim to achieve on their website. For us, the most important part is that prettier builds on having as few options as possible to make it easy to start using and provide robust and consistent formatting.
 
 You can install it via npm and then create a `.prettierrc` file (or any other of [these options](https://prettier.io/docs/en/configuration.html)) and change [options](https://prettier.io/docs/en/options.html) you want.
 
