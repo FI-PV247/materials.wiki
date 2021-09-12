@@ -59,6 +59,7 @@ Actions make it easy to automate all software workflows with Continuous Integrat
 
 Npm is the world’s largest software registry, similar to the NuGet in C# world. Open-source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that is relevant to the project. By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode, or running linter. Many packages also use custom attributes in `package.json` to save their settings.
 
+### Example
 <details>
   <summary>Example of <b>package.json</b> from one of our projects</summary>
 
