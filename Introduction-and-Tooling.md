@@ -43,13 +43,13 @@ During this course we will be using Github for distributing, submitting and revi
 
 Repositories are usually used to represent a single project versioned in github. They can be personal owned by a user or owned by an organisation. They manage permissions, issues, pull requests, actions and many more. Your task assignments will belong to the organisation [FI-PV247](https://github.com/FI-PV247) which we created to all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organisation and a public repository containing the [materials](https://github.com/FI-PV247/materials).
 
-When creating new repository you need to choose an owner, optional description and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
+When creating a new repository you need to choose an owner, optional description and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
 
 ### Pull requests
 
-PR's (also called merge requests in other services) are a functionality that allows to join 2 branches with a common history into one. Usually repositories have set rules that require someone to review the PR before mergin it, or some automation tasks like tests or build to succeed. Also only select users may be allowed to merge the pull requests.
+PR's (also called merge requests in other services) are functionality that allows joining 2 branches with a common history into one. Usually, repositories have set rules that require someone to review the PR before merging it, or some automation tasks like tests or build to succeed. Also, only select users may be allowed to merge the pull requests.
 
-Another feature of Github are draft pull requests. By creating a draf pull request, you are telling others that this PR is not ready yet and is still in progress. This can be helpful by allowing other team members to see the progress and discuss it during the whole process.
+Another feature of Github is draft pull requests. By creating a draft pull request, you are telling others that this PR is not ready yet and is still in progress. This can be helpful by allowing other team members to see the progress and discuss it during the whole process.
 
 ### Actions
 
@@ -57,7 +57,7 @@ Actions make it easy to automate all software workflows with Continuous Integrat
 
 ## Node package manager
 
-Npm is the world’s largest software registry, similar to the NuGet in C# world. Open source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that are relevant to the project.By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode or running linter. Many packages also use custom attributes in `package.json` to save their settings.
+Npm is the world’s largest software registry, similar to the NuGet in C# world. Open-source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that is relevant to the project. By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode, or running linter. Many packages also use custom attributes in `package.json` to save their settings.
 
 <details>
   <summary>Example of <b>package.json</b> from one of our projects</summary>
@@ -216,7 +216,7 @@ Npm is the world’s largest software registry, similar to the NuGet in C# world
 
 </details>
 
-In the above example you can see the `scripts` section, which contains various usefull commands. You can run any of them by typing `npm <<script_name>>`. Then there are many `dependencies` and `devDependencies`. The difference is that `devDependencies` won't be included in your production build, so they are ideal for development tools like linters, storybook and typescript typings. Near the end there are te `eslintConfig` key which contains config for the `eslint` package and then `lint-staged` key which is used by package with the same name.
+In the above example, you can see the `scripts` section, which contains various useful commands. You can run any of them by typing `npm <<script_name>>`. Then there are many `dependencies` and `devDependencies`. The difference is that `devDependencies` won't be included in your production build, so they are ideal for development tools like linters, storybook and typescript typings. Near the end, there is `eslintConfig` key which contains config for the `eslint` package and then `lint-staged` key which is used by a package with the same name.
 
 ### Npx
 
@@ -228,7 +228,7 @@ While npm provides public free package hosting, they also provide the CLI tool f
 
 ## Formatters and linters
 
-While at first glance being really similar, formatters and linters both aim to fix different problems. Formatters mainly take care of indentation, new lines and automatic wrapping, linters take care of various coding conventions and rules you want to follow, like handling of unused variables, usage of let/var etc. Generally linters just provide warning messages about broken rules, but many also have autofix actions which blur the line between linters and formatters even more.
+While at first glance being really similar, formatters and linters both aim to fix different problems. Formatters mainly take care of indentation, new lines, and automatic wrapping, linters take care of various coding conventions and rules you want to follow, like handling of unused variables, usage of let/var etc. Generally linters just provide warning messages about broken rules, but many also have autofix actions which blur the line between linters and formatters even more.
 
 ### Prettier
 
@@ -242,7 +242,7 @@ ESlint is the most popular linting tool for javascript and typescript code. It i
 
 ### eslint-plugin-prettier
 
-Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organise your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. Ther is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's defautl formatter.
+Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organise your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. Ther is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's default formatter.
 
 If you want to use prettier and eslint together, it is recommended to add `eslint-plugin-prettier` and `eslint-config-prettier` to your eslint config so these two tools play along well. Last extenstion that combine the two is the [Prettier ESLint extension](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) that runs both prettier formatting and eslint fixes.
 
