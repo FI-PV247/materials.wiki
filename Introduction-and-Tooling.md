@@ -53,7 +53,7 @@ Another feature of Github are draft pull requests. By creating a draf pull reque
 
 ### Actions
 
-TODO
+Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. On top of this, a user can also make code reviews, branch management, etc.
 
 ## Node package manager
 
