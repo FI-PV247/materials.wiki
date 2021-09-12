@@ -4,7 +4,7 @@ For (almost) every lecture there will be a weekly assignment for you to do. You 
 
 To work on assignments you need to have a GitHub account. We will be using Github Classroom for distributing and submitting the assignments.
 
-> **IMPORTANT!** When accepting first assignment you need to authorize GitHub Classroom to access your account (you will be prompted when accepting first task). Then you need to select your UCO from the list of students so your GitHub account can be linked. If you don't see your UCO on the list or you somehow skip the step please contact us so we can link it manually.
+> **IMPORTANT!** When accepting first assignment you will be asked to authorize GitHub Classroom to access your account. You will also be asked to select your UCO from the list of students, so your GitHub account can be linked. If you don't see your UCO on the list or you somehow skip the step, please contact us so we can link it manually.
 
 Each assignment will have an invitation link that should look like this
 
