@@ -1,4 +1,4 @@
-Main target of the course it to teach basics of creating frontend applications using React framework and other related technologies. Halfway through the course, you should have enough knowledge to create your own simple React applications. To pass the course, you need to be able to create a functional intermediate single page application in a team, that communicates with some form of backend technology.
+The main target of the course is to teach the basics of creating frontend applications using React framework and other related technologies. Halfway through the course, you should have enough knowledge to create your own simple React applications. To pass the course, you need to be able to create a functional intermediate single page application in a team, that communicates with some form of backend technology.
 
 ## Topics
 
@@ -15,15 +15,15 @@ Main target of the course it to teach basics of creating frontend applications u
 
 ## Who is a Frontend developer?
 
-Front-end web development, also known as client-side development is the practice of producing HTML, CSS and JavaScript for a website or a Web Application so that a user can see and interact with them directly. The challenge associated with frontend development is that the tools and techniques used to create the frontend of a website change constantly, so the developer needs to be constantly aware of how the field is developing.
+Front-end web development, also known as client-side development is the practice of producing HTML, CSS, and JavaScript for a website or a Web Application so that a user can see and interact with them directly. The challenge associated with frontend development is that the tools and techniques used to create the frontend of a website change constantly, so the developer needs to be constantly aware of how the field is developing.
 
-The objective of designing a website is to ensure that users see the information in a format that is easy to read and relevant when they open up the website. This is further complicated by the fact that users now use a large variety of devices with varying screen sizes and resolutions thus forcing the designer to take into consideration these aspects when designing the site. They need to ensure that their site comes up correctly in different browsers (cross-browser), different operating systems (cross-platform) and different devices (cross-device), which requires careful planning on the side of the developer.
+The objective of designing a website is to ensure that users see the information in a format that is easy to read and relevant when they open up the website. This is further complicated by the fact that users now use a large variety of devices with varying screen sizes and resolutions thus forcing the designer to take into consideration these aspects when designing the site. They need to ensure that their site comes up correctly in different browsers (cross-browser), different operating systems (cross-platform), and different devices (cross-device), which requires careful planning on the side of the developer.
 
 https://en.wikipedia.org/wiki/Front-end_web_development
 
 ## Frontend frameworks
 
-Discussion around which frontend framework to use keeps constantly evlolving and changing but for the fast few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heared about React, and who tried it seems to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
+Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seems to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
 
 <p align="center">
   <img src="https://stateofx-images.netlify.app/captures/js2020/en-US/front_end_frameworks_section_streams.png" alt="Popularity of frontend frameworks according to usage" />
@@ -37,13 +37,13 @@ Discussion around which frontend framework to use keeps constantly evlolving and
 
 ## Github
 
-During this course we will be using Github for distributing, submitting and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open source version control system that also powers many more services like Gitlab, Bitbucket and others. Main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation and much more.
+During this course, we will be using Github for distributing, submitting, and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open-source version control system that also powers many more services like Gitlab, Bitbucket, and others. The main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation, and much more.
 
 ### Repositories
 
-Repositories are usually used to represent a single project versioned in github. They can be personal owned by a user or owned by an organisation. They manage permissions, issues, pull requests, actions and many more. Your task assignments will belong to the organisation [FI-PV247](https://github.com/FI-PV247) which we created to all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organisation and a public repository containing the [materials](https://github.com/FI-PV247/materials).
+Repositories are usually used to represent a single project versioned in GitHub. They can be personally owned by a user or owned by an organisation. They manage permissions, issues, pull requests, actions, and many more. Your task assignments will belong to the organisation [FI-PV247](https://github.com/FI-PV247) which we created for all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organisation and a public repository containing the [materials](https://github.com/FI-PV247/materials).
 
-When creating a new repository you need to choose an owner, optional description and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
+When creating a new repository you need to choose an owner, optional description, and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
 
 ### Pull requests
 
@@ -217,7 +217,7 @@ Npm is the world’s largest software registry, similar to the NuGet in C# world
 
 </details>
 
-In the above example, you can see the `scripts` section, which contains various useful commands. You can run any of them by typing `npm <<script_name>>`. Then there are many `dependencies` and `devDependencies`. The difference is that `devDependencies` won't be included in your production build, so they are ideal for development tools like linters, storybook and typescript typings. Near the end, there is `eslintConfig` key which contains config for the `eslint` package and then `lint-staged` key which is used by a package with the same name.
+In the above example, you can see the `scripts` section, which contains various useful commands. You can run any of them by typing `npm <<script_name>>`. Then there are many `dependencies` and `devDependencies`. The difference is that `devDependencies` won't be included in your production build, so they are ideal for development tools like linters, storybook, and typescript typings. Near the end, there is `eslintConfig` key which contains config for the `eslint` package, and then `lint-staged` key which is used by a package with the same name.
 
 ### Npx
 
@@ -233,19 +233,19 @@ While at first glance being really similar, formatters and linters both aim to f
 
 ### Prettier
 
-Popular formatter for javascript, typescript and many other file formats commonly used in web development like json, html and css (you can find the full list [here](https://prettier.io/docs/en/index.html) with an option to add a [plugin](https://prettier.io/docs/en/plugins.html) to support more file types). You can read up more about their philosophy and what exactly they aim to achieve on their website. For us, the most important part is that prettier builds on having as few options as possible to make it easy to start using and provide robust and consistent formatting.
+Popular formatter for javascript, typescript, and many other file formats commonly used in web development like JSON, HTML and CSS (you can find the full list [here](https://prettier.io/docs/en/index.html) with an option to add a [plugin](https://prettier.io/docs/en/plugins.html) to support more file types). You can read up more about their philosophy and what exactly they aim to achieve on their website. For us, the most important part is that prettier builds on having as few options as possible to make it easy to start using and provide robust and consistent formatting.
 
-You can install it via npm and then create a `.prettierrc` file (or any other of [these options](https://prettier.io/docs/en/configuration.html)) and cahnge [options](https://prettier.io/docs/en/options.html) you want.
+You can install it via npm and then create a `.prettierrc` file (or any other of [these options](https://prettier.io/docs/en/configuration.html)) and change [options](https://prettier.io/docs/en/options.html) you want.
 
-### ESlint
+### ESLint
 
-ESlint is the most popular linting tool for javascript and typescript code. It is higly configurable, there are many custom plugins that extend the functionality by providing custom rules and there are also many configs that you can use as is or extend them with your own preferred rules. You can find some interesting configs [here](https://github.com/dustinspecker/awesome-eslint#configs).
+ESLint is the most popular linting tool for javascript and typescript code. It is highly configurable, there are many custom plugins that extend the functionality by providing custom rules and there are also many configs that you can use as-is or extend them with your own preferred rules. You can find some interesting configs [here](https://github.com/dustinspecker/awesome-eslint#configs).
 
 ### eslint-plugin-prettier
 
 Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organise your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. Ther is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's default formatter.
 
-If you want to use prettier and eslint together, it is recommended to add `eslint-plugin-prettier` and `eslint-config-prettier` to your eslint config so these two tools play along well. Last extenstion that combine the two is the [Prettier ESLint extension](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) that runs both prettier formatting and eslint fixes.
+If you want to use prettier and eslint together, it is recommended to add `eslint-plugin-prettier` and `eslint-config-prettier` to your eslint config so these two tools play along well. The last extension that combines the two is the [Prettier ESLint extension](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) that runs both prettier formatting and eslint fixes.
 
 In your assignments, one of the requirements for successful submission will be a zero warning eslint output of your code.
 
@@ -253,6 +253,6 @@ In your assignments, one of the requirements for successful submission will be a
 
 In order to become efficient and understand what may be wrong in your code, it is essential you get to know the developer tools of your browser. We will be mainly using Chrome, so if you want to use another browser there may be some issues we won’t have an answer to.
 The developer tools are usually accessed by pressing F12 and contain multiple tabs of which for the start, most interesting to you will be **Elements** (Inspector in Firefox) and **Network** and later React’s **Components** and **Profiler** tabs (from [official extension](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)).
-Then there is the very helpful **inspect** button (_Ctrl + Shift + C_) that allows you to quickly find an element in a document (same for inspect button in React Components tab that picks React components).
-By pressing **Esc** you can toggle the split-screen JS **Console** window (which will eventually contain your console.logs for debugging purposes). Here you can see the log of your application, access global variables or try out some smaller JS snippets.
+Then there is the very helpful **inspect** button (_Ctrl + Shift + C_) that allows you to quickly find an element in a document (same for inspecting button in React Components tab that picks React components).
+By pressing **Esc** you can toggle the split-screen JS **Console** window (which will eventually contain your console.logs for debugging purposes). Here you can see the log of your application, access global variables, or try out some smaller JS snippets.
 You should definitely explore these tools on your own and get familiar with them because you will be looking at them a lot.
