@@ -241,6 +241,8 @@ You can install it via npm and then create a `.prettierrc` file (or any other of
 
 ESLint is the most popular linting tool for javascript and typescript code. It is highly configurable, there are many custom plugins that extend the functionality by providing custom rules and there are also many configs that you can use as-is or extend them with your own preferred rules. You can find some interesting configs [here](https://github.com/dustinspecker/awesome-eslint#configs).
 
+Similar to Prettier, you can install it via npm and after setting it up, you will have a `.eslintrc` file in your directory, which you can then configure as desired.
+
 ### eslint-plugin-prettier
 
 Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organise your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. Ther is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's default formatter.
