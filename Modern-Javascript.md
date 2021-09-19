@@ -346,7 +346,7 @@ console.log(goo?.a?.b ?? 42); // 0
 
 ### Functional approach
 
-Lately, functional programming inspired patterns are finding their way into traditionally imperative languages. JavaScript is no different and it provides many functions that allow you to write functional-like code. before you decide to use these functions there are few thing to keep in mind:
+Lately, functional programming inspired patterns are finding their way into traditionally imperative languages. JavaScript is no different and it provides many functions that allow you to write functional-like code. Before you decide to use these functions there are few thing to keep in mind:
 
 **Pros**
 
