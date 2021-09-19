@@ -113,7 +113,7 @@ Keyword `const` marks variable as constant (mind-blowing, I know) - it must be a
 const a = 10;
 
 try {
-  a = 20; // ends with: Uncaught SyntaxError: Identifier 'a' has already been declared
+  a = 20; // Uncaught SyntaxError: Identifier 'a' has already been declared
 } catch (e) {
   console.error(e);
 }
@@ -157,12 +157,12 @@ It's a more modern variant to useing `function`. Main difference is thath arrow 
      return 10;
    }
 
-   // basic variant
+   // With return statement
    const getNumber = () => {
      return 10;
    };
 
-   // short variant
+   // Inline variant
    const getNumber = () => 10;
    ```
 
@@ -236,8 +236,8 @@ This new syntax allows you to _spread_ values of arrays and objects in places th
    const obj1 = { foo: 'bar', x: 1 };
    const obj2 = { foo: 'baz', y: 2 };
 
-   const clonedObj = { ...obj1 }; // Object { foo: "bar", x: 1 }
-   const mergedObj = { ...obj1, ...obj2 }; // Object { foo: "baz", x: 1, y: 2 }
+   const clonedObj = { ...obj1 }; // { foo: "bar", x: 1 }
+   const mergedObj = { ...obj1, ...obj2 }; // { foo: "baz", x: 1, y: 2 }
    ```
 
 ### Destructuring
@@ -282,7 +282,7 @@ The destructuring assignment syntax is an expression that makes it possible to u
    } = getObject();
 
    console.log(a); // 10
-   // b is not defined
+   // `b` is not defined
    console.log(c); // 20
    ```
 
@@ -300,7 +300,7 @@ The destructuring assignment syntax is an expression that makes it possible to u
      ...rest
    } = getObject();
 
-   // arr is not defined
+   // `arr` is not defined
    console.log(head); // 0
    console.log(tail); // [1, 2]
    console.log(rest); // { b: 3, c: 4 }
