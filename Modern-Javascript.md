@@ -397,7 +397,7 @@ const response = {
    console.log(smallEntries); // [{ name: 'foo', size: 2 }, { name: 'bar', size: 8 }]
    ```
 
-1. [some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) - returns true if **any of** the items return true for given condition
+1. [some](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some) - returns true if **any of** the items return true for given condition
 
    ```ts
    // Check if there is a large item
