@@ -1,6 +1,6 @@
 ## Running JavaScript
 
-JavaSrcipt is a scripting language, which means it is not compiled but rather interpreted. That means that it is fed to a interpreter does a just in time compilation and runs it immediately. Compared to compiled languages, their source code needs to be compiled beforehand into a binary executable (or library `.dll`) which then runs independently from the compiler. Therefore to run JavaScript we need an interpreter which for common user is a browser or for local or server development is a Node.js environment.
+JavaSrcipt is a scripting language, which means it is not compiled but rather interpreted. In order to be executed it must be fed to a interpreter which then does a just in time compilation and runs it. Compared to compiled languages, their source code needs to be compiled beforehand into a binary executable (or library `.dll`) which then runs independently from the compiler. Therefore to run JavaScript we need an interpreter which for common user is a browser or for local or server development is a Node.js environment.
 
 ### Node.js
 
