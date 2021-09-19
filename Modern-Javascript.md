@@ -306,7 +306,7 @@ The destructuring assignment syntax is an expression that makes it possible to u
    console.log(rest); // { b: 3, c: 4 }
    ```
 
-### Optional chaining
+### Optional chaining `?.`
 
 This operator allows you to safely try to access nested properties of objects that are possibly undefined, without the need to manually write all the checks. For more information please read the [documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining).
 
@@ -327,7 +327,7 @@ console.log(foo?.a?.b); // undefined
 console.log(goo?.a?.b); // 1
 ```
 
-### Nullish coalescing
+### Nullish coalescing `??`
 
 This operator works great together with the optional chaining operator. It replaces previously used || operator which achieved a similar goal but was less safe to use because of false negatives when using falsy values (0, empty string, etc.). For more information please read documentation.
 
