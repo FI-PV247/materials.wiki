@@ -1,28 +1,28 @@
 ## Running JavaScript
 
-JavaSrcipt is a scripting language, which means it is not compiled but rather interpreted. In order to be executed it must be fed to a interpreter which then does a just in time compilation and runs it. Compared to compiled languages, their source code needs to be compiled beforehand into a binary executable (or library `.dll`) which then runs independently from the compiler. Therefore to run JavaScript we need an interpreter which for common user is a browser or for local or server development is a Node.js environment.
+JavaScript is a scripting language, which means it is not compiled but rather interpreted. In order to be executed, it must be fed to an interpreter which then does a just-in-time compilation and runs it. Compared to compiled languages, their source code needs to be compiled beforehand into a binary executable (or library `.dll`) which then runs independently from the compiler. Therefore to run JavaScript we need an interpreter which for the common user is a browser or for local or server development is a Node.js environment.
 
 ### Node.js
 
-Node.js is a javascript environment able to run JavaScript code outside of a web browser. It is based on the Chrome V8 JavaScript engine.
+Node.js is a JavaScript environment able to run JavaScript code outside of a web browser. It is based on the Chrome V8 JavaScript engine.
 
 ### V8 engine?
 
-V8 is an open-source high performance JavaScript WebAssembly engine, written in C++. It is used in Chrome web browser or Node.js, among others. It implements ECMAScript (explanation next) and WebAssembly, runs on every popular OS like Windows 7 and higher, macOS 10.12+, and Linux systems that use x64, IA-32, ARM, or MIPS processors ([further reading](https://v8.dev/)).
+V8 is an open-source high-performance JavaScript WebAssembly engine, written in C++. It is used in Chrome web browser or Node.js, among others. It implements ECMAScript (explanation next) and WebAssembly, runs on every popular OS like Windows 7 and higher, macOS 10.12+, and Linux systems that use x64, IA-32, ARM, or MIPS processors ([further reading](https://v8.dev/)).
 
 ## Writing JavaScript
 
-React is a Javascript framework for development of web applications. So just from that we know there is a relation between them. To further separate what each is used for we may ask another question “What frontend applications do?”.
+React is a Javascript framework for the development of web applications. So just from that, we know there is a relation between them. To further separate what each is used for we may ask another question “What do frontend applications do?”.
 
-We need to display some information to users and for that, React or other user interface framework are used. It supplies many useful features such as virtual DOM, that speed up development and allow better programmer experience than writing plain JavaScript. It then results in plain HTML + CSS + JS files that a browser can interpret.
+We need to display some information to users and for that, React or other user interface frameworks are used. It supplies many useful features such as virtual DOM, that speed up development and allow better programmer experience than writing plain JavaScript. It then results in plain HTML + CSS + JS files that a browser can interpret.
 
-Information, in most cases, is represented by data that needs to be transformed and retrieved from source (backend server). Since React is a user interface framework, rest of the application logic is handled via normal JavaScript.
+Information, in most cases, is represented by data that needs to be transformed and retrieved from the source (backend server). Since React is a user interface framework, the rest of the application logic is handled via normal JavaScript.
 
 ### Modern JavaScript
 
-In this section, it is assumed you have some basic knowledge of JavaScript. The most common constructs will be described and shown on examples. Also there will be explained the difference between the older version, ECMAScript 5 (everyone who creates at least basic HTML page, meets this standard) and newer version, ES6, which comes with some news and syntactic changes. At this moment, a frontend developer can not exist without knowledge of this standard.
+In this section, it is assumed you have some basic knowledge of JavaScript. The most common constructs will be described and shown on examples. Also, there will be explained the difference between the older version, ECMAScript 5 (everyone who creates at least a basic HTML page, meets this standard), and the newer version, ES6, which comes with some news and syntactic changes. At this moment, a frontend developer can not exist without knowledge of this standard.
 
-There are of course a lot more differences between ES5 and ES6 than described in the lesson, but online sources are available and I hope a frontend developer can find the right information by him/herself :)
+There are of course a lot more differences between ES5 and ES6 than described in the lesson, but online sources are available and we hope a frontend developer can find the right information by him/herself :)
 
 ### Data types (Value vs. Reference)
 
@@ -32,13 +32,13 @@ In JavaScript data types are split into these three types:
 - **Structural Types** - object (Object, Array, Map, Set, WeakMap, WeakSet), function
 - **Structural Root Primitive** - null
 
-Just like in many other languages there is a difference between primitives and structural types in the way they are stored. Each non primitive type is stored as a reference pointing to memory on the heap. This means that you can get unexpected side effects such as modifying seemingly unrelated values through it's reference.
+Just like in many other languages there is a difference between primitives and structural types in the way they are stored. Each nonprimitive type is stored as a reference pointing to memory on the heap. This means that you can get unexpected side effects such as modifying seemingly unrelated values through its reference.
 
 Why this is important to keep in mind especially in React is because of the way it checks for updates in props of components. React uses shallow comparison which means that by passing objects (and functions) as props, while containing the same values, their references can differ, which can trigger unnecessary change (more on that later).
 
 ### Falsy and Truthy values
 
-When using any value type as a boolean JavaScript uses _coercion_ to decide whether the result is considered `true` or `false`. _Truthiness_ or _falseness_ of an expression therefore means whether the expression is considered `true` or `false` in this context.
+When using any value type as a boolean JavaScript uses _coercion_ to decide whether the result is considered `true` or `false`. _Truthiness_ or _falseness_ of an expression, therefore, means whether the expression is considered `true` or `false` in this context.
 
 | Value       | Meaning                                                                         |
 | ----------- | ------------------------------------------------------------------------------- |
@@ -65,7 +65,7 @@ checkDefined(0); // false because of 0 being falsy
 
 ### Template literals `` `${}` ``
 
-Also known as template strings. Based on usage of back-tick (`` ` ` ``) compared to classic single/double ticks (`' '`/`" "`). Text between brackets is managed like a classic string, but sequence of characters `${}` is replaced by expression inside (ex. variable, logic operation).
+Also known as template strings. Based on usage of back-tick (`` ` ` ``) compared to classic single/double ticks (`' '`/`" "`). Text between brackets is managed like a classic string, but the sequence of characters `${}` is replaced by the expression inside (ex. variable, logic operation).
 
 ```ts
 var name = 'Slim';
@@ -148,7 +148,7 @@ console.log(aLet); // undefined
 
 ### Arrow function `() => x`
 
-It's a more modern variant to useing `function`. Main difference is thath arrow functions don't have `this` context which is present if you are writing classic funciton.
+It's a more modern variant to using `function`. Main difference is that the arrow functions don't have `this` context which is present if you are writing a classic function.
 
 1. Arrow function returning a number
 
@@ -216,7 +216,7 @@ This new syntax allows you to _spread_ values of arrays and objects in places th
    const value = sum(...array);
    console.log(value); // 6
 
-   // Bonus question: How to create a sum function for N values using spread operator?
+   // Bonus question: How to create a sum function for N values using a spread operator?
    const sumN = (a, ...rest) => (rest.length > 0 ? a + sumN(...rest) : a);
    ```
 
@@ -346,12 +346,12 @@ console.log(goo?.a?.b ?? 42); // 0
 
 ### Functional approach
 
-Lately, functional programming inspired patterns are finding their way into traditionally imperative languages. JavaScript is no different and it provides many functions that allow you to write functional-like code. Before you decide to use these functions there are few thing to keep in mind:
+Lately, functional programming-inspired patterns are finding their way into traditionally imperative languages. JavaScript is no different and it provides many functions that allow you to write functional-like code. Before you decide to use these functions there are few thing to keep in mind:
 
 **Pros**
 
 - cleaner and shorter code
-- named functions better discribe functionality
+- named functions better describe the functionality
 - no side effects ([immutability](https://www.geeksforgeeks.org/why-is-immutability-so-important-in-javascript/))
 
 **Cons**
@@ -373,7 +373,7 @@ const response = {
 };
 ```
 
-1. [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) - applies given funtion on each element and replaces it with the returned value
+1. [map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) - applies given function on each element and replaces it with the returned value
 
    ```ts
    // Transform data from response for easier use
@@ -381,7 +381,7 @@ const response = {
    console.log(names); // [{ name: 'foo', size: 2 }, { name: 'goo', size: 14 }, { name: 'bar', size: 8 }]
    ```
 
-1. [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) - joins items in array with a given separator, returning singel string
+1. [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) - joins items in array with a given separator, returning a single string
 
    ```ts
    // Get comma-separated list of names
@@ -413,7 +413,7 @@ const response = {
    console.log(allLarge); // false
    ```
 
-   > `every` stops iterating over the values as soon as first falsy value is returned, therefore it doesn't have to run the provided function against all elements. `some` on the other hand stops iterating as soon as first truthy value is returned. You can use this to optimise your code.
+   > `every` stops iterating over the values as soon as the first falsy value is returned, therefore it doesn't have to run the provided function against all elements. `some` on the other hand stops iterating as soon as the first truthy value is returned. You can use this to optimize your code.
 
 1. [reduce](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce) - accepts initial value and then iterates over all elements, providing previous value and current item and uses returned value as the new previous value for next iteration
 
