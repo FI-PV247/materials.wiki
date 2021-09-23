@@ -12,7 +12,7 @@ V8 is an open-source high-performance JavaScript WebAssembly engine, written in 
 
 ## Writing JavaScript
 
-React is a Javascript framework for the development of web applications. So just from that, we know there is a relation between them. To further separate what each is used for we may ask another question “What do frontend applications do?”.
+React is a Javascript framework for the development of web applications. So just from that, we know there is a relation between them. To further separate what each is used for we may ask another question "What do frontend applications do?".
 
 We need to display some information to users and for that, React or other user interface frameworks are used. It supplies many useful features such as virtual DOM, that speed up development and allow better programmer experience than writing plain JavaScript. It then results in plain HTML + CSS + JS files that a browser can interpret.
 

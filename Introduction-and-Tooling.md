@@ -25,15 +25,12 @@ https://en.wikipedia.org/wiki/Front-end_web_development
 
 Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seem to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
 
-<p align="center">
-  <img src="https://stateofx-images.netlify.app/captures/js2020/en-US/front_end_frameworks_section_streams.png" alt="Popularity of frontend frameworks according to usage" />
-</p>
+<center>
 
-<p align="center">
-  Source: <em>
-    <a href="https://2020.stateofjs.com/en-US/technologies/front-end-frameworks/#front_end_frameworks_experience_ranking">stateofjs.com</a>
-    </em>
-</p>
+![Popularity of frontend frameworks according to usage](https://stateofx-images.netlify.app/captures/js2020/en-US/front_end_frameworks_section_streams.png)
+Source: [_stateofjs.com_](https://2020.stateofjs.com/en-US/technologies/front-end-frameworks/#front_end_frameworks_experience_ranking)
+
+</center>
 
 ## Github
 
@@ -57,7 +54,7 @@ Actions make it easy to automate all software workflows with Continuous Integrat
 
 ## Node package manager
 
-Npm is the world’s largest software registry, similar to the NuGet in C# world. Open-source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that is relevant to the project. By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode, or running linter. Many packages also use custom attributes in `package.json` to save their settings.
+Npm is the world's largest software registry, similar to the NuGet in C# world. Open-source developers from all around the world use npm to share and use packages, and many organizations use npm to manage their private development as well. The `package.json` file is a key element that serves as a manifest of an application. It contains various metadata that is relevant to the project. By creating a `package.json` file in your project, you get access to dependency management which allows you to easily install dependencies. You also get access to `scripts` section where you can put commands you need to run from CLI like building your app, running it in dev mode, or running linter. Many packages also use custom attributes in `package.json` to save their settings.
 
 ### Example
 
@@ -258,8 +255,8 @@ In your assignments, one of the requirements for successful submission will be a
 
 ## Developer tools
 
-In order to become efficient and understand what may be wrong in your code, it is essential you get to know the developer tools of your browser. We will be mainly using Chrome, so if you want to use another browser there may be some issues we won’t have an answer to.
-The developer tools are usually accessed by pressing F12 and contain multiple tabs of which for the start, most interesting to you will be **Elements** (Inspector in Firefox) and **Network** and later React’s **Components** and **Profiler** tabs (from [official extension](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)).
+In order to become efficient and understand what may be wrong in your code, it is essential you get to know the developer tools of your browser. We will be mainly using Chrome, so if you want to use another browser there may be some issues we won't have an answer to.
+The developer tools are usually accessed by pressing F12 and contain multiple tabs of which for the start, most interesting to you will be **Elements** (Inspector in Firefox) and **Network** and later React's **Components** and **Profiler** tabs (from [official extension](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en)).
 Then there is the very helpful **inspect** button (_Ctrl + Shift + C_) that allows you to quickly find an element in a document (same for inspecting button in React Components tab that picks React components).
 By pressing **Esc** you can toggle the split-screen JS **Console** window (which will eventually contain your console.logs for debugging purposes). Here you can see the log of your application, access global variables, or try out some smaller JS snippets.
 You should definitely explore these tools on your own and get familiar with them because you will be looking at them a lot.
