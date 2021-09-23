@@ -1,4 +1,4 @@
-## [[Organisation|Home]]
+## [[Organization|Home]]
 
 - [[Assignments]]
 - [[Projects]]

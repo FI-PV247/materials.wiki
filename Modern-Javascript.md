@@ -32,7 +32,7 @@ In JavaScript data types are split into these three types:
 - **Structural Types** - object (Object, Array, Map, Set, WeakMap, WeakSet), function
 - **Structural Root Primitive** - null
 
-Just like in many other languages there is a difference between primitives and structural types in the way they are stored. Each nonprimitive type is stored as a reference pointing to memory on the heap. This means that you can get unexpected side effects such as modifying seemingly unrelated values through its reference.
+Just like in many other languages there is a difference between primitives and structural types in the way they are stored. Each non-primitive type is stored as a reference pointing to memory on the heap. This means that you can get unexpected side effects such as modifying seemingly unrelated values through its reference.
 
 Why this is important to keep in mind especially in React is because of the way it checks for updates in props of components. React uses shallow comparison which means that by passing objects (and functions) as props, while containing the same values, their references can differ, which can trigger unnecessary change (more on that later).
 

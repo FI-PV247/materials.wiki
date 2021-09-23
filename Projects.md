@@ -1,6 +1,5 @@
-
-
 ## Organization info
+
 Size of teams: 2-3 members
 Doc with all project included their links to the repo/deployment
 https://docs.google.com/spreadsheets/u/1/d/12OmtYh9LHmDwzoJIqBEBKEf3-hxDJi5uQaZQDo5E8eM/edit

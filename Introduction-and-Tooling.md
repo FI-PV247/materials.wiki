@@ -41,7 +41,7 @@ During this course, we will be using Github for distributing, submitting, and re
 
 ### Repositories
 
-Repositories are usually used to represent a single project versioned in GitHub. They can be personally owned by a user or owned by an organisation. They manage permissions, issues, pull requests, actions, and many more. Your task assignments will belong to the organisation [FI-PV247](https://github.com/FI-PV247) which we created for all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organisation and a public repository containing the [materials](https://github.com/FI-PV247/materials).
+Repositories are usually used to represent a single project versioned in GitHub. They can be personally owned by a user or owned by an organization. They manage permissions, issues, pull requests, actions, and many more. Your task assignments will belong to the organization [FI-PV247](https://github.com/FI-PV247) which we created for all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organization and a public repository containing the [materials](https://github.com/FI-PV247/materials).
 
 When creating a new repository you need to choose an owner, optional description, and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
 
@@ -230,7 +230,7 @@ While npm provides public free package hosting, they also provide the CLI tool f
 
 ### Yarn
 
-Yarn is an alternative to using npm as your package manager. Historically it was created because npm had many issues but nowadays the difference is not that big and it's more of a preferrence. In InQool we still preffer yarn and would suggest anyone to use it as well.
+Yarn is an alternative to using npm as your package manager. Historically it was created because npm had many issues but nowadays the difference is not that big and it's more of a preference. In InQool we still prefer yarn and would suggest anyone to use it as well.
 
 ## Formatters and Linters
 
@@ -250,7 +250,7 @@ Similar to Prettier, you can install it via npm and after setting it up, you wil
 
 ### eslint-plugin-prettier
 
-Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organise your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. Ther is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's default formatter.
+Correctly setting up your formatter and linter rules is important and will save you a lot of time in the future. When coding you don't want to be wasting time by thinking about how to indent your code or how to organize your imports. [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS code is especially useful since it can show linter hints and warning directly in your code. There is also a [Prettier extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) which allows you to format files with prettier instead of vs code's default formatter.
 
 If you want to use prettier and eslint together, it is recommended to add `eslint-plugin-prettier` and `eslint-config-prettier` to your eslint config so these two tools play along well. The last extension that combines the two is the [Prettier ESLint extension](https://marketplace.visualstudio.com/items?itemName=rvest.vs-code-prettier-eslint) that runs both prettier formatting and eslint fixes.
 

@@ -23,13 +23,14 @@ Course attendance is mandatory. Each student is allowed to have:
 
 ## Evaluation
 
-Students collect points for these activities: 
+Students collect points for these activities:
 
 - Up to 20 points from tasks (10 x task for each week)
-- Up to 30 points from a team project 
+- Up to 30 points from a team project
 - Extra points for active students (especially clean/smart task solutions, activity during lectures and in the communication discord)
 
 **Assessment:**
+
 - Z: 35 - 50+
 - N: 34 - 0
 
@@ -39,7 +40,7 @@ For (almost) every lecture there will be a weekly assignment for you to do. You 
 
 ### [[Instructions|Assignments]]
 
-## Team project 
+## Team project
 
 Majority of points are awarded for the team project you will be working on near the end of the course. Before 8th lecture you should all have a team and a project topic selected and accepted. Contact us with you project ideas anytime and we will put together an appropriate scope for it. Projects will be presented during the last seminar.
 
