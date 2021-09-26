@@ -431,6 +431,112 @@ x.companyId = 'CID5241';
 x.id = 'ID3241';
 ```
 
+## Literal types
+
+Instead of using general types as `string`, `number` and `boolean` we can narrow them down to exact values with literal types. Using literal types let's TypeScript know we only want to allow that exact values for given variable.
+
+```ts
+// `variant`'s type is a union of three string literal types
+type Button = {
+  variant: 'outlined' | 'contained' | 'text';
+  size: 8 | 16;
+};
+```
+
+Related to literal type is also usage of `const` and `let` when declaring variables. Since the value of a variable declared with `const` keyword can't be changed later, TypeScript automatically narrows it's type to a literal.
+
+```ts
+const foo = 'Hello'; // type: 'Hello'
+let goo = 'World'; // type: string
+```
+
+We can also use special `as const` type cast to tell TypeScript that should be narrowed down. Apart from narrowing literal types where possible, this cast also narrows down arrays to tuples.
+
+```ts
+const foo = {
+  a: 'hello',
+  b: [1, true]
+} as const;
+//{
+//    readonly a: "hello";
+//    readonly b: readonly [1, true];
+//}
+
+const goo = {
+  a: 'hello',
+  b: [1, true]
+};
+//{
+//    a: string;
+//    b: (number | boolean)[];
+//}
+```
+
+## Discriminating unions
+
+Using literal types can help prevent bugs by narrowing down accepted values but together with intersection and union types, this feature allows us to quickly define more complex and restricting types with ease.
+
+```ts
+type CommonSelect = {
+  options: string[];
+};
+
+type MultiSelect = {
+  variant: 'multi';
+  value: string[];
+};
+
+type MonoSelect = {
+  variant?: 'mono';
+  value: string;
+};
+
+// Select is a discriminating union on it's variant property
+type Select = CommonSelect & (MultiSelect | MonoSelect);
+
+// OK
+const foo: Select = {
+  variant: 'mono',
+  value: 'Hello',
+  options: ['Hello', 'World']
+};
+
+// Error: 'value' expected to be string[]
+const goo: Select = {
+  variant: 'multi',
+  value: 'Hello',
+  options: ['Hello', 'World']
+};
+
+// Error: 'muti' is not assignable to 'multi' | 'mono' | undefined
+const bar: Select = {
+  variant: 'muti',
+  value: 'Hello',
+  options: ['Hello', 'World']
+};
+
+// Error: 'value' expected to be string (since variant is undefined and matches MonoSelect)
+const baz: Select = { value: ['Hello'], options: ['Hello', 'World'] };
+```
+
+When using a discriminating union, to access attributes that are not common between the types you first need to check the value of the discriminating property. Based on it's value, TypeScript then automatically updates the type.
+
+```ts
+type Loading = { status: 'loading' };
+type Success = { status: 'success'; data: [] };
+type Response = Loading | Success;
+
+const logger = (response: Response) => {
+  // Error: Property 'data' doesn't exist on type 'Loading'
+  console.log(response.data);
+
+  if (response.status === 'success') {
+    // OK
+    console.log(response.data);
+  }
+};
+```
+
 ## Type index access `[]`
 
 For object types you can access types of their properties in a similar way to accessing object properties. To access nested types use `[]` operator on a type.
