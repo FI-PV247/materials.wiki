@@ -102,9 +102,9 @@ let n: null = null; // Null
 let notSure: unknown = 4; // Unknown
 notSure = 'maybe a string instead';
 
-function sayHello(): void {
+const sayHello = (): void => {
   console.log('Hello :)');
-} // Function
+}; // Function
 ```
 
 ## The `any` type
@@ -396,7 +396,7 @@ An union type describes a value that can be one of several types. We use the sin
  * If 'padding' is a string, then 'padding' is appended to the left side.
  * If 'padding' is a number, then that number of spaces is added to the left side.
  */
-function padLeft(value: string, padding: string | number) {
+const padLeft = (value: string, padding: string | number) => {
   if (typeof padding === 'number') {
     return Array(padding + 1).join(' ') + value;
   }
@@ -404,7 +404,7 @@ function padLeft(value: string, padding: string | number) {
     return padding + value;
   }
   throw new Error(`Expected string or number, got '${padding}'.`);
-}
+};
 
 padLeft('Hello world', 4); // returns "    Hello world"
 ```
@@ -591,11 +591,11 @@ TypeScript provides several utility types to facilitate common type transformati
 Can be used to make all properties of given object required/optional.
 
 ```ts
-const Data = {
+type Data = {
   foo: number;
   goo: string;
   bar?: boolean;
-}
+};
 
 type SomeData = Partial<Data>;
 // {
