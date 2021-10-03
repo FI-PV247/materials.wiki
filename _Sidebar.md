@@ -9,3 +9,4 @@
 1. ### [[Modern Javascript]]
 1. ### [[Typescript]]
 1. ### [[Create React App]]
+1. ### [[React basics]]
