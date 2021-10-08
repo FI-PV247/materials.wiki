@@ -48,7 +48,7 @@ This will create a folder with name `my-app` in your current folder and prepare 
   <div id="root" />
   ```
 - **src**: This folder should contain all our code (ts/tsx/css etc.) and built assets (more about building assets later).
-- **src/index.ts**: Entry point to our application. This is where the build starts from, adding all the imports. It contains a call to `ReactDOM.render` that renders your React application (provided as a first argument) to the DOM element provided as a second argument.
+- **src/index.tsx**: Entry point to our application. This is where the build starts from, adding all the imports. It contains a call to `ReactDOM.render` that renders your React application (provided as a first argument) to the DOM element provided as a second argument.
   ```jsx
   ReactDOM.render(<App />, document.getElementById('root'));
   ```
