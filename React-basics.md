@@ -364,7 +364,11 @@ const Aspect: FC<{ ratio: number }> = ({ ratio = 100, children }) => (
     sx={{
       'position': 'relative',
       'pb': `${ratio}%`,
-      '& > *': { position: 'absolute', width: '100%', height: '100%' }
+      '& > *': {
+        position: 'absolute !important' as never,
+        width: '100%',
+        height: '100%'
+      }
     }}
   >
     {children}
