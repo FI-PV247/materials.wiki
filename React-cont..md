@@ -197,8 +197,7 @@ Although Single Page Applications are only single page, that does not mean they 
 React Router provides us with easy to set up system that conditionally renders our components based on the browser url. This is how a basic React Router setup can look.
 
 ```tsx
-import React from 'react';
-import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Switch, Route, Link } from 'react-router-dom';
 
 // src/pages/Home.tsx
 const Index = () => <h2>Home</h2>;
@@ -213,7 +212,7 @@ const Users = () => <h2>Users</h2>;
 const NotFound = () => <h2>NotFound</h2>;
 
 const App = () => (
-  <Router>
+  <BrowserRouter>
     <div>
       {/* Navigation will be rendered on all pages */}
       <nav>
@@ -243,7 +242,7 @@ const App = () => (
         <Route component={NotFound} />
       </Switch>
     </div>
-  </Router>
+  </BrowserRouter>
 );
 
 export default App;
