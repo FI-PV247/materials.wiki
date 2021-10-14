@@ -359,9 +359,9 @@ In order for the background of your app to change to the dark color, you should 
 
 ```tsx
 const App = () => (
-  <MuiThemeProvider theme={theme}>
+  <ThemeProvider theme={theme}>
     <CssBaseline />
     {/* Rest of you app */}
-  </MuiThemeProvider>
+  </ThemeProvider>
 );
 ```
