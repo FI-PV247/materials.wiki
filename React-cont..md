@@ -199,18 +199,6 @@ React Router provides us with easy to set up system that conditionally renders o
 ```tsx
 import { BrowserRouter, Switch, Route, Link } from 'react-router-dom';
 
-// src/pages/Home.tsx
-const Index = () => <h2>Home</h2>;
-
-// src/pages/About.tsx
-const About = () => <h2>About</h2>;
-
-// src/pages/Users.tsx
-const Users = () => <h2>Users</h2>;
-
-// src/pages/NotFound.tsx
-const NotFound = () => <h2>NotFound</h2>;
-
 const App = () => (
   <BrowserRouter>
     <div>
@@ -221,22 +209,19 @@ const App = () => (
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/about/">About</Link>
-          </li>
-          <li>
-            <Link to="/users/">Users</Link>
+            <Link to="/users">Users</Link>
           </li>
         </ul>
       </nav>
       <Switch>
-        {/* Index page show only! (used "exact") if pathname is "/" */}
+        {/* Index page show only (used "exact") if pathname is "/" */}
         <Route path="/" exact component={Home} />
 
-        {/* About page show if pathname is "/about/*" */}
-        <Route path="/about/" component={About} />
+        {/* Page about users show if pathname is "/users" */}
+        <Route path="/users" exact component={Users} />
 
-        {/* Page about users show if pathname is "/users/*" */}
-        <Route path="/users/" component={Users} />
+        {/* Page about specific user show if pathname is "/users/*" with a param named "id" */}
+        <Route path="/users/:id" exact component={Users} />
 
         {/* Fallback page to show if no other route matches */}
         <Route component={NotFound} />
@@ -247,6 +232,84 @@ const App = () => (
 
 export default App;
 ```
+
+### URL Parameters
+
+We often want to use not only static routes but also have routes that contain some variable that we can use, like id of the object we want to show. We can use route parameters for that. To specify a parameter for a route, you need to prefix that segment with `:`. We can have multiple parameters and their names are defined by the names provided in the path.
+
+```tsx
+// Will have one parameter `{ id: string }`
+<Route path="/users/:id" exact component={Users} />
+
+// Will have two parameters `{ id: string; post: string }`
+<Route path="/users/:id/post/:post" exact component={Posts} />
+```
+
+To access the url parameters, you have two options:
+
+1. Either read them from props of a component passed to `Route`s `component` prop. In TypeScript you can set it's props to `RouteComponentProps<T>` type, where `T` is an object containing all the params as keys.
+2. Second option is to use the `useParams` hook. Again provide a type to it's first generic argument to get proper typings.
+
+```tsx
+const Users: FC<RouteComponentProps<{ id: string }>> = ({ match }) => (
+  <h2>User {match.params.id}</h2>
+);
+
+const Posts = () => {
+  const { id, post } = useParams<{ id: string; post: string }>();
+  return (
+    <h2>
+      Post {post} of user {id}
+    </h2>
+  );
+};
+```
+
+### Query string
+
+React Router does not directly support using query string values but easily add this functionality using vanilla JavaScript's `URLSearchParams` class. Query string starts with the `?` symbol symbol at the end of a url. After that you can use `key=value` pairs separated by `&`.
+
+```tsx
+// Example using a youtube's video link https://www.youtube.com/watch?v=dw7U3BYMs4U&ab_channel=SteveMould
+const params = new URLSearchParams('?v=dw7U3BYMs4U&ab_channel=SteveMould');
+params.get('v'); // 'dw7U3BYMs4U'
+params.get('ab_channel'); // 'SteveMould'
+```
+
+In react router we can combine it with the `useLocation` hook and wrap it in a custom hook (more about custom hooks next lecture) for easy reuse.
+
+> `Route` with `exact` flag will ignore the query string part of the url so you can safely use query strings to preserve state that is important when sharing a url and it won't affect your apps routing.
+
+```ts
+const useQueryString = () => new URLSearchParams(useLocation().search);
+```
+
+<details>
+  <summary>
+
+Here is a more advanced version that instead of returning `URLSearchParams` object that you need to call `.get` on, returns a plain object that can also be typed with generic argument.
+
+  </summary>
+
+```ts
+const useQueryString = <T extends Record<string, string>>() => {
+  const params = new URLSearchParams(useLocation().search);
+  return [...params.entries()].reduce(
+    (obj, [key, value]) => ({
+      ...obj,
+      [key]: value
+    }),
+    {} as T
+  );
+};
+
+// Usage
+const params = useQueryString<{ v: string; ab_channel: string }>();
+params.v; // 'dw7U3BYMs4U'
+params.ab_channel; // 'SteveMould'
+```
+
+</details>
 
 ## Theming
 
