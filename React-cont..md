@@ -223,8 +223,8 @@ const App = () => (
         {/* Page about specific user show if pathname is "/users/*" with a param named "id" */}
         <Route path="/users/:id" exact component={Users} />
 
-        {/* Fallback page to show if no other route matches */}
-        <Route component={NotFound} />
+        {/* Fallback page to show if no other route matches, rendered with `render` prop instead of `component` to allow passing additional props */}
+        <Route render={<Error variant="NotFound" />} />
       </Switch>
     </div>
   </BrowserRouter>
@@ -310,6 +310,81 @@ params.ab_channel; // 'SteveMould'
 ```
 
 </details>
+
+### Navigation
+
+You can't use normal `a` links with `href` attribute to navigate your single page application. Using these links causes the page to reload which is not what we want in SPA. To navigate between routes correctly we have two options:
+
+#### `Link`
+
+`Link` component from `react-router-dom`. This component server as replacement for `a` links and provides unstyled element.
+
+```tsx
+// Make sure to import from correct package, Link component is also in @mui/material
+import { Link } from 'react-router-dom';
+
+const Nav = () => <Link to="/users">Users</Link>;
+```
+
+Since we are using MUI, we would like to properly style it using MUI's components.
+
+```tsx
+// Here we need to rename one of the imported Link components
+import { Button, Link } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
+
+const Nav = () => (
+  <>
+    {/* Inline text link */}
+    <Link component={RouterLink} to="/users">
+      Users
+    </Link>
+    {/* Button link */}
+    <Button
+      component={RouterLink}
+      to="/users" /* `variant="text"` is default */
+    >
+      Users
+    </Button>
+  </>
+);
+```
+
+#### `useHistory`
+
+There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example if you want to redirect user to home page after logging in. This hook returns a [history](https://reactrouter.com/web/api/history) object that can be used to read and manipulate page history.
+
+```tsx
+const Login = () => {
+  // History
+  const { push } = useHistory();
+
+  return (
+    <form
+      onSubmit={async e => {
+        e.preventDefault();
+        // Send login request to BE
+        const response = await fetch('/api/login', {
+          method: 'POST' /* ... */
+        });
+
+        if (response.ok) {
+          // Redirect to homepage after successful login
+          push('/');
+        }
+      }}
+    >
+      {/* ... */}
+    </form>
+  );
+};
+```
+
+Most notable functions you get access to through `history` object are:
+
+- `push(path, [state])` - Pushes a new entry onto the history stack
+- `replace(path, [state])` - Replaces the current entry on the history stack. Useful when you don't want to fill browser history with many changes, f.e. updating query string
+- `goBack()` - Same as clicking back button in browser
 
 ## Theming
 
