@@ -233,7 +233,7 @@ const App = () => (
         <Route path="/users/:id" exact component={Users} />
 
         {/* Fallback page to show if no other route matches, rendered with `render` prop instead of `component` to allow passing additional props */}
-        <Route render={<Error variant="NotFound" />} />
+        <Route render={() => <Error variant="NotFound" />} />
       </Switch>
     </div>
   </BrowserRouter>
