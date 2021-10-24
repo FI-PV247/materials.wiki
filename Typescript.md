@@ -47,7 +47,7 @@ Saying this, of course, TypeScript will not make your software bug free, but it 
 
 Most of the presented errors are about mixing up your types, accessing wrong/non-existent variables or object properties, calling 'undefined' function, etc.
 
-All these errors could be prevented by using TypeScript as it's safe typed strictness warns us about the possibility of running into an error.
+All these errors could be prevented by using TypeScript as its safe typed strictness warns us about the possibility of running into an error.
 
 ### Better developer experience
 
@@ -443,7 +443,7 @@ type Button = {
 };
 ```
 
-Related to literal type is also usage of `const` and `let` when declaring variables. Since the value of a variable declared with `const` keyword can't be changed later, TypeScript automatically narrows it's type to a literal.
+Related to literal type is also usage of `const` and `let` when declaring variables. Since the value of a variable declared with `const` keyword can't be changed later, TypeScript automatically narrows its type to a literal.
 
 ```ts
 const foo = 'Hello'; // type: 'Hello'
@@ -491,7 +491,7 @@ type MonoSelect = {
   value: string;
 };
 
-// Select is a discriminating union on it's variant property
+// Select is a discriminating union on its variant property
 type Select = CommonSelect & (MultiSelect | MonoSelect);
 
 // OK
@@ -519,7 +519,7 @@ const bar: Select = {
 const baz: Select = { value: ['Hello'], options: ['Hello', 'World'] };
 ```
 
-When using a discriminating union, to access attributes that are not common between the types you first need to check the value of the discriminating property. Based on it's value, TypeScript then automatically updates the type.
+When using a discriminating union, to access attributes that are not common between the types you first need to check the value of the discriminating property. Based on its value, TypeScript then automatically updates the type.
 
 ```ts
 type Loading = { status: 'loading' };

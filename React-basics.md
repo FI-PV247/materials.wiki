@@ -54,7 +54,7 @@ const App: FC<Props> = ({ name }) => {
 
 ### PropsWithChildren
 
-When you inspect the type of props you get when using TypeScript, you can see that your Props type is wrapped in a `PropsWithChildren` helper which adds the `children: React.ReactNode` to your props. The children prop is a special prop that each component has and it's value is equal to what you pass to it between it's opening and closing tags.
+When you inspect the type of props you get when using TypeScript, you can see that your Props type is wrapped in a `PropsWithChildren` helper which adds the `children: React.ReactNode` to your props. The children prop is a special prop that each component has and it's value is equal to what you pass to it between its opening and closing tags.
 
 ```tsx
 type Props = { title: string };
@@ -182,7 +182,7 @@ const Board: FC = () => <Square>1</Square>;
 export default Board;
 ```
 
-Now we need to import the Board component in `App.tsx` and add it into it's JSX.
+Now we need to import the Board component in `App.tsx` and add it into its JSX.
 
 ```tsx
 const App = () => <Board />;
@@ -208,7 +208,7 @@ We just installed the `@mui/material` core package, its peer dependencies `@emot
 
 The `Box` component of MaterialUI is the base building block of most of their components. It wraps a simple all purpose `div` element that you can modify to fit all your needs.
 
-You can change it's underlying DOM element with the `component` prop.
+You can change its underlying DOM element with the `component` prop.
 
 ```tsx
 // Usage
@@ -301,7 +301,7 @@ On screens smaller than `sm` breakpoint (<600px):
 
 ### Implementation
 
-Our tic tac toe board will consist of 3 rows and 3 columns of `Card` components, spaced out in a `Grid`. We can use the fact that by default `Grid` wraps it's items into the next row if they don't fit into its 12 columns.
+Our tic tac toe board will consist of 3 rows and 3 columns of `Card` components, spaced out in a `Grid`. We can use the fact that by default `Grid` wraps its items into the next row if they don't fit into its 12 columns.
 
 ```tsx
 const Square: FC = ({ children }) => (
@@ -356,7 +356,7 @@ const Square: FC = ({ children }) => (
 <details>
 <summary>Creating a reusable aspect ratio component</summary>
 
-We can easily create an `Aspect` component that forces given aspect ration on it's child component.
+We can easily create an `Aspect` component that forces given aspect ration on its child component.
 
 ```tsx
 const Aspect: FC<{ ratio: number }> = ({ ratio = 100, children }) => (
@@ -384,7 +384,7 @@ const Aspect: FC<{ ratio: number }> = ({ ratio = 100, children }) => (
 
 </details>
 
-Then we can add a `Container` component that wraps the whole grid so it's max width is limited and consistent. For accessibility correctness we should change it's component to `main` since it contains the main content of our page. We can also vertically center the board using css flexbox and `height: '100vh'` (`vh` represents viewport height so 100 is always the height of current window).
+Then we can add a `Container` component that wraps the whole grid so its max width is limited and consistent. For accessibility correctness we should change its component to `main` since it contains the main content of our page. We can also vertically center the board using css flexbox and `height: '100vh'` (`vh` represents viewport height so 100 is always the height of current window).
 
 ```tsx
 const Board: FC = () => (
@@ -542,7 +542,7 @@ This change will give us a compilation error since all usages of the `Square` co
 
 Instead of copy pasting same code 9 times we can change it an array of components. We simply start with an array of our indexes (the `as const` is there so TypeScript interprets them as literals) and then `map` them into an array of `Square` components.
 
-> You can notice that a new prop `key={i}` is now provided for the `Square` component. We will explain it's function in a later lecture.
+> You can notice that a new prop `key={i}` is now provided for the `Square` component. We will explain its function in a later lecture.
 
 ### Icons
 

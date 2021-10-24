@@ -170,7 +170,7 @@ const ControlledForm = () => {
 };
 ```
 
-> We must provide an initial value to the `useState` hook, otherwise React would interpret the input as uncontrolled at first and then complain that you are switching between two approaches after setting it's value.
+> We must provide an initial value to the `useState` hook, otherwise React would interpret the input as uncontrolled at first and then complain that you are switching between two approaches after setting its value.
 
 To create an uncontrolled input, we must provide it with an `id` in order to find it in our form in `onSubmit` event.
 
@@ -256,8 +256,8 @@ We often want to use not only static routes but also have routes that contain so
 
 To access the url parameters, you have two options:
 
-1. Either read them from props of a component passed to `Route`s `component` prop. In TypeScript you can set it's props to `RouteComponentProps<T>` type, where `T` is an object containing all the params as keys.
-2. Second option is to use the `useParams` hook. Again provide a type to it's first generic argument to get proper typings.
+1. Either read them from props of a component passed to `Route`s `component` prop. In TypeScript you can set its props to `RouteComponentProps<T>` type, where `T` is an object containing all the params as keys.
+2. Second option is to use the `useParams` hook. Again provide a type to its first generic argument to get proper typings.
 
 ```tsx
 const Users: FC<RouteComponentProps<{ id: string }>> = ({ match }) => (

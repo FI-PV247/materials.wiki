@@ -107,7 +107,7 @@ Slim Shady!`);
 
 ### Constants `let`, `const`
 
-Keyword `const` marks variable as constant (mind-blowing, I know) - it must be assigned value when declared, it can't be changed later during it's lifetime. On the other hand, if you want to override a variable, you should use keyword let.
+Keyword `const` marks variable as constant (mind-blowing, I know) - it must be assigned value when declared, it can't be changed later during its lifetime. On the other hand, if you want to override a variable, you should use keyword let.
 
 ```ts
 const a = 10;
@@ -132,7 +132,7 @@ console.log(a); // 20
 
 If you want to use `var`, just don't. There should never be a reason to use `var` in your code. You should always use `const` by default, and if it's not possible and you need to reassign the value of a variable, use `let`.
 
-> It's important to note that `const` / `let` variable is accessible only inside of it's [scope](https://developer.mozilla.org/en-US/docs/Glossary/Scope) (unlike `var`).
+> It's important to note that `const` / `let` variable is accessible only inside of its [scope](https://developer.mozilla.org/en-US/docs/Glossary/Scope) (unlike `var`).
 
 ```ts
 if (true) {
