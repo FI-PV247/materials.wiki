@@ -10,7 +10,7 @@ A lifecycle diagram for a [class component](https://projects.wojtekmaj.pl/react-
 
 ## Mounting
 
-When a new instance of component is added to a component tree and renders for the first time, all of its code is ran. Also all the hooks get initialized and returned JSX gets rendered.
+When a new instance of a component is added to a component tree and renders for the first time, all of its code is run. Also, all the hooks get initialized and returned JSX gets rendered.
 
 ```tsx
 // Let's say we render below component like this
@@ -43,17 +43,17 @@ const Checkbox: FC = ({ children }) => {
 
 ## Rerendering
 
-Component rerenders if its **props** or **state** changes or if its **parent was rerender**. This time as its code is ran, hooks use their **memoised** value from previous render or are executed if their **dependencies** changed which updates the value. Lastly the returned JSX is compared with the currently rendered one in DOM and if needed, changes are rendered to DOM.
+Component rerenders if its **props** or **state** changes or if its **parent was rerender**. This time as its code is run, hooks use their **memoized** value from the previous render or are executed if their **dependencies** changed which updates the value. Lastly, the returned JSX is compared with the currently rendered one in DOM and if needed, changes are rendered to DOM.
 
 ### Memoization
 
-Memoization is optimization technique used in computer science, where if we ask for a calculation with same arguments as was asked before, instead of running it again we return the previously calculated value. In React, memoization is used to improve performance of our applications by memoizing resource expensive tasks so they don't need to be executed each rerender.
+Memoization is an optimization technique used in computer science, where if we ask for a calculation with the same arguments as was asked before, instead of running it again we return the previously calculated value. In React, memoization is used to improve the performance of our applications by memoizing resource expensive tasks so they don't need to be executed each rerender.
 
 ### Dependency array
 
-Dependency arrays are used by multiple React hooks and define which values are important for given hook. During a rerender, current values from dependency array are compared with previous values and if they did not change, the hook's execution is skipped (or returns memoized value).
+Dependency arrays are used by multiple React hooks and define which values are important for the given hook. During a rerender, current values from the dependency array are compared with previous values and if they did not change, the hook's execution is skipped (or returns memoized value).
 
-Now let's demonstrate all of this on an example.
+Now let's demonstrate all of this in an example.
 
 ```tsx
 // Rerender is triggered when we click on the button
@@ -111,7 +111,7 @@ const Checkbox: FC = ({ children }) => {
 
 ## Unmounting
 
-When a component is removed from the DOM, its resources like initialized hooks are freed and it is then removed from DOM. With function components, only hook that allows us to do our custom clean up when component is getting unmounted is a `useEffect` hook.
+When a component is removed from the DOM, its resources like initialized hooks are freed and it is then removed from DOM. With function components, the only hook that allows us to do our custom clean-up when a component is getting unmounted is a `useEffect` hook.
 
 ```tsx
 // Now as the component unmounts none of its code executes
@@ -137,9 +137,9 @@ const Checkbox: FC = ({ children }) => {
 
 ## Hooks
 
-Hooks are special functions that are aware of component's life cycle. React provides us with a few built-in hooks that we can either use directly or build our own more complex hooks with.
+Hooks are special functions that are aware of a component's life cycle. React provides us with a few built-in hooks that we can either use directly or build our own more complex hooks with.
 
-When using hooks there are few rules that you need to follow:
+When using hooks there are a few rules that you need to follow:
 
 - **Only Call Hooks at the Top Level:** Hooks are dependant on the order they are called in. This means that they shouldn't be inside any `if` statements or after any early `return`s. Make sure that each render of your component, all hooks are called in the same order.
 - **Only Call Hooks from React Functions:** Use hooks only in function components or inside other hooks that are inside function components.
@@ -158,11 +158,11 @@ setFoo(newValue);
 setFoo(previousValue => previousValue + 1);
 ```
 
-It accepts one argument, initial value, that is used to initialize the state when the component is mounted. With typescript we can define the type of the state with the first generic argument. It returns a tuple consisting of a current value and a setter for the value. Setter can be either passed a new value directly or yo can use a function that gives you the previous value in it's argument.
+It accepts one argument, the initial value, that is used to initialize the state when the component is mounted. With TypeScript, we can define the type of the state with the first generic argument. It returns a tuple consisting of a current value and a setter for the value. Setter can be either pass a new value directly or you can use a function that gives you the previous value in its argument.
 
 ### `useEffect` hook
 
-Effect can be used to run specific code such as data fetching or side effect after a component is rendered. It accepts a callback and a **dependency array** as a second argument, with which we can specify when exactly the callback should be called.
+The effect can be used to run specific code such as data fetching or side effects after a component is rendered. It accepts a callback and a **dependency array** as a second argument, with which we can specify when exactly the callback should be called.
 
 ```ts
 useEffect(() => {
@@ -198,7 +198,7 @@ useEffect(() => {
 
 #### **Implementation**
 
-In our Tic Tac Toe app we are calling the `setWinner` setter function inside the `onSquareClicked` handler with the new value of `getWinner` every time a square is clicked.
+In our Tic Tac Toe app, we are calling the `setWinner` setter function inside the `onSquareClicked` handler with the new value of `getWinner` every time a square is clicked.
 
 ```ts
 const onSquareClicked = (index: Indexes) => {
@@ -250,11 +250,11 @@ useEffect(() => {
 
 ### `useMemo` hook
 
-It's quite similar to `useEffect`, with one major difference, in that it returns a value. It is used to speed up and to optimise your app by storing the results of expensive function calls by returning the cached result when it's dependencies don't change between renders. Inside `useMemo`, there should not be any side effects running, they should be performed within the `useEffect` hook instead.
+It's quite similar to `useEffect`, with one major difference, in that it returns a value. It is used to speed up and optimize your app by storing the results of expensive function calls by returning the cached result when its dependencies don't change between renders. Inside `useMemo`, there should not be any side effects running, they should be performed within the `useEffect` hook instead.
 
 #### **Implementation**
 
-With this hook we can simplify our `Board` component even further. Since the `winner` is completely dependent on the current board state and calculating it has no side effects, instead of holding it as state we can just memoize it.
+With this hook, we can simplify our `Board` component even further. Since the `winner` is completely dependent on the current board state and calculating it has no side effects, instead of holding it as state we can just memoize it.
 
 ```ts
 // State
@@ -278,13 +278,13 @@ const onBoardRestart = () => {
 
 ### `useCallback` hook
 
-Specialized version of the `useMemo` hook, used for memoizing functions. Most commonly it's used for handlers that are passed as props to other components to prevent unnecessary rerenders.
+Specialized version of the `useMemo` hook, used for memoizing functions. Most commonly it's used for handlers that are passed as props to other components to prevent unnecessary re-renders.
 
 `useCallback(fn, deps)` is equivalent to `useMemo(() => fn, deps)`.
 
 #### **Implementation**
 
-In our app we have two handlers that are passed to child components, `onSquareClicked` and `onBoardRestart`. With our new knowledge of `useCallback` hook we can now attempt to improve these as well. It may seem like we can simply wrap both in `useCallback` and call it a day, but it's also important to think about the usage and benefits.
+In our app, we have two handlers that are passed to child components, `onSquareClicked` and `onBoardRestart`. With our new knowledge of `useCallback` hook, we can now attempt to improve these as well. It may seem like we can simply wrap both in `useCallback` and call it a day, but it's also important to think about the usage and benefits.
 
 ```ts
 const onBoardRestart = useCallback(() => {
@@ -296,7 +296,7 @@ const onBoardRestart = useCallback(() => {
 <Status player={player} winner={winner} onRestart={onBoardRestart} />;
 ```
 
-After converting `onBoardRestart` to `useCallback`, we can see that it has no dependencies and it's also directly passed to `onRestart` prop as a value. This means that now the `Status` component will no longer be unnecessarily rerendering because it was receiving new reference to our previously non hook callback. So far so good.
+After converting `onBoardRestart` to `useCallback`, we can see that it has no dependencies and it's also directly passed to `onRestart` prop as a value. This means that now the `Status` component will no longer be unnecessarily rerendering because it was receiving a new reference to our previously non-hook callback. So far so good.
 
 ```ts
 const onSquareClicked = useCallback((index: Indexes) => {
@@ -309,7 +309,7 @@ const onSquareClicked = useCallback((index: Indexes) => {
 <Square onClick={() => onSquareClicked(i)}>
 ```
 
-In `onSquareClicked` we need to add the `board` to the dependency array. What's complicating it now is its usage. This time it's not passed as a value but called inside an inline arrow function. Because of this, the `Square` component receives different reference each render anyway. In this case there is no benefit from using `useCallback` so we are better off just keeping the handler as it was before.
+In `onSquareClicked` we need to add the `board` to the dependency array. What's complicating it now is its usage. This time it's not passed as a value but called inside an inline arrow function. Because of this, the `Square` component receives a different reference for each render anyway. In this case, there is no benefit from using `useCallback` so we are better off just keeping the handler as it was before.
 
 ## Custom hooks
 
