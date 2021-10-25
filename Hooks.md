@@ -1,10 +1,12 @@
-This lecture will be about hooks feature of React. You will learn what hooks there are in React, how do they work and most importantly, why should we use them. But first you need to understand how a component lifecycle works in order to understand why hooks are useful.
+This lecture will be about hooks feature of React. You will learn what hooks there are in React, how do they work and most importantly, why should we use them. But first, you need to understand how a component lifecycle works in order to understand why hooks are useful.
 
 ## Lifecycle of a component
 
-Each component goes through a few steps during its existence. Just like there is a `constructor` and a `destructor` or a `garbage collector` controlling a lifecycle of memory/objects in object oriented languages, React also manages a lifecycle of its components.
+Each component goes through a few steps during its existence. Just like there is a `constructor` and a `destructor` or a `garbage collector` controlling a lifecycle of memory/objects in object-oriented languages, React also manages a lifecycle of its components.
 
-With class components, these lifecycle steps were more obvious since you could directly define `constructor`, `render` and `componentWillUnmount` methods, but function components also share the same lifecycle steps.
+With class components, these lifecycle steps were more obvious since you could directly define `constructor`, `render`, and `componentWillUnmount` methods, but function components also share the same lifecycle steps.
+
+A lifecycle diagram for a [class component](https://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/) vs a diagram for a [function component](https://wavez.github.io/react-hooks-lifecycle/).
 
 ## Mounting
 
