@@ -1,10 +1,3 @@
-## Organization info
-
-Size of teams: 2-3 members
-Doc with all project included their links to the repo/deployment
-https://docs.google.com/spreadsheets/u/1/d/12OmtYh9LHmDwzoJIqBEBKEf3-hxDJi5uQaZQDo5E8eM/edit
-Duration of presentation 5min ( 7min
-
 ## Base requirements
 
 - Team of 2-3 students
