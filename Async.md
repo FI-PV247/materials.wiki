@@ -523,14 +523,10 @@ const Reviews: FC = () => {
 
   useEffect(() => {
     // Call onSnapshot() to listen to changes
-    const unsubscribe = onSnapshot(
-      reviewsCollection,
-      snapshot => {
-        // Access .docs property of snapshot
-        setReviews(snapshot.docs.map(doc => doc.data()));
-      },
-      err => setError(err.message)
-    );
+    const unsubscribe = onSnapshot(reviewsCollection, snapshot => {
+      // Access .docs property of snapshot
+      setReviews(snapshot.docs.map(doc => doc.data()));
+    });
     // Don't forget to unsubscribe from listening to changes
     return () => {
       unsubscribe();
