@@ -12,3 +12,4 @@
 1. ### [[React basics]]
 1. ### [[React cont.]]
 1. ### [[Hooks]]
+1. ### [[Async]]
