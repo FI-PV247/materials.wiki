@@ -16,7 +16,7 @@ All these kinds of operations are done in parallel to the execution of your code
 
 <center>
 
-![The Javascript engine with it's Call Stack , Web API and Callback Queue.](/assets/async.png)
+![The Javascript engine with it's Call Stack , Web API and Callback Queue.](./assets/async.png)
 
 Source: [_medium.com_](https://medium.com/nerd-for-tech/essentials-of-javascript-part1-2b59bc0ec6df)
 
@@ -61,7 +61,7 @@ The delay argument in `setTimeout(function, delayTime)` does not stand for the p
 
 <center>
 
-![Step by step call stack execution](/assets/asyncSteps.gif)
+![Step by step call stack execution](./assets/asyncSteps.gif)
 
 Step by step call stack execution. [Live demo](https://www.jsv9000.app/?code=ZnVuY3Rpb24gbWFpbigpIHsNCiAgY29uc29sZS5sb2coJ0EnKTsNCiAgc2V0VGltZW91dChmdW5jdGlvbiBleGVjKCkgew0KICAgIGNvbnNvbGUubG9nKCdCJyk7DQogIH0sIDApOw0KICBjb25zb2xlLmxvZygnQycpOw0KfQ0KbWFpbigpOw%3D%3D)
 
@@ -96,7 +96,7 @@ main();
 
 <center>
 
-![Step by step blocking example](/assets/asyncBlocking.gif)
+![Step by step blocking example](./assets/asyncBlocking.gif)
 
 Step by step blocking example. [Live demo](https://www.jsv9000.app/?code=ZnVuY3Rpb24gd2FpdChzZWMpIHsNCiAgY29uc3Qgc3RhcnQgPSBEYXRlLm5vdygpOw0KICB3aGlsZSAoRGF0ZS5ub3coKSAtIHN0YXJ0IDwgc2VjICogMTAwMCkgew0KICAgIGNvbnRpbnVlOw0KICB9DQp9DQoNCmZ1bmN0aW9uIG1haW4oKSB7DQogIGNvbnNvbGUubG9nKCdBJyk7DQogIHNldFRpbWVvdXQoZnVuY3Rpb24gZXhlYygpIHsNCiAgICBjb25zb2xlLmxvZygnQicpOw0KICB9LCAwKTsNCiAgd2FpdCgzKTsNCiAgY29uc29sZS5sb2coJ0MnKTsNCn0NCm1haW4oKTs%3D)
 
