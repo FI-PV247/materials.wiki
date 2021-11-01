@@ -1,14 +1,14 @@
 According to Wikipedia: Asynchrony in computer programming refers to the occurrence of events independently of the main program flow and ways to deal with such events.
 
-In programming languages like Java or C# the “main program flow” happens on the main thread and “the occurrence of events independently of the main program flow” means that some code is running on a different thread that is executed in parallel to the “main program flow”.
+In programming languages like Java or C# the "main program flow" happens on the main thread and "the occurrence of events independently of the main program flow" means that some code is running on a different thread that is executed in parallel to the "main program flow".
 
-This is not the case with JavaScript. That is because a JavaScript program is single threaded and all code is executed in a sequence, not in parallel. In JavaScript this is handled by using what is called an “asynchronous non-blocking I/O model”. What that means is that while the execution of JavaScript is blocking, I/O operations are not.
+This is not the case with JavaScript. That is because a JavaScript program is single threaded and all code is executed in a sequence, not in parallel. In JavaScript this is handled by using what is called an "asynchronous non-blocking I/O model". What that means is that while the execution of JavaScript is blocking, I/O operations are not.
 
 **I/O operations can be:**
 
 1. fetching data over the internet with Ajax or over WebSocket connections,
 1. querying data from a database such as MongoDB,
-1. accessing the filesystem with the NodeJS “fs” module.
+1. accessing the filesystem with the NodeJS "fs" module.
 
 All these kinds of operations are done in parallel to the execution of your code and **it is not JavaScript that does these operations** to put it simply, the underlying engine does.
 

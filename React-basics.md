@@ -34,7 +34,7 @@ Since we will be using the newer function components and hooks we won't go deep 
 
 ## Props
 
-React components accept arbitrary values (called “props” which is short for properties) and return React elements describing what should appear on the screen. We can expand the example of the function component above with props like this.
+React components accept arbitrary values (called "props” which is short for properties) and return React elements describing what should appear on the screen. We can expand the example of the function component above with props like this.
 
 ```tsx
 type Props = { name: string };

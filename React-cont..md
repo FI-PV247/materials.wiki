@@ -397,7 +397,7 @@ Most notable functions you get access to through `history` object are:
 
 ## Theming
 
-Often you want to declare a consistent set of rules for the styling of your app, a theme. It is recommended to extract repeating values in your CSS/JS into constants (good programming practice). For example you may want all of your title texts to have the same font size, and all your components have the consistent padding in the application. To avoid unwanted _"magic values"_ it’s much smarter to extract your paddings, colors etc. into constants. Then, you can easily change them for all your elements in one place. We are going to show you the MUI's approach.
+Often you want to declare a consistent set of rules for the styling of your app, a theme. It is recommended to extract repeating values in your CSS/JS into constants (good programming practice). For example you may want all of your title texts to have the same font size, and all your components have the consistent padding in the application. To avoid unwanted _"magic values"_ it's much smarter to extract your paddings, colors etc. into constants. Then, you can easily change them for all your elements in one place. We are going to show you the MUI's approach.
 
 The theme specifies the color of the components, darkness of the surfaces, default variants of buttons, etc.
 
