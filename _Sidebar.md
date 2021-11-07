@@ -13,3 +13,5 @@
 1. ### [[React cont.]]
 1. ### [[Hooks]]
 1. ### [[Async]]
+1. ### [[State management]]
+1. ### [[Deployment]]

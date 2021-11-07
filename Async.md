@@ -323,30 +323,6 @@ initializeApp({
 });
 ```
 
-We can write a custom hook for the `onAuthStateChanged` which provides user login status, that saves this info into a state.
-
-```ts
-import { useEffect, useState } from 'react';
-import { User } from 'firebase/auth';
-
-import { onAuthChanged } from '../utils/firebase';
-
-// Hook providing logged in user information
-const useLoggedInUser = () => {
-  // Hold user info in state
-  const [user, setUser] = useState<User>();
-
-  // Setup onAuthChanged once when component is mounted
-  useEffect(() => {
-    onAuthChanged(u => setUser(u ?? undefined));
-  }, []);
-
-  return user;
-};
-
-export default useLoggedInUser;
-```
-
 ### Auth
 
 Documentation on how to implement Authentication can be found [here](https://firebase.google.com/docs/auth/web/start). Since provided examples are for general JS, we need to come up with a React solution.
@@ -384,6 +360,30 @@ export const signOut = () => authSignOut(auth);
 // Subscribe to auth state changes
 export const onAuthChanged = (callback: (u: User | null) => void) =>
   onAuthStateChanged(auth, callback);
+```
+
+We can write a custom hook for the `onAuthChanged` which provides user login status, that saves this info into a state.
+
+```ts
+import { useEffect, useState } from 'react';
+import { User } from 'firebase/auth';
+
+import { onAuthChanged } from '../utils/firebase';
+
+// Hook providing logged in user information
+const useLoggedInUser = () => {
+  // Hold user info in state
+  const [user, setUser] = useState<User>();
+
+  // Setup onAuthChanged once when component is mounted
+  useEffect(() => {
+    onAuthChanged(u => setUser(u ?? undefined));
+  }, []);
+
+  return user;
+};
+
+export default useLoggedInUser;
 ```
 
 Since firebase takes care of the user session now, we no longer need the placeholder `username` state from the previous lesson. Replace that with the new hook and also update everything else related (logout button etc.).
@@ -480,7 +480,7 @@ const Login = () => {
 
 ### Firestore
 
-Last thing to implement remains the Firestore database. Similar to `getAuth()` there is also a `getFirestore()` function that provides us with the `Firestore` instance to work with. Unlike the auth though, firestore functions don't work with the `Firestore` instance itself but with a `CollectionReference`.
+Last thing to implement remains the Firestore database. Similar to `getAuth()` there is also a `getFirestore()` function that provides us with the `Firestore` instance to work with. Unlike the auth though, firestore functions don't work with the `Firestore` instance itself but with a `CollectionReference` or a `DocumentReference`. You can create references with `collection` (for a whole collection) or `doc` (for specific document). Then there is also a `query` function for more complex references.
 
 To demonstrate how to work with data in firestore, we will implement a simple review system consisting of a `/reviews` page with all the reviews pulled from the **`reviews` collection**. Then we will be able to submit a new review in a dialog opened from the `/reviews` page.
 
@@ -504,10 +504,14 @@ export type Review = {
   stars: number;
   description?: string;
 };
+
 export const reviewsCollection = collection(
   db,
   'reviews'
 ) as CollectionReference<Review>;
+
+export const reviewsDocument = (id: string) =>
+  doc(db, 'reviews', id) as DocumentReference<Review>;
 ```
 
 > We can simply cast the `reviewsCollection` type to narrow our collection to the `Review` type. Safer way would be to use `.withConverter()` method.
