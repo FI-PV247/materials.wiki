@@ -200,11 +200,11 @@ You will find a new `src/service-worker.ts` and `src/serviceWorkerRegistration.t
 import ReactDOM from 'react-dom';
 
 import App from './App';
-import serviceWorker from './serviceWorkerRegistration';
+import { register } from './serviceWorkerRegistration';
 
 ReactDOM.render(<App />, document.getElementById('root'));
 
-serviceWorker.register();
+register();
 ```
 
 ### manifest.json
