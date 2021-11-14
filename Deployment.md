@@ -310,7 +310,7 @@ One of neat features is integration with Github repositories. It will automatica
 ? For which GitHub repository would you like to set up a GitHub workflow? (format: user/repository) user/repository
 ? Set up the workflow to run a build script before every deploy? Yes
 ? What script should be run before every deploy? yarn && yarn build
-? Set up automatic deployment to your site's live channel when a PR is merged? No
+? Set up automatic deployment to your site's live channel when a PR is merged? Yes
 ? What is the name of the GitHub branch associated with your site's live channel? master
 ```
 
