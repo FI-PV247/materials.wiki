@@ -18,6 +18,7 @@
 
 ## Example projects from previous semesters
 
+- [Brno repair](https://brno.repair/)
 - [Recipe app](https://recipe-app-deploy.firebaseapp.com/)
 - [Typing speed test](https://typex-8e9db.web.app/)
 - [Photographer's portfolio](https://portfolio-f7ad9.web.app/)
