@@ -6,7 +6,7 @@ To work on assignments you need to have a GitHub account. We will be using Githu
 
 > **IMPORTANT!** When accepting first assignment you will be asked to authorize GitHub Classroom to access your account. You will also be asked to select your UCO from the list of students, so your GitHub account can be linked. If you don't see your UCO on the list or you somehow skip the step, please contact us so we can link it manually.
 
-Each assignment will have an invitation link that should look like example below and you can find it in the interactive syllabus
+Each assignment will have an invitation link that should look like example below that will be sent via email
 
 ```
 https://classroom.github.com/a/foogoo
