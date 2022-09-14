@@ -1,6 +1,6 @@
 ## Team
 
-Our tutoring team is made up of developers from FI MUNI partner company InQool a.s. Each week a different duo will take a lesson.
+Our tutoring team is made up of developers from FI MUNI partner company InQool a.s.Most of us are FI alumni and each week a different duo will teach.
 
 ## Communication
 
