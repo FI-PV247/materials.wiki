@@ -20,9 +20,11 @@ Information, in most cases, is represented by data that needs to be transformed 
 
 ### Modern JavaScript
 
-In this section, it is assumed you have some basic knowledge of JavaScript. The most common constructs will be described and shown on examples. Also, there will be explained the difference between the older version, ECMAScript 5 (everyone who creates at least a basic HTML page, meets this standard), and the newer version, ES6, which comes with some news and syntactic changes. At this moment, a frontend developer can not exist without knowledge of this standard.
+In this section, it is assumed you have some basic knowledge of JavaScript. The most common constructs will be described and shown in examples. Also, there will be explained the difference between the older version, ECMAScript 5 (everyone who creates at least a basic HTML page, meets this standard), and the newer version, ES6, which comes with some news and syntactic changes. At this moment, a frontend developer can not exist without knowledge of this standard.
 
-There are of course a lot more differences between ES5 and ES6 than described in the lesson, but online sources are available and we hope a frontend developer can find the right information by him/herself :)
+There are of course a lot more differences between ES5 and ES6 than described in the lesson, but online sources are available and we hope a frontend developer can find the correct information by him/herself :)
+
+Extra: brace yourselves, [JS can be quite fun/weird sometimes](https://www.destroyallsoftware.com/talks/wat).
 
 ### Data types (Value vs. Reference)
 
@@ -34,7 +36,7 @@ In JavaScript data types are split into these three types:
 
 Just like in many other languages there is a difference between primitives and structural types in the way they are stored. Each non-primitive type is stored as a reference pointing to memory on the heap. This means that you can get unexpected side effects such as modifying seemingly unrelated values through its reference.
 
-Why this is important to keep in mind especially in React is because of the way it checks for updates in props of components. React uses shallow comparison which means that by passing objects (and functions) as props, while containing the same values, their references can differ, which can trigger unnecessary change (more on that later).
+Why this is important to keep in mind, especially in React is because of the way it checks for updates in props of components. React uses shallow comparison which means that by passing objects (and functions) as props, while containing the same values, their references can differ, which can trigger unnecessary change (more on that later).
 
 ### Falsy and Truthy values
 
