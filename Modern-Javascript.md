@@ -85,8 +85,7 @@ const clone = obj => Object.assign({}, ...obj);
 
 Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
 
-To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` (which, however, only works with Number and String and Object literal without function or Symbol properties).
-
+To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` methods (which, however, only works with Number and String and Object literal without function or Symbol properties).
 
 ### Falsy and Truthy values
 
