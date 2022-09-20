@@ -44,9 +44,9 @@ Understanding this concept is paramount unless you want to shoot yourself in the
 
 #### Shallow Comparison
 
-Shallow comparison does check for equality. When comparing scalar values (numbers, strings) it compares their values. When comparing objects, it does not compare their's attributes - only their references are compared (e.g. "do they point to same object in memory ?).
+Shallow comparison does check for equality (using `===`). When comparing scalar values (numbers, strings) it compares their values. When comparing objects, it does not compare their's attributes - only their references are compared (e.g. "do they point to the same object in memory?).
 
-Let's consider following shape of user object
+Let's consider the following shape of user object
 
 ```ts
 user = {
@@ -64,7 +64,7 @@ user.name = "Jane";
 console.log(user === this.state.user); // true
 ```
 
-Notice you changed the user's name. Even with this change objects are equal. Their references are exactly the same. Meaning no change and no re-render
+Notice you changed the user's name. Even with this change objects are equal. Their references are the same. Meaning no change and no re-render
 
 **Example 2:**
 
@@ -75,11 +75,18 @@ console.log(user === this.state.user); // false
 
 Now, without any changes to object properties, they are completely different. By cloning the original object you create a new copy, with a different reference.
 
-And the clone function might look as this (ES6 syntax)
+And the clone function might look like this (ES6 syntax), using `Object.assign()` method, or the Spread operator (more onto it later)
 
 ```ts
 const clone = obj => Object.assign({}, ...obj);
 ```
+
+#### Deep Comparison
+
+Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
+
+To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` (which, however, only works with Number and String and Object literal without function or Symbol properties).
+
 
 ### Falsy and Truthy values
 
