@@ -389,6 +389,8 @@ And the clone function might look like this (ES6 syntax), using `Object.assign()
 const clone = obj => Object.assign({}, ...obj);
 ```
 
+Shallow compare is an efficient way to detect changes. It expects you don't mutate data.
+
 #### Deep Comparison
 
 Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
