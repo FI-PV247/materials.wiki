@@ -38,55 +38,6 @@ Just like in many other languages there is a difference between primitives and s
 
 Why this is important to keep in mind, especially in React is because of the way it checks for updates in props of components. React uses shallow comparison which means that by passing objects (and functions) as props, while containing the same values, their references can differ, which can trigger unnecessary change (more on that later).
 
-### Shallow Comparison vs Deep Comparison
-
-Understanding this concept is paramount unless you want to shoot yourself in the foot while working with JS (React).
-
-#### Shallow Comparison
-
-Shallow comparison does check for equality (using `===`). When comparing scalar values (numbers, strings) it compares their values. When comparing objects, it does not compare their's attributes - only their references are compared (e.g. "do they point to the same object in memory?).
-
-Let's consider the following shape of user object
-
-```ts
-user = {
-  name: "John",
-  surname: "Doe"
-};
-```
-
-**Example 1:**
-
-```ts
-const user = this.state.user;
-user.name = "Jane";
-
-console.log(user === this.state.user); // true
-```
-
-Notice you changed the user's name. Even with this change objects are equal. Their references are the same. Meaning no change and no re-render
-
-**Example 2:**
-
-```ts
-const user = clone(this.state.user);
-console.log(user === this.state.user); // false
-```
-
-Now, without any changes to object properties, they are completely different. By cloning the original object you create a new copy, with a different reference.
-
-And the clone function might look like this (ES6 syntax), using `Object.assign()` method, or the Spread operator (more onto it later)
-
-```ts
-const clone = obj => Object.assign({}, ...obj);
-```
-
-#### Deep Comparison
-
-Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
-
-To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` methods (which, however, only works with Number and String and Object literal without function or Symbol properties).
-
 ### Falsy and Truthy values
 
 When using any value type as a boolean JavaScript uses _coercion_ to decide whether the result is considered `true` or `false`. _Truthiness_ or _falseness_ of an expression, therefore, means whether the expression is considered `true` or `false` in this context.
@@ -394,6 +345,55 @@ console.log(goo?.a?.b || 42); // 42 (wrong because 0 is falsy)
 console.log(foo?.a?.b ?? 42); // 42
 console.log(goo?.a?.b ?? 42); // 0
 ```
+
+### Shallow Comparison vs Deep Comparison
+
+Understanding this concept is paramount unless you want to shoot yourself in the foot while working with JS (React).
+
+#### Shallow Comparison
+
+Shallow comparison does check for equality (using `===`). When comparing scalar values (numbers, strings) it compares their values. When comparing objects, it does not compare their's attributes - only their references are compared (e.g. "do they point to the same object in memory?).
+
+Let's consider the following shape of user object
+
+```ts
+user = {
+  name: "John",
+  surname: "Doe"
+};
+```
+
+**Example 1:**
+
+```ts
+const user = this.state.user;
+user.name = "Jane";
+
+console.log(user === this.state.user); // true
+```
+
+Notice you changed the user's name. Even with this change objects are equal. Their references are the same. Meaning no change and no re-render
+
+**Example 2:**
+
+```ts
+const user = clone(this.state.user);
+console.log(user === this.state.user); // false
+```
+
+Now, without any changes to object properties, they are completely different. By cloning the original object you create a new copy, with a different reference.
+
+And the clone function might look like this (ES6 syntax), using `Object.assign()` method, or the Spread operator
+
+```ts
+const clone = obj => Object.assign({}, ...obj);
+```
+
+#### Deep Comparison
+
+Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
+
+To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` methods (which, however, only works with Number and String and Object literal without function or Symbol properties).
 
 ### Functional approach
 
