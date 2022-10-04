@@ -71,6 +71,30 @@ TypeScript can also save your time because instead of having to lookup documenta
 
 Defining data structures in the beginning, using types and interfaces, forces you to think about your app's data structure from the start and make better design decisions.
 
+### `tsconfig.json` file
+
+It's a file that specifies the `tsc` (TypeScript compiler) options and the scope of the project file structure.
+
+```json
+{
+  // all the tsc options
+  "compilerOptions": {
+    // What version of JavaScript to transpile your TS code to
+    "target": "es5",
+    // How to interpret jsx files
+    "jsx": "react",
+    // Allows .js files in the project
+    "allowJs": true,
+    // ...
+  },
+  // Another configuration file to inherit from
+  "extends": "./configs/base",
+  // Which folders/files are part of the project and will be compiled
+  "include": ["src/**/*", "tests/**/*"],
+  // ...
+}
+```
+
 ### Easy to start and adopt
 
 If you want to use TypeScript, it's very easy to get started with it. Are you developing an application that's already written in plain JavaScript? You can introduce TypeScript to your existing project incrementally because it also compiles `.js` files. No need to rewrite your whole codebase at once. You can do it step by step.
