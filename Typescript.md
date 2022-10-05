@@ -86,6 +86,34 @@ Source: [_stateofjs.com_](https://2020.stateofjs.com/en-US/technologies/javascri
 
 </center>
 
+### `tsconfig.json` file
+
+It's a file that specifies the `tsc` (TypeScript compiler) options and the scope of the project file structure.
+
+```ts
+{
+  // all the tsc options
+  "compilerOptions": {
+    // What version of JavaScript to transpile your TS code to
+    "target": "es5",
+    // What (newer) features from TypeScript do you want to use
+    "lib": ["dom", "dom.iterable", "esnext"],
+    // How to interpret jsx files
+    "jsx": "react-jsx",
+    // Lets you set a base directory to resolve non-absolute module names
+    "baseUrl": "./src",
+    // Allows .js files in the project
+    "allowJs": true,
+    // ...
+  },
+  // Another configuration file to inherit from
+  "extends": "./configs/base",
+  // Which folders/files are part of the project and will be compiled
+  "include": ["src/**/*", "tests/**/*"],
+  // ...
+}
+```
+
 ## Fundamentals
 
 The type system represents the different types of values supported by the language. It checks the validity of the supplied values, before they are stored or manipulated by the application. This ensures that the code behaves as expected.
