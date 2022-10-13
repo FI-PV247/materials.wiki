@@ -242,7 +242,7 @@ Lastly there are SVG images that instead of being used in an `img` element can b
 import { ReactComponent as Logo } from './logo.svg';
 
 // Usage
-<Logo style={{ color: 'red' }} className="App-logo" alt="logo" />
+<Logo style={{ color: 'red' }} className="App-logo" />
 
 // Resulting HTML
 <svg
