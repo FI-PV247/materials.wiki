@@ -329,60 +329,24 @@ const Board: FC = () => (
 
 ### Styling
 
-Now that we have the basic components in place, we can focus on styling. First, we would like to make the `Square` components look like an actual square. To achieve a always square component in css we can use the padding trick. In order to work, it needs a `relative` positioned element with `padding-bottom: 100%`, this make it always square. Then inside it, we put a `absolute` positioned element with both its width and height set to `100%`. For the outer element we can use the `Box` component styled with `sx` prop, and then style the inner `Button` with the `sx` prop as well.
+Now that we have the basic components in place, we can focus on styling. First, we would like to make the `Square` components look like an actual square. To achieve this, we can add some css to the `Button` with an `sx` prop. We want the button to be the full width of the grid item and also to maintain same width and height. We can achieve this with `aspect-ratio` and `width` styles.
 
 ```tsx
 const Square: FC = ({ children }) => (
   <Grid item xs={4}>
-    <Box sx={{ position: 'relative', pb: '100%' }}>
-      <Button
-        variant="contained"
-        sx={{
-          position: 'absolute',
-          width: '100%',
-          height: '100%',
-          fontSize: 32
-        }}
-      >
-        {children}
-      </Button>
-    </Box>
+    <Button
+      variant="outlined"
+      sx={{
+        aspectRatio: '1',
+        width: '100%',
+        fontSize: 32
+      }}
+    >
+      <PlayerIcon>{children}</PlayerIcon>
+    </Button>
   </Grid>
 );
 ```
-
-> Using this trick we can also force any other aspect ratio other than 1:1 by changing the padding percentage.
-
-<details>
-<summary>Creating a reusable aspect ratio component</summary>
-
-We can easily create an `Aspect` component that forces given aspect ration on its child component.
-
-```tsx
-const Aspect: FC<{ ratio: number }> = ({ ratio = 100, children }) => (
-  <Box
-    sx={{
-      'position': 'relative',
-      'pb': `${ratio}%`,
-      '& > *': {
-        position: 'absolute !important' as never,
-        width: '100%',
-        height: '100%'
-      }
-    }}
-  >
-    {children}
-  </Box>
-);
-
-// Usage
-// The button will have an aspect ratio 3:2 (66%)
-<Aspect ratio={66}>
-  <Button variant="contained">{children}</Button>
-</Aspect>;
-```
-
-</details>
 
 Then we can add a `Container` component that wraps the whole grid so its max width is limited and consistent. For accessibility correctness we should change its component to `main` since it contains the main content of our page. We can also vertically center the board using css flexbox and `height: '100vh'` (`vh` represents viewport height so 100 is always the height of current window).
 
@@ -450,11 +414,13 @@ type BoardState = [
 ];
 ```
 
-Here TypeScript's utility types can come to rescue. We can write out the expected indexes as a numeric literal type (there are also more advanced automatic options but for this use case this is sufficient). With these indexes we can create a `Partial` `Record` of players. This will allow us to write to an arbitrary index of our "array" object and also provides a neat and safe type to describe our indexes.
+Here TypeScript's utility types can come to rescue. We can declare a constant array that contains all the indexes (since we will also need it later) and derive the index type from it. With these indexes we can create a `Partial` `Record` of players. This will allow us to write to an arbitrary index of our "array" object and also provides a neat and safe type to describe our indexes.
 
 ```ts
-type Indexes = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
-type BoardState = Partial<Record<Indexes, Player>>;
+const BoardIndexes = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
+type BoardIndex = typeof BoardIndexes[number];
+
+type BoardState = Partial<Record<BoardIndex, Player>>;
 ```
 
 Now that we have our state described, we can move on to the next task, implementing a function that sets the board's value on a given index and switches to the next player.
@@ -466,7 +432,7 @@ const Board: FC = () => {
   const [board, setBoard] = useState<BoardState>({});
 
   // Handlers
-  const onSquareClicked = (index: Indexes) => {
+  const onSquareClicked = (index: BoardIndex) => {
     // Disallow clicking on already set square
     if (board[index]) {
       return;
@@ -482,17 +448,13 @@ const Board: FC = () => {
 };
 ```
 
-> In both cases we want to update the value based on the previous one, therefore we use the function setter variant that provides us with the previous value. With the board we want to keep the old state and just add the new change. For the player we want to set it to the other one.
+> In both cases we want to update the value based on the previous one, therefore we use the function setter variant that provides us with the previous value. For the board we want to keep the old state and just add the new change. For the player we want to swap current to the other one.
 
 ### Mouse events
 
 In order to interact with our app, we need to implement and use event handlers. React normalizes events so that they have consistent properties across different browsers. There are many different events and for handling the direct interaction (click or touch) we can use the `onClick` handler. In general, any DOM element can have a `onClick` handler, but there are few recommendations to keep in mind. Mostly for accessibility purposes, it's a good practice to provide an `onClick` handler only on elements that are supposed to be interactive. You can see this property with Chrome's inspect element tool under the `Role` key.
 
-<center>
-
 ![Element role displayed in Chrome dev tools](./assets/elementRole.png)
-
-</center>
 
 This makes sure that for example users that can't use a mouse, can select this element by hitting tab on their keyboard.
 
@@ -502,28 +464,30 @@ Since `Button` is supposed to be interactive and MaterialUI follows these access
 <Button
   variant="contained"
   onClick={() => alert(children)}
-  sx={{ position: 'absolute', width: '100%', height: '100%' }}
+  sx={{ /* ... */ }}
 >
 ```
 
 Now that our `Square` component is properly clickable, we can expand it to expect a callback that is executed when it is clicked.
 
 ```tsx
-type Props = {
+type Props = PropsWithChildren<{
   onClick: () => void;
-};
+}>;
 
 const Square: FC<Props> = ({ onClick, children }) => (
   <Grid item xs={4}>
-    <Box sx={{ position: 'relative', pb: '100%' }}>
-      <Button
-        variant="contained"
-        onClick={onClick}
-        sx={{ position: 'absolute', width: '100%', height: '100%' }}
+    <Button
+      variant="contained"
+      onClick={onClick}
+      sx={{
+          aspectRatio: '1',
+          width: '100%',
+          fontSize: 32
+        }}
       >
-        {children}
-      </Button>
-    </Box>
+      {children}
+    </Button>
   </Grid>
 );
 ```
@@ -532,17 +496,13 @@ This change will give us a compilation error since all usages of the `Square` co
 
 ```tsx
 <Grid container spacing={1}>
-  {([0, 1, 2, 3, 4, 5, 6, 7, 8] as const).map(i => (
-    <Square key={i} onClick={() => onSquareClicked(i)}>
-      {board[i] ?? i}
-    </Square>
-  ))}
+  <Square onClick={() => onSquareClicked(0)}>{board[0] ?? 0}</Square>
+  <Square onClick={() => onSquareClicked(1)}>{board[1] ?? 1}</Square>
+  {/* ... */}
 </Grid>
 ```
 
-Instead of copy pasting same code 9 times we can change it an array of components. We simply start with an array of our indexes (the `as const` is there so TypeScript interprets them as literals) and then `map` them into an array of `Square` components.
-
-> You can notice that a new prop `key={i}` is now provided for the `Square` component. We will explain its function in a later lecture.
+> Right now declaring the `Square` component 9 times just with different index is pretty ugly code duplication. In future lesson, where we talk about component mapping, we will return to this example and replace it with much neater code.
 
 ### Icons
 
@@ -558,7 +518,7 @@ import Circle from '@mui/icons-material/PanoramaFishEye';
 To keep our components small and simple we can extract this logic into a new `PlayerIcon` component which we can use in our `Square` component.
 
 ```tsx
-const PlayerIcon: FC = ({ children }) => {
+const PlayerIcon: FC<PropsWithChildren> = ({ children }) => {
   switch (children) {
     case 'X':
       return <Cross sx={{ color: 'red', fontSize: 'inherit' }} />;
@@ -572,8 +532,4 @@ const PlayerIcon: FC = ({ children }) => {
 
 And that's all we will spoil from this week's task. You can freely use any code from these materials in the assignment but your own creative solutions can and will be awarded.
 
-<center>
-
 ![Preview of how our Tic Tac Toe app looks now](./assets/basicTicTacToe.png)
-
-</center>
