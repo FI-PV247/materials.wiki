@@ -57,7 +57,7 @@ const App: FC<Props> = ({ name }) => {
 When you inspect the type of props you get when using TypeScript, you can see that your Props type is wrapped in a `PropsWithChildren` helper which adds the `children: React.ReactNode` to your props. The children prop is a special prop that each component has and it's value is equal to what you pass to it between its opening and closing tags.
 
 ```tsx
-type Props = { title: string };
+type Props = PropsWithChildren<{ title: string }>;
 
 const Button: FC<Props> = ({ title, children }) => {
   return <button title={title}>{children}</button>;
