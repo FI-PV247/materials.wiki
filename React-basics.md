@@ -164,9 +164,9 @@ First create a new `components` folder and do some minor cleanup of CRA template
 Square component will represent one field in the tic tac toe board.
 
 ```tsx
-import { FC } from 'react';
+import { FC, PropsWithChildren } from 'react';
 
-const Square: FC = ({ children }) => <div>{children}</div>;
+const Square: FC<PropsWithChildren> = ({ children }) => <div>{children}</div>;
 
 export default Square;
 ```
@@ -304,7 +304,7 @@ On screens smaller than `sm` breakpoint (<600px):
 Our tic tac toe board will consist of 3 rows and 3 columns of `Card` components, spaced out in a `Grid`. We can use the fact that by default `Grid` wraps its items into the next row if they don't fit into its 12 columns.
 
 ```tsx
-const Square: FC = ({ children }) => (
+const Square: FC<PropsWithChildren> = ({ children }) => (
   <Grid item xs={4}>
     <Button variant="contained">{children}</Button>
   </Grid>
@@ -332,7 +332,7 @@ const Board: FC = () => (
 Now that we have the basic components in place, we can focus on styling. First, we would like to make the `Square` components look like an actual square. To achieve this, we can add some css to the `Button` with an `sx` prop. We want the button to be the full width of the grid item and also to maintain same width and height. We can achieve this with `aspect-ratio` and `width` styles.
 
 ```tsx
-const Square: FC = ({ children }) => (
+const Square: FC<PropsWithChildren> = ({ children }) => (
   <Grid item xs={4}>
     <Button
       variant="outlined"
