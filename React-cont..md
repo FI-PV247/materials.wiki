@@ -128,6 +128,8 @@ Depending on the value of `children` a different JSX will be returned. This exam
 </>
 ```
 
+However, to prevent shooting yourself in the foot, [preferably use ternaries rather than && in JSX](https://kentcdodds.com/blog/use-ternaries-rather-than-and-and-in-jsx).
+
 ## Lists and keys
 
 Another common use case is iterating over an array and mapping it to a list of components. Because of this, React also accepts arrays wherever `ReactNode` is expected (f.e. return of function components). Every time an array is used instead of single component, React requires us to add to each element a `key` prop. In previous lecture we used an array to map board indexes to `Square` components.
