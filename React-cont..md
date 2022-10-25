@@ -223,7 +223,8 @@ const App = () => (
           </li>
         </ul>
       </nav>
-      /* Routes can be put in whatever order as the router will automatically detect the best route for the current URL */
+      /* Routes can be put in whatever order as the router will automatically detect 
+         the best route for the current URL */
       <Routes>
         {/* Display index page only if pathname is "/" */}
         <Route path="/" element={<Home />} />
@@ -331,7 +332,7 @@ import { Link as RouterLink } from 'react-router-dom';
 const Nav = () => (
   <>
     {/* Inline text link */}
-    <Link component={RouterLink} to="/users">
+    <Link component={RouterLink} to="users">
       Users
     </Link>
     {/* Button link */}
@@ -345,14 +346,14 @@ const Nav = () => (
 );
 ```
 
-#### `useHistory`
+#### `useNavigate`
 
-There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example if you want to redirect user to home page after logging in. This hook returns a [history](https://reactrouter.com/web/api/history) object that can be used to read and manipulate page history.
+There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example, if you want to redirect user to home page after logging in.
 
 ```tsx
 const Login = () => {
-  // History
-  const { push } = useHistory();
+  // Navigate
+  const navigate = useNavigate();
 
   return (
     <form
@@ -365,7 +366,7 @@ const Login = () => {
 
         if (response.ok) {
           // Redirect to homepage after successful login
-          push('/');
+          navigate('/');
         }
       }}
     >
@@ -375,11 +376,10 @@ const Login = () => {
 };
 ```
 
-Most notable functions you get access to through `history` object are:
+The `navigate` function has two signatures:
 
-- `push(path, [state])` - Pushes a new entry onto the history stack
-- `replace(path, [state])` - Replaces the current entry on the history stack. Useful when you don't want to fill browser history with many changes, f.e. updating query string
-- `goBack()` - Same as clicking back button in browser
+- Either pass a `To` value (same type as `<Link to>`) with an optional second `{ replace, state }` arg or
+- Pass the delta you want to go in the history stack. For example, `navigate(-1)` is equivalent to hitting the back button.
 
 ## Theming
 
