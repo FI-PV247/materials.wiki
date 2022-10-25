@@ -238,7 +238,7 @@ const App = () => (
         <Route path="/users/:id" element={<UserProfile />} />
 
         {/* Fallback page to show if no other route matches, and setting its `variant` prop to "NotFound" */}
-        <Route element={<Error variant="NotFound" />} />
+        <Route path="*" element={<Error variant="NotFound" />} />
       </Routes>
     </div>
   </BrowserRouter>
@@ -283,8 +283,9 @@ Before React Router v6, it was up to programmers to add this functionality using
 However, now, just use the convenient `useSearchParams` hook to read and modify the query string in the URL for the current location.
 
 ```tsx
-const App() {
-  /* Like useState hook, useSearchParams returns an array of two values: the current location's search params and a function that may be used to update them.*/
+const App = () => {
+  /* Like useState hook, useSearchParams returns an array of two values: the current location's search params 
+     and a function that may be used to update them */
   let [searchParams, setSearchParams] = useSearchParams();
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -306,17 +307,18 @@ const App() {
 
 ### Navigation
 
-You can't use normal `a` links with `href` attribute to navigate your single page application. Using these links causes the page to reload which is not what we want in SPA. To navigate between routes correctly we have two options:
+You cannot use normal `a` links with `href` attribute to navigate your single-page application. Using these links causes the page to reload which is not what we want in SPA. To navigate between routes correctly we have two options:
 
 #### `Link`
 
-`Link` component from `react-router-dom`. This component server as replacement for `a` links and provides unstyled element.
+`Link` component from `react-router-dom`. This component serves as a replacement for `a` links and provides an unstyled element.
 
 ```tsx
-// Make sure to import from correct package, Link component is also in @mui/material
+// Make sure to import from the correct package, Link component is also in @mui/material
 import { Link } from 'react-router-dom';
 
-const Nav = () => <Link to="/users">Users</Link>;
+// Values (that do not begin with a `/`, e.g. `/users`) are relative to the path of the route that rendered them
+const Nav = () => <Link to="users">Users</Link>;
 ```
 
 Since we are using MUI, we would like to properly style it using MUI's components.
@@ -335,7 +337,7 @@ const Nav = () => (
     {/* Button link */}
     <Button
       component={RouterLink}
-      to="/users" /* `variant="text"` is default */
+      to="users" /* `variant="text"` is default */
     >
       Users
     </Button>
