@@ -207,7 +207,7 @@ yarn add react-router-dom
 Library `react-router-dom` also includes `react-router` base library as its dependency and provides us with browser-specific functionality and components such as `Link` to use in DOM.
 
 ```tsx
-import { BrowserRouter, Switch, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 const App = () => (
   <BrowserRouter>
@@ -223,25 +223,30 @@ const App = () => (
           </li>
         </ul>
       </nav>
-      <Switch>
-        {/* Index page show only (used "exact") if pathname is "/" */}
-        <Route path="/" exact component={Home} />
+      <Routes>
+        {/* Display index page only if pathname is "/" */}
+        <Route path="/" element={<Home />} />
 
-        {/* Page about users show if pathname is "/users" */}
-        <Route path="/users" exact component={Users} />
+        {/* Display page about users, if pathname is "/users" */}
+        <Route path="/users" element={<Users />} />
 
-        {/* Page about specific user show if pathname is "/users/*" with a param named "id" */}
-        <Route path="/users/:id" exact component={Users} />
+        {/* Display child routes of users page, if pathname is "/users" */}
+        <Route path="/users/*" element={<Users />} />
 
-        {/* Fallback page to show if no other route matches, rendered with `render` prop instead of `component` to allow passing additional props */}
-        <Route render={() => <Error variant="NotFound" />} />
-      </Switch>
+        {/* Display page about the specific user, if pathname contains a param named "id" */}
+        <Route path="/users/:id" element={<UserProfile />} />
+
+        {/* Fallback page to show if no other route matches, and setting its `variant` prop to "NotFound" */}
+        <Route element={<Error variant="NotFound" />} />
+      </Routes>
     </div>
   </BrowserRouter>
 );
 
 export default App;
 ```
+
+Extra: In order to render child routes, `<Outlet>` component is used in the parent route. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
 
 ### URL Parameters
 
