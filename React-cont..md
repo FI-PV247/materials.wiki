@@ -198,14 +198,13 @@ Although Single Page Applications are only single page, that does not mean they 
 
 React Router provides us with easy to set up system that conditionally renders our components based on the browser url. This is how a basic React Router setup can look.
 
-To use React Router in DOM we need to install these dependencies:
+To use React Router in DOM we need to install the dependency (type definitions are already shipped with this package, therefore, there is no need to install them separately):
 
 ```
 yarn add react-router-dom
-yarn add -D @types/react-router-dom
 ```
 
-Library `react-router-dom` also includes `react-router` base library as it's dependency and provides us with browser specific functionality and components such as `Link` to use in DOM.
+Library `react-router-dom` also includes `react-router` base library as its dependency and provides us with browser-specific functionality and components such as `Link` to use in DOM.
 
 ```tsx
 import { BrowserRouter, Switch, Route, Link } from 'react-router-dom';
