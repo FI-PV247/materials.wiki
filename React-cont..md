@@ -223,6 +223,7 @@ const App = () => (
           </li>
         </ul>
       </nav>
+      /* Routes can be put in whatever order as the router will automatically detect the best route for the current URL */
       <Routes>
         {/* Display index page only if pathname is "/" */}
         <Route path="/" element={<Home />} />
@@ -246,30 +247,23 @@ const App = () => (
 export default App;
 ```
 
-Extra: In order to render child routes, `<Outlet>` component is used in the parent route. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
+Extra: In order to render child routes, the `<Outlet>` component is used in the parent route in conjunction with `<Route children>`. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
 
 ### URL Parameters
 
-We often want to use not only static routes but also have routes that contain some variable that we can use, like id of the object we want to show. We can use route parameters for that. To specify a parameter for a route, you need to prefix that segment with `:`. We can have multiple parameters and their names are defined by the names provided in the path.
+We often want to use not only static routes but also have routes that contain some variables that we can use, like id of the object we want to show. We can use route parameters for that. To specify a parameter for a route, you need to prefix that segment with `:`. We can have multiple parameters and their names are defined by the names provided in the path.
 
 ```tsx
 // Will have one parameter `{ id: string }`
-<Route path="/users/:id" exact component={Users} />
+<Route path="/users/:id" element={<UserProfile />} />
 
 // Will have two parameters `{ id: string; post: string }`
-<Route path="/users/:id/post/:post" exact component={Posts} />
+<Route path="/users/:id/post/:post" element={<UserPost />} />
 ```
 
-To access the url parameters, you have two options:
-
-1. Either read them from props of a component passed to `Route`s `component` prop. In TypeScript you can set its props to `RouteComponentProps<T>` type, where `T` is an object containing all the params as keys.
-2. Second option is to use the `useParams` hook. Again provide a type to its first generic argument to get proper typings.
+To access the url parameters, use the `useParams` hook. For TypeScript support, do not forget to add a type to its first generic argument.
 
 ```tsx
-const Users: FC<RouteComponentProps<{ id: string }>> = ({ match }) => (
-  <h2>User {match.params.id}</h2>
-);
-
 const Posts = () => {
   const { id, post } = useParams<{ id: string; post: string }>();
   return (
