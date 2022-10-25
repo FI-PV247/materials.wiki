@@ -247,7 +247,7 @@ const App = () => (
 export default App;
 ```
 
-Extra: In order to render child routes, the `<Outlet>` component is used in the parent route in conjunction with `<Route children>`. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
+**Extra:** In order to render child routes, the `<Outlet>` component is used in the parent route in conjunction with `<Route children>`. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
 
 ### URL Parameters
 
@@ -276,49 +276,33 @@ const Posts = () => {
 
 ### Query string
 
-React Router does not directly support using query string values but easily add this functionality using vanilla JavaScript's `URLSearchParams` class. Query string starts with the `?` symbol symbol at the end of a url. After that you can use `key=value` pairs separated by `&`.
+Query string starts with the `?` symbol at the end of a URL, and can be used e.g. for choosing the appearance of a page, or jumping to positions in multimedia content. After the `?` symbol, you can use `key=value` pairs separated by `&`.
+
+Before React Router v6, it was up to programmers to add this functionality using vanilla JavaScript's `URLSearchParams` class, as the library had no direct support for query string values.
+
+However, now, just use the convenient `useSearchParams` hook to read and modify the query string in the URL for the current location.
 
 ```tsx
-// Example using a youtube's video link https://www.youtube.com/watch?v=dw7U3BYMs4U&ab_channel=SteveMould
-const params = new URLSearchParams('?v=dw7U3BYMs4U&ab_channel=SteveMould');
-params.get('v'); // 'dw7U3BYMs4U'
-params.get('ab_channel'); // 'SteveMould'
-```
+const App() {
+  /* Like useState hook, useSearchParams returns an array of two values: the current location's search params and a function that may be used to update them.*/
+  let [searchParams, setSearchParams] = useSearchParams();
 
-In react router we can combine it with the `useLocation` hook and wrap it in a custom hook (more about custom hooks next lecture) for easy reuse.
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // The serialize function here would be responsible for
+    // creating an object of { key: value } pairs from the
+    // fields in the form that make up the query.
+    let params = serializeFormQuery(event.target);
+    setSearchParams(params);
+  }
 
-> `Route` with `exact` flag will ignore the query string part of the url so you can safely use query strings to preserve state that is important when sharing a url and it won't affect your apps routing.
-
-```ts
-const useQueryString = () => new URLSearchParams(useLocation().search);
-```
-
-<details>
-  <summary>
-
-Here is a more advanced version that instead of returning `URLSearchParams` object that you need to call `.get` on, returns a plain object that can also be typed with generic argument.
-
-  </summary>
-
-```ts
-const useQueryString = <T extends Record<string, string>>() => {
-  const params = new URLSearchParams(useLocation().search);
-  return [...params.entries()].reduce(
-    (obj, [key, value]) => ({
-      ...obj,
-      [key]: value
-    }),
-    {} as T
+  return (
+    <div>
+      <form onSubmit={handleSubmit}>{/* ... */}</form>
+    </div>
   );
-};
-
-// Usage
-const params = useQueryString<{ v: string; ab_channel: string }>();
-params.v; // 'dw7U3BYMs4U'
-params.ab_channel; // 'SteveMould'
+}
 ```
-
-</details>
 
 ### Navigation
 
