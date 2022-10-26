@@ -223,8 +223,8 @@ const App = () => (
           </li>
         </ul>
       </nav>
-      /* Routes can be put in whatever order as the router will automatically detect 
-         the best route for the current URL */
+      {/* Routes can be put in whatever order as the router will automatically detect 
+         the best route for the current URL */}
       <Routes>
         {/* Display index page only if pathname is "/" */}
         <Route path="/" element={<Home />} />
