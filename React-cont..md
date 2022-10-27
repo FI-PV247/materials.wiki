@@ -50,7 +50,7 @@ type Props = { name: string; isMe: boolean };
 const Chip: FC<Props> = ({ name, isMe }) => (
   <div>
     {name}
-    {isMe && <PersonIcon title={"It's you"} />}
+    {isMe && <PersonIcon title="It's you" />}
   </div>
 );
 ```
