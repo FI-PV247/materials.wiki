@@ -17,7 +17,7 @@ When a new instance of a component is added to a component tree and renders for 
 <Checkbox>Foo</Checkbox>;
 
 // children receives 'Foo' as a value
-const Checkbox: FC = ({ children }) => {
+const Checkbox: FC<PropsWithChildren> = ({ children }) => {
   // initialValue false is used for the value of checked
   const [checked, setChecked] = useState(false);
   // New function is assigned to toggleChecked
@@ -43,7 +43,7 @@ const Checkbox: FC = ({ children }) => {
 
 ## Rerendering
 
-Component rerenders if its **props** or **state** changes or if its **parent was rerender**. This time as its code is run, hooks use their **memoized** value from the previous render or are executed if their **dependencies** changed which updates the value. Lastly, the returned JSX is compared with the currently rendered one in DOM and if needed, changes are rendered to DOM.
+Component rerenders if its **props** or **state** changes or if its **parent was rerendered**. This time as its code is run, hooks use their **memoized** value from the previous render or are executed if their **dependencies** changed which updates the value. Lastly, the returned JSX is compared with the currently rendered one in DOM and if needed, changes are rendered to DOM.
 
 ### Memoization
 
@@ -57,7 +57,7 @@ Now let's demonstrate all of this in an example.
 
 ```tsx
 // Rerender is triggered when we click on the button
-const Checkbox: FC = ({ children }) => {
+const Checkbox: FC<PropsWithChildren> = ({ children }) => {
   // State is changed to `true`
   const [checked, setChecked] = useState(false);
   // toggleChecked is unchanged since its dependency setChecked has not changed
@@ -86,7 +86,7 @@ const Checkbox: FC = ({ children }) => {
 <Checkbox>Goo</Checkbox>;
 
 // Rerender is triggered because a prop children changed
-const Checkbox: FC = ({ children }) => {
+const Checkbox: FC<PropsWithChildren> = ({ children }) => {
   // State is unchanged and retains value true from previous render
   const [checked, setChecked] = useState(false);
   // toggleChecked and originalTitle remain unchanged
@@ -115,7 +115,7 @@ When a component is removed from the DOM, its resources like initialized hooks a
 
 ```tsx
 // Now as the component unmounts none of its code executes
-const Checkbox: FC = ({ children }) => {
+const Checkbox: FC<PropsWithChildren> = ({ children }) => {
   const [checked, setChecked] = useState(false);
   const toggleChecked = useCallback(() => setChecked(v => !v), [setChecked]);
   const originalTitle = useMemo(() => document.title, []);
