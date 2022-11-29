@@ -197,12 +197,15 @@ yarn create react-app my-app --template cra-template-pwa-typescript
 You will find a new `src/service-worker.ts` and `src/serviceWorkerRegistration.ts` files containing default configuration of caching and everything required to register a service worker. In order to use it, it needs to be registered in the `index.tsx` file first.
 
 ```tsx
-import ReactDOM from 'react-dom';
-
+import ReactDOM from 'react-dom/client';
 import App from './App';
 import { register } from './serviceWorkerRegistration';
 
-ReactDOM.render(<App />, document.getElementById('root'));
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
+
+...
 
 register();
 ```
