@@ -271,7 +271,7 @@ Another problem is that if you want to use client-side routing (React Router), y
 
 ## Firebase Hosting
 
-The second hosting option we will discuss is one provided by Firebase. This option is _free\*_ in the sense that it is limited to 10GB of storage and 360Mb of data transferred per day. But for smaller hobby projects it should be more than enough.
+The second hosting option we will discuss is one provided by Firebase. This option is _free\*_ in the sense that it is limited to 10GB of storage and 360MB of data transferred per day. But for smaller hobby projects it should be more than enough.
 
 To deploy to Firebase Hosting you will need to install the `firebase-tools` package. Note we are using `yarn global add` instead of `yarn add` since we are installing a CLI tool and not a project dependency.
 
