@@ -27,7 +27,7 @@ Discussion around which frontend framework to use keeps constantly evolving and 
 
 <center>
 
-![Popularity of frontend frameworks according to experience over time](![image](https://user-images.githubusercontent.com/14849292/218960972-981f1a3d-6740-4ee8-85ab-eaffabbfa828.png))
+![image](https://user-images.githubusercontent.com/14849292/218961800-d1e7f96d-f21a-4f2c-b8f1-7b2a63a1df88.png)
 Source: [_stateofjs.com_](https://2022.stateofjs.com/en-US/libraries/front-end-frameworks/)
 
 </center>
