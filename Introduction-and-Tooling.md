@@ -227,7 +227,7 @@ While npm provides public free package hosting, they also provide the CLI tool f
 
 ### Yarn
 
-Yarn is an alternative to using npm as your package manager. Historically it was created because npm had many issues but nowadays the difference is not that big and it's more of a preference. In InQool we still prefer yarn and would suggest anyone to use it as well.
+Yarn is an alternative to using npm as your package manager. Historically it was created because npm had many issues but nowadays the difference is not that big and it's more of a preference.
 
 ## Formatters and Linters
 
