@@ -1,4 +1,4 @@
-The main target of the course is to teach the basics of creating frontend applications using React framework and other related technologies. Halfway through the course, you should have enough knowledge to create your own simple React applications. To pass the course, you need to be able to create a functional intermediate single page application in a team, that communicates with some form of backend technology.
+The main target of the course is to teach the basics of creating frontend applications using React framework and other related technologies. Halfway through the course, you should have enough knowledge to create your own simple React applications. To pass the course, you need to be able to create a functional intermediate single-page application in a team, that communicates with some form of backend technology.
 
 ## Topics
 
@@ -23,34 +23,34 @@ https://en.wikipedia.org/wiki/Front-end_web_development
 
 ## Frontend frameworks
 
-Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years React is consistently in lead, apart from few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seem to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
+Discussion around which frontend framework to use keeps constantly evolving and changing but for the last few years, React is consistently in lead, apart from a few contenders like Svelte and Vue. By now everyone has heard about React, and those who tried it seem to stick with it which is definitely good for the health of the community. If you are interested in how frontend trends evolve, check out (and also consider joining next time) the yearly survey by [StateOfJs](https://stateofjs.com/).
 
 <center>
 
-![Popularity of frontend frameworks according to usage](https://stateofx-images.netlify.app/captures/js2020/en-US/front_end_frameworks_section_streams.png)
-Source: [_stateofjs.com_](https://2020.stateofjs.com/en-US/technologies/front-end-frameworks/#front_end_frameworks_experience_ranking)
+![Popularity of frontend frameworks according to experience over time](![image](https://user-images.githubusercontent.com/14849292/218960972-981f1a3d-6740-4ee8-85ab-eaffabbfa828.png))
+Source: [_stateofjs.com_](https://2022.stateofjs.com/en-US/libraries/front-end-frameworks/)
 
 </center>
 
 ## Github
 
-During this course, we will be using Github for distributing, submitting, and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open-source version control system that also powers many more services like Gitlab, Bitbucket, and others. The main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation, and much more. If you feel like you could use a refresh on how git is used you can check out [this multi-part course](https://dev.to/ifierygod/git-and-github-the-complete-guides-chapter-1-23cp) on `dev.to` and/or this [interactive github course](https://lab.github.com/githubtraining/introduction-to-github).
+During this course, we will be using GitHub for distributing, submitting, and reviewing your assignments. Github's core functionality, hosting of repositories, is powered by Git. Git is an open-source version control system that also powers many more services like Gitlab, Bitbucket, and others. The main differences between these services are what they offer on top of base Git functionality like issue management, pull request reviews, documentation, and much more. If you feel like you could use a refresh on how git is used you can check out, for instance, [this multi-part course](https://dev.to/ifierygod/git-and-github-the-complete-guides-chapter-1-23cp) on `dev.to`.
 
 ### Repositories
 
 Repositories are usually used to represent a single project versioned in GitHub. They can be personally owned by a user or owned by an organization. They manage permissions, issues, pull requests, actions, and many more. Your task assignments will belong to the organization [FI-PV247](https://github.com/FI-PV247) which we created for all the resources of this course. It also contains all the assignment templates which are private to anyone not in this organization and a public repository containing the [materials](https://github.com/FI-PV247/materials).
 
-When creating a new repository you need to choose an owner, optional description, and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
+When creating a new repository you need to choose an owner, an optional description, and whether it should be public or private. After creating an empty repository you need to populate it with a git repository from your local machine.
 
 ### Pull requests
 
 PR's (also called merge requests in other services) are functionality that allows joining 2 branches with a common history into one. Usually, repositories have set rules that require someone to review the PR before merging it, or some automation tasks like tests or build to succeed. Also, only select users may be allowed to merge the pull requests.
 
-Another feature of Github is draft pull requests. By creating a draft pull request, you are telling others that this PR is not ready yet and is still in progress. This can be helpful by allowing other team members to see the progress and discuss it during the whole process.
+Another feature of GitHub is draft pull requests. By creating a draft pull request, you are telling others that this PR is not ready yet and is still in progress. This can be helpful by allowing other team members to see the progress and discuss it during the whole process.
 
 ### Actions
 
-Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook Github Actions to trigger various events like new issue/PR, new comment, etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments, one of which sets up the submission instructions and the second one runs the build and lint on submission.
+Actions make it easy to automate all software workflows with Continuous Integration & Continuous Development (CI/CD). Actions allow one to build, test, and deploy their code right from GitHub. You can hook GitHub Actions to trigger various events like new issue/PR, new comment, etc. You can read the full list [here](https://docs.github.com/en/actions/reference/events-that-trigger-workflows). You can find Actions in `.github/workflows` folder each saved in a `.yaml` file. You can find 2 actions in your assignments, one of which sets up the submission instructions and the second one runs the build and lint on submission.
 
 ## Node package manager
 
