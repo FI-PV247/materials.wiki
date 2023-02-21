@@ -395,7 +395,7 @@ Shallow compare is an efficient way to detect changes. It expects you don't muta
 
 Deep comparison determines deep equality between two objects, meaning that during the shallow check if the compared properties are objects, a recursive shallow equality check is performed on these nested objects. 
 
-To create a deep copy, one can utilize `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` methods (which, however, only works with Number and String and Object literal without function or Symbol properties).
+To create a deep copy, one can utilize `structuredClone` [link](https://developer.mozilla.org/en-US/docs/Web/API/structuredClone) function which is part of browser api or `deepClone` function from [lodash library](https://www.geeksforgeeks.org/lodash-_-clonedeep-method/) or `JSON.stringify/parse` methods (which, however, only works with Number and String and Object literal without function or Symbol properties).
 
 ### Functional approach
 
