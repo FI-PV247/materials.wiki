@@ -643,20 +643,6 @@ A more useful use case is to use a union of string literal types as keys. You ca
 
 With these two types, you can get rid of properties that you don't need. Either keep only selected ones with `Pick` or remove unwanted ones with `Omit`.
 
-```ts
-type Student = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  study: string;
-  semester: string;
-  address: string;
-};
-
-type Person = Omit<Student, 'study' | 'semester'>;
-type Redacted = Pick<Student, 'id' | 'semester' | 'study'>;
-```
-
 #### `Pick<Student, 'firstName' | 'lastName'>`
 
 ![Pick example](./assets/tsPick.png)
