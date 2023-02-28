@@ -239,7 +239,7 @@ Sometimes you will need to explicitly change the types yourself. You can do that
 try {
   const parsed = JSON.parse({ foo: 'goo' }) as { foo: string };
 } catch (e) {
-  alert((e as { message?: string })?.message ?? 'Unknown error occurred')
+  alert((e as { message?: string })?.message ?? 'Unknown error occurred');
 }
 ```
 
@@ -248,7 +248,7 @@ While TypeScript lets you override types manually with the `as` operator, these 
 ```ts
 const foo = 1;
 foo as string; // Error
-(foo as unknown) as string // OK
+foo as unknown as string; // OK
 ```
 
 Type casts are a way to tell the compiler "Trust me, I know what I'm doing" so try to use them sparingly.
@@ -331,11 +331,11 @@ You can also mark properties `readonly` which will disallow assigning new values
 ```ts
 type Foo = {
   readonly value: Set<number>;
-}
+};
 
-const foo: Foo = { value: new Set([1,2,3]) }
+const foo: Foo = { value: new Set([1, 2, 3]) };
 
-foo.value = new Set([4,5,6]); // Cannot assign to 'value' because it is a read-only property.
+foo.value = new Set([4, 5, 6]); // Cannot assign to 'value' because it is a read-only property.
 foo.value.add(4); // OK - mutates the value
 ```
 
@@ -518,13 +518,15 @@ By creating a union of types that share one property that has different non-over
 The following example is from a data validation library Zod where a discriminating union is used for a return type of `safeParse` function.
 
 ```ts
-declare function safeParse<T>(data:unknown): { success: true; data: T; } | { success: false; error: unknown; };
+declare function safeParse<T>(
+  data: unknown
+): { success: true; data: T } | { success: false; error: unknown };
 
 const result = safeParse('foo');
 if (result.success) {
-    console.log(result.data);
+  console.log(result.data);
 } else {
-    alert(result.error)
+  alert(result.error);
 }
 ```
 
@@ -593,33 +595,30 @@ We've now added a type variable `T` to the identity function. This `T` allows us
 
 ## Utility types
 
-TypeScript provides several utility types to facilitate common type transformations.
+TypeScript provides several utility types to facilitate common type transformations. We will demonstrate how to use them on following type.
+
+```ts
+type Student = {
+  uco: string;
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  semester?: number;
+  credits: number;
+};
+```
 
 ### `Partial<T>` and `Required<T>`
 
 Can be used to make all properties of a given object required/optional.
 
-```ts
-type Data = {
-  foo: number;
-  goo: string;
-  bar?: boolean;
-};
+#### `Partial<Student>`
 
-type SomeData = Partial<Data>;
-// {
-//   foo?: number;
-//   goo?: string;
-//   bar?: boolean;
-// }
+![Partial example](./assets/tsPartial.png)
 
-type AllData = Required<Data>;
-// {
-//   foo: number;
-//   goo: string;
-//   bar: boolean;
-// }
-```
+#### `Required<Student>`
+
+![Required example](./assets/tsRequired.png)
 
 ### `Record<Keys, Type>`
 
@@ -636,20 +635,9 @@ const dictionary: Dictionary = {
 
 A more useful use case is to use a union of string literal types as keys. You can also get keys of any object with the special operator `keyof`.
 
-```ts
-type Obj = {
-  name: string;
-  age: number;
-  gender: string;
-};
+#### `Record<keyof Student, boolean>`
 
-type Booleans = Record<keyof Obj, boolean>;
-// {
-//   name: boolean;
-//   age: boolean;
-//   gender: boolean;
-// }
-```
+![Record example](./assets/tsRecord.png)
 
 ### `Pick<Type, Keys>` and `Omit<Type, Keys>`
 
@@ -668,6 +656,14 @@ type Student = {
 type Person = Omit<Student, 'study' | 'semester'>;
 type Redacted = Pick<Student, 'id' | 'semester' | 'study'>;
 ```
+
+#### `Pick<Student, 'firstName' | 'lastName'>`
+
+![Pick example](./assets/tsPick.png)
+
+#### `Omit<Student, 'semester' | 'credits'>`
+
+![Omit example](./assets/tsOmit.png)
 
 ## Advanced types
 
