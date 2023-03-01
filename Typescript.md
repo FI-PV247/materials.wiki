@@ -416,7 +416,7 @@ let result4 = buildName('Bob', 'Adams');
 
 To allow function to accept unspecified number of parameters we can use a rest parameter. It always must have an array type and be the last parameter of the function and use a `...` prefix before the parameter name.
 
-```
+```ts
 const getFirstBigger = (val: number, ...args: number[]) => args.find(v => val < v);
 getFirstBigger(29, 21, 1, 9, 16, 38, 11);
 ```
