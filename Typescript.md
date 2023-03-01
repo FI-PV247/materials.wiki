@@ -237,7 +237,7 @@ Sometimes you will need to explicitly change the types yourself. You can do that
 
 ```ts
 try {
-  const parsed = JSON.parse({ foo: 'goo' }) as { foo: string };
+  const parsed = JSON.parse('{ "foo": "goo" }") as { foo: string };
 } catch (e) {
   alert((e as { message?: string })?.message ?? 'Unknown error occurred');
 }
