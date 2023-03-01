@@ -421,6 +421,26 @@ const getFirstBigger = (val: number, ...args: number[]) => args.find(v => val < 
 getFirstBigger(29, 21, 1, 9, 16, 38, 11);
 ```
 
+## Generics
+
+In languages like C# and Java, one of the main tools in the toolbox for creating reusable components is generics, that is, creating a component that can work over a variety of types rather than a single one. This allows users to consume these components and use their own types.
+
+For example, the identity function is a function that will return back whatever is passed in:
+
+```ts
+const identity = <T>(arg: T): T => arg;
+
+// Explicitly set 'T' to be a string as one of the arguments to the function call
+let output = identity<string>('myString');
+// output: string
+
+// Type of 'T' is automatically inferred based on the type of argument passed
+let output = identity('myString');
+// output: string
+```
+
+We've now added a type variable `T` to the identity function. This `T` allows us to capture the type the user provides (e.g. `number`) so that we can use that information later. Here, we use `T` again as the return type.
+
 ## Deriving types
 
 Since TypeScript is free from runtime restrictions of type declarations other statically typed languages need to follow, we get many powerful tools that can derive new types from existing ones, creating strong dependencies between them. This can lead to a more robust code base, resistant to refactoring-related bugs.
@@ -489,7 +509,9 @@ const foo = 'Hello'; // type: 'Hello'
 let goo = 'World'; // type: string
 ```
 
-We can also use a special `as const` typecast to tell TypeScript that the type should be narrowed down. Apart from narrowing literal types where possible, this cast also narrows down arrays to tuples.
+### Const cast type narrowing
+
+We can use a special `as const` typecast to tell TypeScript that the type should be *narrowed* down. Apart from narrowing literal types where possible, this cast also narrows down arrays to tuples.
 
 ```ts
 const foo = {
@@ -572,26 +594,6 @@ type Entry = Entries[number]; // Date
 type LanguagesTuple = ['en', 'cz', 'sk'];
 type Language = LanguagesTuple[number]; // 'en' | 'cz' | 'sk'
 ```
-
-## Generics
-
-In languages like C# and Java, one of the main tools in the toolbox for creating reusable components is generics, that is, creating a component that can work over a variety of types rather than a single one. This allows users to consume these components and use their own types.
-
-For example, the identity function is a function that will return back whatever is passed in:
-
-```ts
-const identity = <T>(arg: T): T => arg;
-
-// Explicitly set 'T' to be a string as one of the arguments to the function call
-let output = identity<string>('myString');
-// output: string
-
-// Type of 'T' is automatically inferred based on the type of argument passed
-let output = identity('myString');
-// output: string
-```
-
-We've now added a type variable `T` to the identity function. This `T` allows us to capture the type the user provides (e.g. `number`) so that we can use that information later. Here, we use `T` again as the return type.
 
 ## Utility types
 
