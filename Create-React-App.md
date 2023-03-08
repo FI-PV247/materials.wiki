@@ -16,7 +16,7 @@ A Single Page Application feels much faster to the user, because instead of wait
 
 The main negative of SPAs is how heavily they rely on JavaScript, which means that developers need to think about performance, and they can run slowly on some older devices. Also mechanisms like web crawlers and indexers don't run the page's JavaScript code so discoverability of SPAs can suffer because of that.
 
-## Create React App
+## Create React App TO BE REPLACED WITH VITE
 
 If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://reactjs.org/docs/create-a-new-react-app.html) provides us with multiple options on what toolchain to use. We will be using **Create React App** environment since it's aimed at SPAs and is easy to start with.
 
