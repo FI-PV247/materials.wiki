@@ -36,9 +36,13 @@ npm create vite@latest
 
 > Select React as framework and then Typescript + SWC
 
-
 ### Created files
 
+<center>
+
+![Files created by the template](./assets/viteFiles.png)
+
+</center>
 
 - **public**: This folder contains all static files that should be included in your built website. All files here will be accessible on the same route as they are here in this folder, so let's say we have a file `public/documents/conditions.pdf` in our source. You can then access this file at `<<homepage>>/documents/conditions.pdf`.
 - **public/index.html**: Contains a template for HTML document. You can find the root element here that is used by ReactDOM to render your React app into.
