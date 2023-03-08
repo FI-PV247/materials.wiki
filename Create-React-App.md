@@ -18,6 +18,8 @@ The main negative of SPAs is how heavily they rely on JavaScript, which means th
 
 ## Create React App
 
+TO BE DELETED
+
 If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://reactjs.org/docs/create-a-new-react-app.html) provides us with multiple options on what toolchain to use. We will be using **Create React App** environment since it's aimed at SPAs and is easy to start with.
 
 ### Why should we use toolchain like CRA
