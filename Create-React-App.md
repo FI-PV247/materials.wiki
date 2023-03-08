@@ -16,29 +16,30 @@ A Single Page Application feels much faster to the user, because instead of wait
 
 The main negative of SPAs is how heavily they rely on JavaScript, which means that developers need to think about performance, and they can run slowly on some older devices. Also mechanisms like web crawlers and indexers don't run the page's JavaScript code so discoverability of SPAs can suffer because of that.
 
-## Create React App TO BE REPLACED WITH VITE
+## Vite
 
-If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://reactjs.org/docs/create-a-new-react-app.html) provides us with multiple options on what toolchain to use. We will be using **Create React App** environment since it's aimed at SPAs and is easy to start with.
+If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://reactjs.org/docs/create-a-new-react-app.html) provides us with multiple options on what toolchain to use. React's recommended tool for creating new SPA is **Create React App**. It uses webpack as bundlerer, which does not scale well. It's fine for small projects, but with growing number of modules, the time needed to build project increases.
 
-### Why should we use toolchain like CRA
+The more recommended way for building new react applications is [Vite](https://vitejs.dev/). Unlike CRA, Vite uses native ES modules, which are supported by all modern web browsers. Vite bundles modules into chunks using esbuild, which performs much better than webpack. When using CRA, on every change in a single file, all of the modules are bundled again, which takes some time. Vite uses Hot Module Replacement (HMR) mechanism - it updates only the file, which was edited, other stay cached.
 
-Creating a modern JavaScript application isn't about writing code and running it in the browser. It takes multiple steps and many technologies to think about before your code becomes a hosted website on the internet. Create React App takes care of these steps for us in a easy to maintain package.
+### Why should we use toolchain like CRA or Vite
+
+Creating a modern JavaScript application isn't about writing code and running it in the browser. It takes multiple steps and many technologies to think about before your code becomes a hosted website on the internet. Vite or CRA takes care of compiling and bundling your application. You don't need to take care of configuring all of these things. When using these toolchains, all you need to care about is your code. You can override some rules in webpack or esbuild config if you need, though.
 
 ### Getting started
 
-To create a new react app using this tool, you simply need to run:
+To create a new react app using Vite, you simply need to run:
 
 ```
-npx create-react-app <<my-app>> --template typescript
+npm create vite@latest
 ```
 
-> Default CRA template uses JavaScript so to use TypeScrip we need to add flag `--template typescript`
+> Select React as framework and then Typescript + SWC
 
-This will create a folder with name `my-app` in your current folder and prepare all the required files in it ready to build.
 
 <center>
 
-![Files created by the template](./assets/craFiles.png)
+![Files created by the template](./assets/viteFiles.png)
 
 </center>
 
