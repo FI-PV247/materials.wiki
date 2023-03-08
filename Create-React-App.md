@@ -18,7 +18,7 @@ The main negative of SPAs is how heavily they rely on JavaScript, which means th
 
 ## Vite
 
-If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://reactjs.org/docs/create-a-new-react-app.html) provides us with multiple options on what toolchain to use. React's recommended tool for creating new SPA is **Create React App**. It uses webpack as bundlerer, which does not scale well. It's fine for small projects, but with growing number of modules, the time needed to build project increases.
+If we want to create a new SPA project using React, we don't need to start from scratch. React's [documentation about this topic](https://beta.reactjs.org/learn/start-a-new-react-project) provides us with multiple options on what toolchain to use. React's recommended tool for creating new SPA is **Create React App**. It uses webpack as bundlerer, which does not scale well. It's fine for small projects, but with growing number of modules, the time needed to build project increases.
 
 The more recommended way for building new react applications is [Vite](https://vitejs.dev/). Unlike CRA, Vite uses native ES modules, which are supported by all modern web browsers. Vite bundles modules into chunks using esbuild, which performs much better than webpack. When using CRA, on every change in a single file, all of the modules are bundled again, which takes some time. Vite uses Hot Module Replacement (HMR) mechanism - it updates only the file, which was edited, other stay cached.
 
@@ -45,48 +45,43 @@ npm create vite@latest
 </center>
 
 - **public**: This folder contains all static files that should be included in your built website. All files here will be accessible on the same route as they are here in this folder, so let's say we have a file `public/documents/conditions.pdf` in our source. You can then access this file at `<<homepage>>/documents/conditions.pdf`.
-- **public/index.html**: Contains a template for HTML document. You can find the root element here that is used by ReactDOM to render your React app into.
+- **index.html**: Contains a template for HTML document. You can find the root element here that is used by ReactDOM to render your React app into.
   ```html
   <div id="root" />
   ```
 - **src**: This folder should contain all our code (ts/tsx/css etc.) and built assets (more about building assets later).
-- **src/index.tsx**: Entry point to our application. This is where the build starts from, adding all the imports. It contains a call to `ReactDOM.render` that renders your React application (provided as a first argument) to the DOM element provided as a second argument.
-  ```jsx
-  ReactDOM.render(<App />, document.getElementById('root'));
+- **src/main.tsx**: Entry point to our application. This is where the build starts from, adding all the imports. It contains a call to `ReactDOM.render` that renders your React application (provided as a first argument) to the DOM element provided as a second argument.
+  ```tsx
+  ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
   ```
-- **src/App.tsx**: Contains example CRA page in a `App` function component (more on how components work in next lesson) and also few imports.
+- **src/App.tsx**: Contains example Vite page in a `App` function component (more on how components work in next lesson) and also few imports.
 
   ```tsx
-  import logo from './logo.svg';
+  import { useState } from 'react';
+
+  import reactLogo from './assets/react.svg';
   import './App.css';
 
-  function App() {
+  const App = () => {
     return <div className="App">{/* ... */}</div>;
-  }
+  };
 
   export default App;
   ```
 
-  > This template is using old function syntax of JavaScript which with the linter config we are using will be transformed to use new arrow syntax (also used in examples below).
-
 - **package.json**: Pre-filled package settings file. Contains default dependencies and scripts.
-  > Since we won't be using `jest` or `web-vitals` for now, we can remove them from dependencies. Also we can move all the `@types` and `typescript` packages to `devDependencies` to better distinguish them.
 
 ### Running and building
 
-All the CRA functionality is hidden under the `react-scripts` dependency. This package also provides few scripts that can run your app in dev mode or create a production build.
+Vite provides three scripts in it's template.
 
-To run your code in development mode use the `start` script. This will start up a local development server for your on `localhost:3000` address in watch mode (rebuilds when it detects changes in your source code).
-
-```
-yarn start
-```
-
-To create a production build of your application use the `build` script. This will produce an optimized build ready to be deployed in `/build` folder.
-
-```
-yarn build
-```
+- `dev`: This script will run your app in development mode with HMR (Hot Module Replacement) support that refreshes the app as you make changes to source files.
+- `build`: This script will create a production ready bundle of your app in `dist` folder which can be then deployed.
+- `preview`: Since Vite uses multiple optimizations and shortcuts to make development experience faster, what you see in dev mode may not be 100% same as what the final build will contain. Because of this, Vite provides the preview script which will run your production built app from `dist` locally.
 
 ## ES6 Modules
 
@@ -170,39 +165,37 @@ const Hello = () => <div>Hello world!</div>;
 This code is then compiled into vanilla JavaScript.
 
 ```ts
-const Hello = () =>
-  /*#__PURE__*/ React.createElement('div', null, 'Hello world!');
+import { jsx as _jsx } from 'react/jsx-runtime';
+
+const Hello = () => _jsx('div', { children: 'Hello world' });
 ```
 
-All the JSX code is transformed into `React.createElement` calls. This means that you don't really have to use JSX at all.
+All the JSX code is transformed into `_jsx` calls. This means that you don't really have to use JSX at all.
 
 In older React releases, because JSX was compiled into a `React.createElement` call, you always had to have a `import React from 'react';` at the top of your file in order for it to work. In the newer versions of React you no longer need to ([full article](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html)).
 
 ### Differences between JSX and HTML
 
 ```tsx
-// `className` instead of `class`
-<div className="box">Hello world!</div>
-
-// Inline styles with camelCased names
-<div style={{ display: 'flex', flexDirection: 'column' }} />
-
-// Shorthand for boolean props
-<a href="/foo.png" download />
-
-// JavaScript function as a prop
-<button onClick={() => alert('Hello!!')}>Hello world!</button>
-
-// JavaScript variable as a child
-<div>Hello {attr}!</div>
-
-// React component (must start with uppercase letter)
-<App />
+<>
+  // `className` instead of `class`
+  <div className="box">Hello world!</div>
+  // Inline styles with camelCased names
+  <div style={{ display: 'flex', flexDirection: 'column' }} />
+  // Shorthand for boolean props
+  <a href="/foo.png" download />
+  // JavaScript function as a prop
+  <button onClick={() => alert('Hello!!')}>Hello world!</button>
+  // JavaScript variable as a child
+  <div>Hello {attr}!</div>
+  // React component (must start with uppercase letter)
+  <App />
+</>
 ```
 
-## Styles and images in Create React App
+## Styles and images in Vite
 
-Create React App provides different loaders for resource files such as css stylesheets or images that you will most likely need in your apps right out of the box.
+Vite provides different loaders for resource files such as css stylesheets or images that you will most likely need in your apps right out of the box.
 
 ### CSS
 
@@ -216,49 +209,68 @@ import './App.css';
 
 ### Images
 
-You can also import static image files that you want to bundle into your application. They are different from files in the `/public` folder since these files will be copied during the build process into `/static/media` folder.
+You can also import static image files that you want to bundle into your application. They are different from files in the `/public` folder since these files will be bundled during the build process into `/assets` folder.
 
 ```tsx
-import logo from './logo.svg';
+// Image from Vite template located in /src/assets/react.svg
+import reactLogo from './assets/react.svg';
 
 // Usage
-<img src={logo} className="App-logo" alt="logo" />
+<img src={reactLogo} className="logo react" alt="React logo" />
 
 // Resulting HTML
-<img src="/static/media/logo.a7f48d81.svg" class="App-logo" alt="logo">
+<img src="/assets/react-b2c456b3.svg" class="logo react" alt="React logo">
 ```
 
 If you want to use images from the `/public` folder you can do so by using their relative url.
 
 ```tsx
-// Image from CRA template located in /public/logo512.png
-<img src="/logo512.png" className="App-logo" alt="logo" />
+// Image from Vite template located in /public/vite.svg
+<img src="/vite.svg" className="logo" alt="Vite logo" />
 
 // Resulting HTML
-<img src="/logo512.png" class="App-logo" alt="logo">
+<img src="/vite.svg" class="logo" alt="Vite logo">
 ```
 
-Lastly there are SVG images that instead of being used in an `img` element can be inlined into the DOM. This allows you to f.e. manipulate them with css.
+### Inlining SVG images
+
+Lastly there are SVG images that instead of being used in an `img` element can be inlined into the DOM. This mean they won't have to be fetched and also allows you to apply css styles to them.
+
+To properly import SVGs as markup in Vite, we need to add [vite-plugin-svgr](https://www.npmjs.com/package/vite-plugin-svgr). Start by installing this dependency.
+
+```
+npm i -D vite-plugin-svgr
+```
+
+Then add it to `vite.config.ts`.
+
+```ts
+// ...
+import svgr from 'vite-plugin-svgr';
+
+export default defineConfig({
+  plugins: [react(), svgr()]
+});
+```
+
+And lastly we need to add it's type definitions for typescript into `src/vite-env.d.ts`.
+
+```ts
+/// <reference types="vite/client" />
+/// <reference types="vite-plugin-svgr/client" />
+```
+
+Now we can use the `ReactComponent` named export when importing a svg file.
 
 ```tsx
-import { ReactComponent as Logo } from './logo.svg';
+import { ReactComponent as ReactLogo } from './assets/react.svg';
 
 // Usage
-<Logo style={{ color: 'red' }} className="App-logo" />
+<ReactLogo className="logo react" title="React logo" />
 
 // Resulting HTML
-<svg
-  viewBox="0 0 841.9 595.3"
-  color="#61DAFB" // Original color from SVG
-  class="App-logo"
-  alt="logo"
-  style="color: red;" // Our provided inline color
->
-  {/* ... */}
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="logo react" preserveAspectRatio="xMidYMid meet" viewBox="0 0 256 228" title="React logo">{/* ... */}</svg>
 ```
-
-> In order for this example to take effect in the CRA template, you need to make a small change in `logo.svg`. Change the `fill` of `g` node to `currentColor` and add `color` attribute to the root `svg` node with the original value `#61davb`. This ensures that when applying inline styles the svg's color will be overwritten with what we provide.
 
 ## Compilation and Bundling
 
@@ -275,6 +287,4 @@ What are all the steps in getting a React app from a source code to a bundled pa
 - Bundle the code into chunks that are faster to download and can also be lazily loaded on demand
 - Minify all the chunks so they are as small and as easy to download as possible
 
-All of this is taken care of by Create React App and that's one of the main reasons of using it. Under the hood, it uses 2 main tools to achieve this, the [Babel compiler](https://babeljs.io/) and the [Webpack bundler](https://webpack.js.org/) together with multiple plugins for these tools.
-
-You can see how Create React App works byt running `yarn eject` script. This is a **one way** operation that removes the `react-scripts` dependency and instead unpacks all that it does directly into your project. If you want to do something that is not supported by CRA, you can eject from the template and by giving up easy maintenance (updating `react-scripts` package) you will be able to fully customize CRA's build process.
+All of this is taken care of by Vite and that's one of the main reasons of using it. Under the hood, it uses 2 main tools to achieve this, [SWC](https://swc.rs/) and [ESbuild](https://esbuild.github.io/) together with multiple plugins for these tools.
