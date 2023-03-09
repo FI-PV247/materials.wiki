@@ -107,7 +107,7 @@ export default App;
 
 ### Named export
 
-They export your variables under specified names. In the CRA template, there are no named exports but we can add some as can be seen below.
+They export your variables under specified names. In the Vite template, there are no named exports but we can add some as can be seen below.
 
 ```tsx
 export const a = 1;
