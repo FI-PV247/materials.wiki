@@ -192,119 +192,151 @@ const UncontrolledForm = () => (
 );
 ```
 
-## React Router
+## Routing in React
 
 Although Single Page Applications are only single page, that does not mean they can't use different url's for different parts of the app.
 
-React Router provides us with easy to set up system that conditionally renders our components based on the browser url. This is how a basic React Router setup can look.
+We will be using a package, that is currently in beta version, but is very promising and provides complete type-safety. Another option is to use React router, which is also a solid option.
 
-To use React Router in DOM we need to install the dependency (type definitions are already shipped with this package, therefore, there is no need to install them separately):
+### How to setup
+
+As mentioned, tanstack router is still in beta version and docs for that is not completed as well. You can view this repository, where I created step-by-step guide, how to start new project with Vite and implement basic tanstack router.
+
+You need to install tanstack react-router package
+
+`yarn add @tanstack/react-router@beta`
+
+This library includes all components that we're going to need. Note that tanstack router docs wants you to install @tanstack/router and work with components from this package, but it won't work :)
+
+### Create root route
 
 ```
-yarn add react-router-dom
+import { RootRoute } from "@tanstack/react-router"
+
+const rootRoute = new RootRoute()
 ```
 
-Library `react-router-dom` also includes `react-router` base library as its dependency and provides us with browser-specific functionality and components such as `Link` to use in DOM.
+Another routes can be created by calling `new Route()`. To achieve maximum typesafety, you need to specify `getParentRoute` callback to each route. Let's start by creating index route.
 
-```tsx
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+> It might seem we've already created root route, but if we want to create any subroutes (for example `/blog`), we need to create also `indexRoute` and specify parent route as `rootRoute`
 
-const App = () => (
-  <BrowserRouter>
+```
+const rootRoute = new RootRoute()
+
+const indexRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  component: () => (
     <div>
-      {/* Navigation will be rendered on all pages */}
-      <nav>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/users">Users</Link>
-          </li>
-        </ul>
-      </nav>
-      {/* Routes can be put in whatever order as the router will automatically detect 
-         the best route for the current URL */}
-      <Routes>
-        {/* Display index page only if pathname is "/" */}
-        <Route path="/" element={<Home />} />
-
-        {/* Display page about users, if pathname is "/users" */}
-        <Route path="/users" element={<Users />} />
-
-        {/* Display child routes of users page, if pathname is "/users" */}
-        <Route path="/users/*" element={<Users />} />
-
-        {/* Display page about the specific user, if pathname contains a param named "id" */}
-        <Route path="/users/:id" element={<UserProfile />} />
-
-        {/* Fallback page to show if no other route matches, and setting its `variant` prop to "NotFound" */}
-        <Route path="*" element={<Error variant="NotFound" />} />
-      </Routes>
+      <h1>Index</h1>
     </div>
-  </BrowserRouter>
-);
-
-export default App;
+  ),
+})
 ```
 
-**Extra:** In order to render child routes, the `<Outlet>` component is used in the parent route in conjunction with `<Route children>`. For more information, [read here](https://reactrouter.com/en/main/components/outlet).
 
-### URL Parameters
+Let's also created already mentioned subroute `/blog`. Again, we create first a route, that has `rootRoute` set as parent route. Then, we create index route, that has `blogRoute` set as parent route.
 
-We often want to use not only static routes but also have routes that contain some variables that we can use, like id of the object we want to show. We can use route parameters for that. To specify a parameter for a route, you need to prefix that segment with `:`. We can have multiple parameters and their names are defined by the names provided in the path.
+```
+const blogRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "/blog",
+})
 
-```tsx
-// Will have one parameter `{ id: string }`
-<Route path="/users/:id" element={<UserProfile />} />
-
-// Will have two parameters `{ id: string; post: string }`
-<Route path="/users/:id/post/:post" element={<UserPost />} />
+const blogIndexRoute = new Route({
+  getParentRoute: () => blogRoute,
+  path: "/",
+  component: () => <h1>Blog Index</h1>,
+})
 ```
 
-To access the url parameters, use the `useParams` hook. For TypeScript support, do not forget to add a type to its first generic argument.
+### Splat/Wildcard routes
 
-```tsx
-const Posts = () => {
-  const { id, post } = useParams<{ id: string; post: string }>();
-  return (
-    <h2>
-      Post {post} of user {id}
-    </h2>
-  );
-};
+Let's imagine that each blog has its own "slug" and we can route each blog post as `/blog/slug`. We can do it with tanstack router using `$`
+
+> Note that now we don't create both postRoute and postIndexRoute. As long as we don't want to create any subroute for /blog/slug, we don't need to create index route.
+
+```
+const postRoute = new Route({
+  getParentRoute: () => blogRoute,
+  path: "$slug",
+  component: () => {
+    const { slug } = useParams()
+
+    return <h1>Blog Post: {slug}</h1>
+  },
+})
+```
+
+Inside a page /blog/slug, we can determine on what slug we're currently at by calling `const { slug } = useParams()`. We can then fetch data from API for this slug for example.
+
+### Route tree
+
+We need to specify `routeTree`, that will later be passed to Router. We specify each route and add subroutes as children. Note that for example `blogIndexRoute` is a child of `blogRoute`
+
+```
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  blogRoute.addChildren([blogIndexRoute, postRoute]),
+])
+```
+
+### Router and types
+
+Finally, we can create our router. In order to have great typesafety, we need to specify router type and declare it in module @tanstack/react-router
+
+```
+const router = new Router({ routeTree: routeTree })
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: typeof router
+  }
+}
+```
+
+Then we can use our router like that in App component:
+
+```
+function App() {
+  return <RouterProvider router={router} />
+}
 ```
 
 ### Query string
 
 Query string starts with the `?` symbol at the end of a URL, and can be used e.g. for choosing the appearance of a page, or jumping to positions in multimedia content. After the `?` symbol, you can use `key=value` pairs separated by `&`.
 
-Before React Router v6, it was up to programmers to add this functionality using vanilla JavaScript's `URLSearchParams` class, as the library had no direct support for query string values.
+With tanstack query, we can create fully type safe query parameters on each route. Even before React router v6, developers needed to handle search params with vanilla javascript. You can read more about tanstack search (query) params [here](https://tanstack.com/router/v1/docs/guide/search-params).
 
-However, now, just use the convenient `useSearchParams` hook to read and modify the query string in the URL for the current location.
+Simple example, how to use search param `page` in `/blog` route. We will use [zod](https://zod.dev/) for typescript object validation. We can create `blogSearchSchema` to specify shape of search params for `/blog` route.
 
 ```tsx
-const App = () => {
-  /* Like useState hook, useSearchParams returns an array of two values: the current location's search params 
-     and a function that may be used to update them */
-  let [searchParams, setSearchParams] = useSearchParams();
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    // The serialize function here would be responsible for
-    // creating an object of { key: value } pairs from the
-    // fields in the form that make up the query.
-    let params = serializeFormQuery(event.target);
-    setSearchParams(params);
-  }
-
-  return (
-    <div>
-      <form onSubmit={handleSubmit}>{/* ... */}</form>
-    </div>
-  );
-}
+const blogSearchSchema = z.object({
+  page: z.number().optional(),
+})
 ```
+
+Then, we need to add `validateSearch` callback for our `/blog` Route.
+
+```tsx
+const blogRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "/blog",
+  validateSearch: (search) => {
+    return blogSearchSchema.parse(search)
+  },
+})
+```
+
+Then, you can specify `search` prop for `Link` component that is used for navigation. VScode will suggest you correct search param `page` and also will check for type of this param.
+
+```tsx
+<Link to="blog" search={{ page: 1 }}>
+    To Blog index
+</Link>
+```
+
 
 ### Navigation
 
@@ -312,74 +344,29 @@ You cannot use normal `a` links with `href` attribute to navigate your single-pa
 
 #### `Link`
 
-`Link` component from `react-router-dom`. This component serves as a replacement for `a` links and provides an unstyled element.
-
-```tsx
-// Make sure to import from the correct package, Link component is also in @mui/material
-import { Link } from 'react-router-dom';
-
-// Values (that do not begin with a `/`, e.g. `/users`) are relative to the path of the route that rendered them
-const Nav = () => <Link to="users">Users</Link>;
-```
-
-Since we are using MUI, we would like to properly style it using MUI's components.
-
-```tsx
-// Here we need to rename one of the imported Link components
-import { Button, Link } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
-
-const Nav = () => (
-  <>
-    {/* Inline text link */}
-    <Link component={RouterLink} to="users">
-      Users
-    </Link>
-    {/* Button link */}
-    <Button
-      component={RouterLink}
-      to="users" /* `variant="text"` is default */
-    >
-      Users
-    </Button>
-  </>
-);
-```
+Mentioned above.
 
 #### `useNavigate`
 
-There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example, if you want to redirect user to home page after logging in.
+There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example, if you want to redirect user after clicking some button, for example after clicking login button.
 
 ```tsx
-const Login = () => {
-  // Navigate
-  const navigate = useNavigate();
+const indexRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  component: () => {
+    const navigate = useNavigate()
 
-  return (
-    <form
-      onSubmit={async e => {
-        e.preventDefault();
-        // Send login request to BE
-        const response = await fetch('/api/login', {
-          method: 'POST' /* ... */
-        });
-
-        if (response.ok) {
-          // Redirect to homepage after successful login
-          navigate('/');
-        }
-      }}
-    >
-      {/* ... */}
-    </form>
-  );
-};
+    return (
+      <div>
+        <button onClick={() => navigate({ to: "/blog", search: { page: 1 } })}>
+          Button navigates to blog route
+        </button>
+      </div>
+    )
+  },
+})
 ```
-
-The `navigate` function has two signatures:
-
-- Either pass a `To` value (same type as `<Link to>`) with an optional second `{ replace, state }` arg or
-- Pass the delta you want to go in the history stack. For example, `navigate(-1)` is equivalent to hitting the back button.
 
 ## Theming
 
