@@ -216,6 +216,24 @@ import { RootRoute } from '@tanstack/react-router';
 const rootRoute = new RootRoute();
 ```
 
+If you want to have some layout, that will apply to all of your routes, you can specify it here in rootRoute like this:
+
+```tsx
+const rootRoute = new RootRoute({
+  component: () => (
+    <div>
+      <nav>My navigation</nav>
+
+      {/* This element will render component, that is specified in a certain route. 
+          For instance if current location is "/blog", it will render component `() => <h1>Blog Index</h1>`... 
+          It will render null if current location is "/"
+      */}
+      <Outlet />
+    </div>
+  )
+});
+```
+
 Create another route by calling `new Route()`. To achieve maximum type safety, you need to specify `getParentRoute` callback for each route. Let's start by creating index route.
 
 > It might seem we've already created root route, but if we want to create any subroutes (for example `/blog`), we need to also create `indexRoute` and specify parent route as `rootRoute`
