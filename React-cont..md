@@ -301,6 +301,7 @@ Finally, we can create our router. In order to have great type safety, we need t
 const router = new Router({ routeTree: routeTree });
 
 declare module '@tanstack/react-router' {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface Register {
     router: typeof router;
   }
