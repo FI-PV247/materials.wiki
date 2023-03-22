@@ -203,7 +203,7 @@ As mentioned above, tanstack router is still in beta version and docs for it are
 You need to install tanstack react-router package
 
 ```
-yarn add @tanstack/react-router@beta
+npm install @tanstack/react-router@beta
 ```
 
 This library includes all building blocks that we're going to need. Note that tanstack router docs want you to install `@tanstack/router` and work with components from this package, but it won't work :)
