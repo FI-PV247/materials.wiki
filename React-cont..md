@@ -288,7 +288,8 @@ We need to specify `routeTree`, that will later be passed to Router. We specify 
 ```ts
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  blogRoute.addChildren([blogIndexRoute, postRoute])
+  blogRoute.addChildren([blogIndexRoute, postRoute]),
+  notFoundRoute
 ]);
 ```
 
