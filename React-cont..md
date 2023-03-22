@@ -1,4 +1,4 @@
-This lesson is aimed at building on your React basics knowledge. Now, we are going to show you the ways of doing things even better than in the previous lesson. All examples extend the Tic-Tac-Toe game created in the previous lesson.
+This lesson is aimed at building on your React basics knowledge and introducing more React specific concepts. All examples extend the Tic-Tac-Toe game created in the previous lesson.
 
 ## Fragments
 
@@ -46,8 +46,8 @@ Now if we inspect the resulting HTML there are no redundant elements in the DOM.
 With inline JavaScript we can easily show/hide parts of the component tree. The simplest example of conditional rendering can look something like this.
 
 ```tsx
-type Props = { name: string; isMe: boolean };
-const Chip: FC<Props> = ({ name, isMe }) => (
+type Props = { name: string; isMe?: boolean };
+const Chip = ({ name, isMe }: Props) => (
   <div>
     {name}
     {isMe && <PersonIcon title="It's you" />}
@@ -57,17 +57,17 @@ const Chip: FC<Props> = ({ name, isMe }) => (
 
 Let's say we have this `Chip` component that can be used for listing users. We can use the `isMe` prop to distinguish current user from the others by conditionally showing an icon next to the name.
 
-Why this example works? First of all you need to know that there are values which if passed to JSX, nothing get's rendered.
+Why this example works? First of all you need to know that there are values which if passed to JSX, don't render at all. Those are:
 
 ```tsx
-<div>
+<>
   {true}
   {false}
   {''}
   {[]}
   {null}
   {undefined}
-</div>
+</>
 ```
 
 Next, we need to talk about how JavaScript evaluates boolean expressions. They are evaluated lazily, always returning first value that makes evaluating the rest redundant, so for `||` chain it's the first **truthy** value and for `&&` chain it's the first **falsy** value.
@@ -77,9 +77,9 @@ console.log(0 || 'foo' || 'goo'); // 'foo'
 console.log('foo' && 0 && 'goo'); // 0
 ```
 
-And this is why we can write the expression in the first example and it behaves as expected. If `isMe` is `false` the whole expression returns false, therefor nothing gets rendered. If `isMe` is `true`, last truthy expression is returned which is the `PersonIcon` component.
+And this is why we can write the expression in the first example and it behaves as expected. If `isMe` is `false`, the whole expression returns **false**, therefore nothing gets rendered. If `isMe` is `true`, last truthy expression is returned which is the **PersonIcon** component.
 
-> Keep in mind that not all falsy values will not be rendered by React. A common mistake is using array `.length` as a condition to check for empty array.
+Keep in mind that not all falsy values won't show up in resulting HTML. A common mistake is with receiving `0` when using array `.length` as a condition to check for empty array.
 
 ```tsx
 // This example will render '0' for empty array here
@@ -132,7 +132,7 @@ However, to prevent shooting yourself in the foot, [preferably use ternaries rat
 
 ## Lists and keys
 
-Another common use case is iterating over an array and mapping it to a list of components. Because of this, React also accepts arrays wherever `ReactNode` is expected (f.e. return of function components). Every time an array is used instead of single component, React requires us to add to each element a `key` prop. In previous lecture we used an array to map board indexes to `Square` components.
+Another common use case is iterating over an array and mapping it to a list of components. Because of this, React also accepts arrays wherever `ReactNode` is expected (f.e. return of function components). Every time an array is used instead of single component, React requires us to add a `key` prop to each element. In previous lecture we used an array to map board indexes to `Square` components.
 
 ```tsx
 <Grid container spacing={1}>
@@ -144,13 +144,13 @@ Another common use case is iterating over an array and mapping it to a list of c
 </Grid>
 ```
 
-**Keys** are used by React to identify individual elements of the array. They must be unique and they also should stay the same for individual elements no matter the order. These keys are then used to rerender only the elements that changed. Using array indexes is not recommended since if the order of items change, also their keys change. The `key` prop always needs to be on the top-most element you are rendering in an array.
+**Keys** are used by React to identify individual elements of the array. They must be unique and they also should stay the same for individual elements no matter the order. These keys are then used to rerender only the elements that changed. Using array indexes is not recommended since if the order of items change, their keys change as well. The `key` prop always needs to be on the top-most element you are rendering in an array.
 
-## Forms
+## Controlled vs Uncontrolled elements
 
-HTML form elements work a little bit differently than static elements because they naturally need to store user input. There are 3 basic HTML form elements: `input`, `textarea`, `select`.
+Interactive HTML elements like form elements work a little bit differently than static elements because they need to store their state. There are 3 basic HTML form elements: `input`, `textarea`, `select` and also other interactive elements like `details` or `dialog`.
 
-In React there are two approaches we can choose when dealing with form components. They can either be **controlled** or **uncontrolled**. The main difference is that **controlled** elements have their value directly controlled by React while with **uncontrolled** elements, you must access their value through their DOM reference.
+In React there are two approaches we can choose when dealing with interactive HTML elements. They can either be **controlled** or **uncontrolled**. The main difference is that **controlled** elements have their value directly controlled by React while with **uncontrolled** elements, the state is handled by the HTML itself and you must access their value through their DOM reference.
 
 Let's demonstrate the differences in an example. To create a new controlled input element we need a state (`useState` hook) and a `onChange` handler.
 
@@ -174,19 +174,17 @@ const ControlledForm = () => {
 
 > We must provide an initial value to the `useState` hook, otherwise React would interpret the input as uncontrolled at first and then complain that you are switching between two approaches after setting its value.
 
-To create an uncontrolled input, we must provide it with an `id` in order to find it in our form in `onSubmit` event.
+To create an uncontrolled input, we must provide it with an `name` in order to find it in our form in `onSubmit` event.
 
 ```tsx
 const UncontrolledForm = () => (
   <form
     onSubmit={e => {
       e.preventDefault();
-      console.log({
-        email: (e.target as any)['email']?.value
-      });
+      console.log({ email: (e.target as any).email?.value });
     }}
   >
-    <input id="email" />
+    <input name="email" />
     <button>Submit</button>
   </form>
 );
@@ -200,54 +198,55 @@ We will be using a package, that is currently in beta version, but is very promi
 
 ### How to setup
 
-As mentioned, tanstack router is still in beta version and docs for that is not completed as well. You can view this repository, where I created step-by-step guide, how to start new project with Vite and implement basic tanstack router.
+As mentioned above, tanstack router is still in beta version and docs for it are not fully completed. You can view this repository, where I created step-by-step guide, on how to start new project with Vite and implement basic tanstack router.
 
 You need to install tanstack react-router package
 
-`yarn add @tanstack/react-router@beta`
+```
+yarn add @tanstack/react-router@beta
+```
 
-This library includes all components that we're going to need. Note that tanstack router docs wants you to install @tanstack/router and work with components from this package, but it won't work :)
+This library includes all building blocks that we're going to need. Note that tanstack router docs want you to install `@tanstack/router` and work with components from this package, but it won't work :)
 
 ### Create root route
 
+```ts
+import { RootRoute } from '@tanstack/react-router';
+
+const rootRoute = new RootRoute();
 ```
-import { RootRoute } from "@tanstack/react-router"
 
-const rootRoute = new RootRoute()
-```
+Create another route by calling `new Route()`. To achieve maximum type safety, you need to specify `getParentRoute` callback for each route. Let's start by creating index route.
 
-Another routes can be created by calling `new Route()`. To achieve maximum typesafety, you need to specify `getParentRoute` callback to each route. Let's start by creating index route.
+> It might seem we've already created root route, but if we want to create any subroutes (for example `/blog`), we need to also create `indexRoute` and specify parent route as `rootRoute`
 
-> It might seem we've already created root route, but if we want to create any subroutes (for example `/blog`), we need to create also `indexRoute` and specify parent route as `rootRoute`
-
-```
-const rootRoute = new RootRoute()
+```tsx
+const rootRoute = new RootRoute();
 
 const indexRoute = new Route({
   getParentRoute: () => rootRoute,
-  path: "/",
+  path: '/',
   component: () => (
     <div>
       <h1>Index</h1>
     </div>
-  ),
-})
+  )
+});
 ```
 
+Let's also create already mentioned sub-route `/blog`. Again, we first create a route, that has `rootRoute` set as parent route. Then, we create index route, that has `blogRoute` set as parent route.
 
-Let's also created already mentioned subroute `/blog`. Again, we create first a route, that has `rootRoute` set as parent route. Then, we create index route, that has `blogRoute` set as parent route.
-
-```
+```tsx
 const blogRoute = new Route({
   getParentRoute: () => rootRoute,
-  path: "/blog",
-})
+  path: '/blog'
+});
 
 const blogIndexRoute = new Route({
   getParentRoute: () => blogRoute,
-  path: "/",
-  component: () => <h1>Blog Index</h1>,
-})
+  path: '/',
+  component: () => <h1>Blog Index</h1>
+});
 ```
 
 ### Splat/Wildcard routes
@@ -256,16 +255,16 @@ Let's imagine that each blog has its own "slug" and we can route each blog post 
 
 > Note that now we don't create both postRoute and postIndexRoute. As long as we don't want to create any subroute for /blog/slug, we don't need to create index route.
 
-```
+```tsx
 const postRoute = new Route({
   getParentRoute: () => blogRoute,
-  path: "$slug",
+  path: '$slug',
   component: () => {
-    const { slug } = useParams()
+    const { slug } = useParams();
 
-    return <h1>Blog Post: {slug}</h1>
-  },
-})
+    return <h1>Blog Post: {slug}</h1>;
+  }
+});
 ```
 
 Inside a page /blog/slug, we can determine on what slug we're currently at by calling `const { slug } = useParams()`. We can then fetch data from API for this slug for example.
@@ -274,32 +273,32 @@ Inside a page /blog/slug, we can determine on what slug we're currently at by ca
 
 We need to specify `routeTree`, that will later be passed to Router. We specify each route and add subroutes as children. Note that for example `blogIndexRoute` is a child of `blogRoute`
 
-```
+```ts
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  blogRoute.addChildren([blogIndexRoute, postRoute]),
-])
+  blogRoute.addChildren([blogIndexRoute, postRoute])
+]);
 ```
 
 ### Router and types
 
-Finally, we can create our router. In order to have great typesafety, we need to specify router type and declare it in module @tanstack/react-router
+Finally, we can create our router. In order to have great type safety, we need to augment `@tanstack/react-router` module.
 
-```
-const router = new Router({ routeTree: routeTree })
+```ts
+const router = new Router({ routeTree: routeTree });
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router
+    router: typeof router;
   }
 }
 ```
 
-Then we can use our router like that in App component:
+We can then use our router like this in `App` component:
 
-```
+```tsx
 function App() {
-  return <RouterProvider router={router} />
+  return <RouterProvider router={router} />;
 }
 ```
 
@@ -309,12 +308,12 @@ Query string starts with the `?` symbol at the end of a URL, and can be used e.g
 
 With tanstack query, we can create fully type safe query parameters on each route. Even before React router v6, developers needed to handle search params with vanilla javascript. You can read more about tanstack search (query) params [here](https://tanstack.com/router/v1/docs/guide/search-params).
 
-Simple example, how to use search param `page` in `/blog` route. We will use [zod](https://zod.dev/) for typescript object validation. We can create `blogSearchSchema` to specify shape of search params for `/blog` route.
+Simple example, on how to use search param `page` in `/blog` route. We will use [zod](https://zod.dev/) for typescript object validation. We can create `blogSearchSchema` to specify shape of search params for `/blog` route.
 
 ```tsx
 const blogSearchSchema = z.object({
-  page: z.number().optional(),
-})
+  page: z.number().optional()
+});
 ```
 
 Then, we need to add `validateSearch` callback for our `/blog` Route.
@@ -322,25 +321,24 @@ Then, we need to add `validateSearch` callback for our `/blog` Route.
 ```tsx
 const blogRoute = new Route({
   getParentRoute: () => rootRoute,
-  path: "/blog",
-  validateSearch: (search) => {
-    return blogSearchSchema.parse(search)
-  },
-})
+  path: '/blog',
+  validateSearch: search => {
+    return blogSearchSchema.parse(search);
+  }
+});
 ```
 
-Then, you can specify `search` prop for `Link` component that is used for navigation. VScode will suggest you correct search param `page` and also will check for type of this param.
+Then, you can specify `search` prop for `Link` component that is used for navigation. VScode will suggest you correct search param `page` and will also check type of this param.
 
 ```tsx
 <Link to="blog" search={{ page: 1 }}>
-    To Blog index
+  To Blog index
 </Link>
 ```
 
-
 ### Navigation
 
-You cannot use normal `a` links with `href` attribute to navigate your single-page application. Using these links causes the page to reload which is not what we want in SPA. To navigate between routes correctly we have two options:
+You can't use normal `a` links with `href` attribute to navigate your single-page application. Using these links causes the page to reload which is not what we want in SPA. To navigate between routes correctly we have two options:
 
 #### `Link`
 
@@ -348,29 +346,29 @@ Mentioned above.
 
 #### `useNavigate`
 
-There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example, if you want to redirect user after clicking some button, for example after clicking login button.
+There is also a hook option to use for navigation. This is useful for indirect route manipulation, for example, if you want to redirect user after clicking submit button of a login form.
 
 ```tsx
 const indexRoute = new Route({
   getParentRoute: () => rootRoute,
-  path: "/",
+  path: '/',
   component: () => {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     return (
       <div>
-        <button onClick={() => navigate({ to: "/blog", search: { page: 1 } })}>
+        <button onClick={() => navigate({ to: '/blog', search: { page: 1 } })}>
           Button navigates to blog route
         </button>
       </div>
-    )
-  },
-})
+    );
+  }
+});
 ```
 
 ## Theming
 
-Often you want to declare a consistent set of rules for the styling of your app, a theme. It is recommended to extract repeating values in your CSS/JS into constants (good programming practice). For example you may want all of your title texts to have the same font size, and all your components have the consistent padding in the application. To avoid unwanted _"magic values"_ it's much smarter to extract your paddings, colors etc. into constants. Then, you can easily change them for all your elements in one place. We are going to show you the MUI's approach.
+Often you want to declare a consistent set of rules for the styling of your app, a theme. It is recommended to extract repeating values in your CSS/JS into constants (good programming practice). For example you may want all of your title texts to have the same font size, and all your components to have consistent padding across whole application. To avoid unwanted _"magic values"_ it's much smarter to extract your paddings, colors etc. into constants. Then, you can easily change them for all your elements in one place. We are going to show you the MUI's approach.
 
 The theme specifies the color of the components, darkness of the surfaces, default variants of buttons, etc.
 
@@ -412,7 +410,7 @@ export const theme = createTheme({
 });
 ```
 
-In order for the background of your app to change to the dark color, you should also use the `CssBaseline` component. This component is similar to `sanitize.css` collection of styles you've used in previous assignment and it servers teh same purpose.
+In order for the background of your app to change to the dark color, you should also use the `CssBaseline` component. This component is similar to `sanitize.css` collection of styles you've used in previous assignment and it servers the same purpose.
 
 ```tsx
 const App = () => (
