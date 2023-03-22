@@ -269,6 +269,18 @@ const postRoute = new Route({
 
 Inside a page /blog/slug, we can determine on what slug we're currently at by calling `const { slug } = useParams()`. We can then fetch data from API for this slug for example.
 
+### Not found route
+
+If user wants to access a route, that does not exist, we may want to display him some 404 page. We can achieve it like this. See [Route matching](https://tanstack.com/router/v1/docs/guide/route-matching) how it works.
+
+```tsx
+const notFoundRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "*",
+  component: () => <h1>Not Found</h1>,
+})
+```
+
 ### Route tree
 
 We need to specify `routeTree`, that will later be passed to Router. We specify each route and add subroutes as children. Note that for example `blogIndexRoute` is a child of `blogRoute`
