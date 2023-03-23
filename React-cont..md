@@ -426,7 +426,7 @@ export const theme = createTheme({
 
 ```tsx
 const App = () => (
-  <MuiThemeProvider theme={theme}>{/* Rest of you app */}</MuiThemeProvider>
+  <ThemeProvider theme={theme}>{/* Rest of you app */}</ThemeProvider>
 );
 ```
 
