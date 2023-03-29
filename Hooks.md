@@ -313,7 +313,7 @@ In `onSquareClicked` we need to add the `board` to the dependency array. What's 
 
 ## "Advanced" hooks
 
-Here are a couple more hooks that are commonly used, however, will not be required to be used in this class. For more information about the hooks, [check the official documentation](https://react.dev/reference/react).
+Here are a couple more hooks that are commonly used, however, will not be required to be used in this class. For more information about the hooks, [check out the official documentation](https://react.dev/reference/react).
 
 ### `useLayoutEffect` hook
 
@@ -330,6 +330,27 @@ It's important to note that because `useLayoutEffect` runs synchronously, it can
 `useRef` is a built-in hook in React that allows you to create a mutable reference to a DOM element or to a value, which persists between component re-renders.
 
 The main use case for `useRef` is to access a DOM element and its properties or methods in your component's logic, without triggering a re-render when its value changes. It can also be used to store a value that persists between renders, like an object, array, or function, without triggering a state update.
+
+```tsx
+import { useRef } from 'react';
+
+function MyComponent() {
+  const inputRef = useRef(null);
+
+  function handleClick() {
+    inputRef.current.focus();
+  }
+
+  return (
+    <div>
+      <input type="text" ref={inputRef} />
+      <button onClick={handleClick}>Focus input</button>
+    </div>
+  );
+}
+```
+
+In this example, we create a reference to the input element using `useRef`, and then use it to focus the input when the button is clicked. Without using `useRef`, we would have needed to add state to our component to store the value of the input, and then use that state to update the input's value and focus it, which would have triggered a re-render.
 
 ## Custom hooks
 
