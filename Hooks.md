@@ -311,6 +311,26 @@ const onSquareClicked = useCallback((index: Indexes) => {
 
 In `onSquareClicked` we need to add the `board` to the dependency array. What's complicating it now is its usage. This time it's not passed as a value but called inside an inline arrow function. Because of this, the `Square` component receives a different reference for each render anyway. In this case, there is no benefit from using `useCallback` so we are better off just keeping the handler as it was before.
 
+## "Advanced" hooks
+
+Here are a couple more hooks that are commonly used, however, will not be required to be used in this class. For more information about the hooks, [check the official documentation](https://react.dev/reference/react).
+
+### `useLayoutEffect` hook
+
+In React, `useLayoutEffect` is a hook that is similar to `useEffect`, but with a few important differences.
+
+While `useEffect` is asynchronous and runs after the component has rendered, `useLayoutEffect` is synchronous and runs before the browser has a chance to paint the screen. This means that any updates made inside of `useLayoutEffect` will be visible to the user immediately, without any flicker or delay.
+
+The main use case for `useLayoutEffect` is when you need to measure or manipulate the DOM in some way that affects the layout of the page. For example, if you need to measure the size of an element and use that size to position other elements on the page, you would want to do that inside of `useLayoutEffect`.
+
+It's important to note that because `useLayoutEffect` runs synchronously, it can potentially cause performance issues if it's used excessively or if it does a lot of work. In general, you should only use `useLayoutEffect` when you absolutely need to manipulate the layout of the page, and you should try to keep the amount of work that it does to a minimum.
+
+### `useRef` hook
+
+`useRef` is a built-in hook in React that allows you to create a mutable reference to a DOM element or to a value, which persists between component re-renders.
+
+The main use case for `useRef` is to access a DOM element and its properties or methods in your component's logic, without triggering a re-render when its value changes. It can also be used to store a value that persists between renders, like an object, array, or function, without triggering a state update.
+
 ## Custom hooks
 
 You can also define your own hooks in React to more easily reuse code or to keep your components cleaner.
