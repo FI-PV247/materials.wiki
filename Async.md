@@ -304,7 +304,7 @@ Authentication is another service provided by Firebase. There are many supported
 After setting everything up in the Firebase console, we can get to the implementation. Start by adding the firebase package.
 
 ```
-yarn add firebase
+npm install firebase
 ```
 
 Now we need to initialize the firebase app. Add new file `utils/firebase.ts` where all Firebase related code will be placed. Copy `firebaseConfig` from the project settings page mentioned before.
