@@ -3,9 +3,9 @@
 - Team of 2-3 students
 - README.md containing specification and scope of the project
 - Access to source code
-- Presentation of the project (~5 min)
-  - project overview and demo
-  - highlight interesting parts of your code (used libraries, custom hooks etc.)
+- Presentation of the project (~10 min)
+  - project overview and demo (~5 min)
+  - highlight interesting parts of your code (used libraries, custom hooks etc.) (~5 min)
 
 ## Technological requirements
 
