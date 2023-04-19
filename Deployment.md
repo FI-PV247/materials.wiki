@@ -266,10 +266,10 @@ Another problem is that if you want to use client-side routing (React Router), y
 
 ## Vercel
 
-One of the easiest way to deploy your web application is to use [Vercel](https://vercel.com/home). It has a Hobby plan, that should be more than enough for your projects. Sign up to vercel using your Github account preferably. 
+One of the easiest ways to deploy your web application is to use [Vercel](https://vercel.com/home). It has a Hobby plan, that should be more than enough for your personal projects. Sign up to Vercel using your Github accoun. 
 
-You'll see your (empty) dashboard of your projects. Click to "Add new ..." and pick "Project". You should see your repositories on github. If you don't, click on "Adjust Github's permissions". Then click import, vercel will detect, that you're using Vite for building you app. If you need any environment variables, you can add them in this step. After that, you can complete your deploy.
+You'll see your (empty) dashboard of your projects. Click "Add new..." and pick "Project". You should see your repositories on github (if you don't, click on "Adjust Github's permissions"). Vercel automatically tries to detect what tool to build the repository with, so you should see a Vite logo next to the repository name. If you need any environment variables, you can add them in the next step. Here you can also optionally customize your build and deploy steps, but these are pre-configured. Now all that remains is to confirm and your project will  be created and begin to deploy.
 
-Vercel assigns url based on your repository name. You can adjust it to whatever (free) domain you want. Also note that vercel automatically configures CD for your project. It also sets up [preview urls](https://vercel.com/docs/concepts/deployments/preview-deployments#preview-urls), which means that if you create pull request, it will generate unique public url of your changes, that you can share with anybody.
+Vercel assigns urls based on your repository name. You can adjust it to whatever name you want or add a custom domain if you own one (Vercel also sells custom domains directly, but they are usually more expensive then from other vendors). Also note that vercel automatically configures CD for your project. It also sets up [preview urls](https://vercel.com/docs/concepts/deployments/preview-deployments#preview-urls), for your pull requests, where you can preview the changes and also share them with others.
 
 Vercel does not provide just with deployment of your app, you can set up cron jobs, edge functions and more.
