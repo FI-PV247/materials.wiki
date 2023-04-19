@@ -84,33 +84,6 @@ For comparison, the production build, created by CRA will have the following JS 
 - `runtime-main.[hash].js`
   - Webpack runtime logic files
 
-## Metadata and SEO
-
-After your page is built and deployed, it may be accessed in many different ways and actual real people opening the page is just one use case. Features like preview links or indexability by search engines are expected to work and that's something that frontend developers should properly set up. Getting deep into Search Engine Optimization isn't a part of this course (since React's client-side rendering doesn't play well with indexing bots) but as an example, we can prepare at least some basics.
-
-A nice starting point can be [metatags.io](https://metatags.io/) where you can prepare basic meta tags for various sites to use when showing preview links.
-
-```html
-<!-- Primary Meta Tags -->
-<title>Meta Tags — Preview, Edit and Generate</title>
-<meta name="title" content="..." />
-<meta name="description" content="..." />
-
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="..." />
-<meta property="og:url" content="..." />
-<meta property="og:title" content="..." />
-<meta property="og:description" content="..." />
-<meta property="og:image" content="..." />
-
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content="..." />
-<meta property="twitter:title" content="..." />
-<meta property="twitter:description" content="..." />
-<meta property="twitter:image" content="..." />
-```
-
 ## Environment variables
 
 There are multiple environments, where the application can be running. The environments can generally be divided into categories like Local, Testing, Staging, or Production. The actual number and types of environments can vary depending on the character of the application and internal company processes. But there will always be at least a Local/Dev and a Production environment present. If we want to use the same codebase for each of them, we need to provide a way of setting environment variables that will control the behavior of our application. Examples of things we often control can be the following:
@@ -176,6 +149,33 @@ You can also define multiple `.env` files that will be used based on the target,
 
 - `.env`: default
 - `.env.development`, `.env.test`, `.env.production`: environment-specific
+
+## Metadata and SEO
+
+After your page is built and deployed, it may be accessed in many different ways and actual real people opening the page is just one use case. Features like preview links or indexability by search engines are expected to work and that's something that frontend developers should properly set up. Getting deep into Search Engine Optimization isn't a part of this course (since React's client-side rendering doesn't play well with indexing bots) but as an example, we can prepare at least some basics.
+
+A nice starting point can be [metatags.io](https://metatags.io/) where you can prepare basic meta tags for various sites to use when showing preview links.
+
+```html
+<!-- Primary Meta Tags -->
+<title>Meta Tags — Preview, Edit and Generate</title>
+<meta name="title" content="..." />
+<meta name="description" content="..." />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="..." />
+<meta property="og:url" content="..." />
+<meta property="og:title" content="..." />
+<meta property="og:description" content="..." />
+<meta property="og:image" content="..." />
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:url" content="..." />
+<meta property="twitter:title" content="..." />
+<meta property="twitter:description" content="..." />
+<meta property="twitter:image" content="..." />
+```
 
 ## Progressive Web App
 
