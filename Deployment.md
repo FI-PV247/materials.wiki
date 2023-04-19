@@ -264,60 +264,12 @@ There are a few negatives to keep in mind though. Deployed site is completely st
 
 Another problem is that if you want to use client-side routing (React Router), you will need to find some workaround (`HashRouter` in React Router's case) that works around the fact that there is no way of setting up custom routes for GitHub Pages hosted sites.
 
-## TODO: Change to Vercel Firebase Hosting
+## Vercel
 
-The second hosting option we will discuss is one provided by Firebase. This option is _free\*_ in the sense that it is limited to 10GB of storage and 360MB of data transferred per day. But for smaller hobby projects it should be more than enough.
+One of the easiest way to deploy your web application is to use [Vercel](https://vercel.com/home). It has a Hobby plan, that should be more than enough for your projects. Sign up to vercel using your Github account preferably. 
 
-To deploy to Firebase Hosting you will need to install the `firebase-tools` package. Note we are using `yarn global add` instead of `yarn add` since we are installing a CLI tool and not a project dependency.
+You'll see your (empty) dashboard of your projects. Click to "Add new ..." and pick "Project". You should see your repositories on github. If you don't, click on "Adjust Github's permissions". Then click import, vercel will detect, that you're using Vite for building you app. If you need any environment variables, you can add them in this step. After that, you can complete your deploy.
 
-```
-yarn global add firebase-tools
-```
+Vercel assigns url based on your repository name. You can adjust it to whatever (free) domain you want. Also note that vercel automatically configures CD for your project. It also sets up [preview urls](https://vercel.com/docs/concepts/deployments/preview-deployments#preview-urls), which means that if you create pull request, it will generate unique public url of your changes, that you can share with anybody.
 
-> You also need to add the yarn bin directory to your path so this global CLI too can be easily run from your command line. You can see your yarn bin path by running yarn global bin.
-
-Then you need to log in to your Firebase account using the firebase tools CLI.
-
-```
-firebase login
-```
-
-Now we can initialize the hosting project. This will take us through a setup process, where you can configure everything required.
-
-```
-firebase init hosting
-```
-
-First, choose the existing project option and select a firebase project to you want your hosted site to be linked to.
-
-```
-? Please select an option: Use an existing project
-? Select a default Firebase project for this directory: project-id (Project)
-```
-
-Then set the public directory to the `build` folder where `index.html` file will be since that is the output directory of `react-scripts build`. Also, we want to set up single-page application routing.
-
-```
-? What do you want to use as your public directory? build
-? Configure as a single-page app (rewrite all urls to /index.html)? Yes
-```
-
-One of the neat features is integration with GitHub repositories. It will automatically set up Github Actions that build and deploy your page when you commit to the repository.
-
-```
-? For which GitHub repository would you like to set up a GitHub workflow? (format: user/repository) user/repository
-? Set up the workflow to run a build script before every deploy? Yes
-? What script should be run before every deploy? yarn && yarn build
-? Set up automatic deployment to your site's live channel when a PR is merged? Yes
-? What is the name of the GitHub branch associated with your site's live channel? master
-```
-
-> This is the most basic setup and there are many ways to improve it. For example instead of deploying on every commit to master you can change it so it's deployed from a new production branch on PR merge.
-
-Now that initialization is done you should see a few new files added `firebase.json`, `.firebaserc`, few `yml` files setting up Github actions in `.github\workflows\` folder. After committing these changes your page should be automatically deployed by GitHub Actions and accessible on either `PROJECT_ID.web.app` or `PROJECT_ID.firebaseapp.com` URLs.
-
-### Conclusion
-
-Unlike GH Pages, Firebase Hosting works with SPA client-side routing which is nice. Also since you already need to have a Firebase project set up, you can more easily use other services such as Cloud Functions, etc.
-
-One thing to remember is that Firebase Hosting has limits for free accounts, which you most likely won't hit with some hobby project, but it's another reason to keep optimizations such as caching in mind.
+Vercel does not provide just with deployment of your app, you can set up cron jobs, edge functions and more.
