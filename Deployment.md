@@ -179,33 +179,21 @@ A nice starting point can be [metatags.io](https://metatags.io/) where you can p
 
 ## Progressive Web App
 
-In short, Progressive Web Apps are websites that can behave as native apps, work offline and make use of caching techniques to load faster and be more responsive. Many websites (like Twitter) are PWAs without you even realizing it, just try to disable your internet connection and you will see that they still load without content.
+In short, Progressive Web Apps are websites that behave as if they were native apps, work offline, and make use of caching techniques to load faster and be more responsive. Many websites (like Twitter) are PWAs, you can find out which by disabling your internet connection or inspecting the page in dev tools.
 
-### PWA in Create React App
+### PWA in Vite
 
-Create React App implements everything a PWA needs to function. All you need to do is initialize the provided service worker (since CRA 4 is no longer in the default template). You can try out the template by creating a new react app:
+In order to make your vite app PWA compliant, you can use the `vite-plugin-pwa` package.
 
 ```
-yarn create react-app my-app --template cra-template-pwa-typescript
+npm i -D vite-plugin-pwa
 ```
 
-You will find new `src/service-worker.ts` and `src/serviceWorkerRegistration.ts` files containing the default configuration of caching and everything required to register a service worker. In order to use it, it needs to be registered in the `index.tsx` file first.
+You then need to properly set it up by following [their guide](https://vite-pwa-org.netlify.app/guide/).
 
-```tsx
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import { register } from './serviceWorkerRegistration';
+Many features like automatic updating or assets caching and hashing are enabled and ready with no additional setup needed. All you need to do is provide proper icons, meta tags in `index.thml` and manifest in the plugin options.
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
-
-...
-
-register();
-```
-
-### manifest.json
+### manifest
 
 The web app manifest is a JSON file that tells the browser about your Progressive Web App and how it should behave when installed on the user's desktop or mobile device. A typical manifest file includes the app name, the icons the app should use, and the URL that should be opened when the app is launched.
 
@@ -217,7 +205,7 @@ There are many free hosting services where you can host your single-page React a
 
 ### Github Pages
 
-This is one of the easiest options (assuming you are using GitHub for hosting of your git repository). Each repository can be published directly from your versioned source code.
+This is one of the easiest options (assuming you are using GitHub for hosting your git repository). Each repository can be published directly from your versioned source code.
 
 Prerequisites are:
 
@@ -232,37 +220,15 @@ There is also one special case where if you create a repository named `GITHUB_US
 
 To redeploy the page all you need to do is push a new commit to the gh-pages branch and GitHub actions will take care of the rest.
 
-### `gh-pages` package
+### Vite
 
-To make it even easier for deploying CRA apps specifically, there is a `gh-pages` package that you can use to deploy your app with a single command.
-
-```
-yarn add -D gh-pages
-```
-
-After adding this package to the dev dependencies you need to make some changes to your `package.json`.
-
-```jsonc
-{
-  // ...
-  // homepage is optional with GITHUB_USERNAME.github.io special case
-  "homepage": "https://GITHUB_USERNAME.github.io/REPOSITORY_NAME",
-  // ...
-  "scripts": {
-    "predeploy": "yarn build",
-    "deploy": "gh-pages -d build"
-    // ...
-  }
-}
-```
-
-Now by running `yarn deploy` your app will get built by `react-scripts` and pushed to `gh-pages` branch in your repository.
+To deploy your Vite project to Github Pages, you can follow [these instructions](https://vitejs.dev/guide/static-deploy.html#github-pages). By using the Github Action from 2nd step, the whole process of deploying can be completely automated so it triggers every time you push some new changes to your repository.
 
 ### Conclusion
 
 There are a few negatives to keep in mind though. Deployed site is completely static which means that in order to achieve some server-side functionality you would have to look for other solutions.
 
-Another problem is that if you want to use client-side routing (React Router), you will need to find some workaround (`HashRouter` in React Router's case) that works around the fact that there is no way of setting up custom routes for GitHub Pages hosted sites.
+Another problem is that if you want to use client-side routing, you will need to find some workaround that works around the fact that there is no way of setting up custom routes for GitHub Pages hosted sites.
 
 ## Vercel
 
