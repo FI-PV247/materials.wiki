@@ -328,7 +328,7 @@ The input value is held in the `query` state and on submit we push its value to 
 Let's add the final form library to our project:
 
 ```
-yarn add final-form react-final-form
+npm i final-form react-final-form
 ```
 
 #### Form component
@@ -437,7 +437,7 @@ Caching is a hugely important part of building performant and optimal web servic
 Start by adding the react-query package to your project
 
 ```
-yarn add react-query
+npm i @tanstack/react-query
 ```
 
 Now we need to add the `QueryClientProvider`, a context provider that accepts an instance of `QueryClient` that we can optionally set up with some global options but the defaults are quite reasonable. What's great about React Query is its dev tools. We can add `ReactQueryDevtools` component into our app and we should see the React Query logo in bottom left corner of our app that opens the dev tools. These dev tools are automatically hidden in the production build.

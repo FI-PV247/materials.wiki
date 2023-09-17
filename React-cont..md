@@ -203,7 +203,7 @@ As mentioned above, tanstack router is still in beta version and docs for it are
 You need to install tanstack react-router package
 
 ```
-yarn add @tanstack/react-router@beta
+npm install @tanstack/react-router@beta
 ```
 
 This library includes all building blocks that we're going to need. Note that tanstack router docs want you to install `@tanstack/router` and work with components from this package, but it won't work :)
@@ -214,6 +214,24 @@ This library includes all building blocks that we're going to need. Note that ta
 import { RootRoute } from '@tanstack/react-router';
 
 const rootRoute = new RootRoute();
+```
+
+If you want to have some layout, that will apply to all of your routes, you can specify it here in rootRoute like this:
+
+```tsx
+const rootRoute = new RootRoute({
+  component: () => (
+    <div>
+      <nav>My navigation</nav>
+
+      {/* This element will render component, that is specified in a certain route. 
+          For instance if current location is "/blog", it will render component `() => <h1>Blog Index</h1>`... 
+          It will render null if current location is "/"
+      */}
+      <Outlet />
+    </div>
+  )
+});
 ```
 
 Create another route by calling `new Route()`. To achieve maximum type safety, you need to specify `getParentRoute` callback for each route. Let's start by creating index route.
@@ -269,6 +287,18 @@ const postRoute = new Route({
 
 Inside a page /blog/slug, we can determine on what slug we're currently at by calling `const { slug } = useParams()`. We can then fetch data from API for this slug for example.
 
+### Not found route
+
+If user wants to access a route, that does not exist, we may want to display him some 404 page. We can achieve it like this. See [Route matching](https://tanstack.com/router/v1/docs/guide/route-matching) how it works.
+
+```tsx
+const notFoundRoute = new Route({
+  getParentRoute: () => rootRoute,
+  path: "*",
+  component: () => <h1>Not Found</h1>,
+})
+```
+
 ### Route tree
 
 We need to specify `routeTree`, that will later be passed to Router. We specify each route and add subroutes as children. Note that for example `blogIndexRoute` is a child of `blogRoute`
@@ -276,7 +306,8 @@ We need to specify `routeTree`, that will later be passed to Router. We specify 
 ```ts
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  blogRoute.addChildren([blogIndexRoute, postRoute])
+  blogRoute.addChildren([blogIndexRoute, postRoute]),
+  notFoundRoute
 ]);
 ```
 
@@ -288,6 +319,7 @@ Finally, we can create our router. In order to have great type safety, we need t
 const router = new Router({ routeTree: routeTree });
 
 declare module '@tanstack/react-router' {
+  // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
   interface Register {
     router: typeof router;
   }
@@ -394,7 +426,7 @@ export const theme = createTheme({
 
 ```tsx
 const App = () => (
-  <MuiThemeProvider theme={theme}>{/* Rest of you app */}</MuiThemeProvider>
+  <ThemeProvider theme={theme}>{/* Rest of you app */}</ThemeProvider>
 );
 ```
 
