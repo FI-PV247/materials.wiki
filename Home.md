@@ -6,7 +6,7 @@ Our tutoring team is made up of developers from FI MUNI partner company InQool a
 
 As a main channel for communication, we will use our discord server (not MUNI). You can also contact us via faculty emails, but there is a high chance that you will get your answers much quicker in the chat group.
 
-To join use this link: [discord.gg/8adttD2r](https://discord.gg/8adttD2r)
+To join use this link: [discord.gg](https://discord.gg/deW2sHat)
 
 ## Seminars
 
