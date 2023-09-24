@@ -372,4 +372,18 @@ function Button({ onClick, children }) {
   );
 }
 ```
+## Compilation and Bundling
 
+Although vanilla JavaScript can be run directly (f.e. in browser console), when we are developing a larger scale application with external dependencies and features like JSX or TypeScript, we need to think about how to build our app.
+
+What are all the steps in getting a React app from a source code to a bundled package ready for deployment?
+* Compile TypeScript into JS
+* Transform JSX into vanilla JS
+* Convert newest ECMAScript syntax and features down to JS version that older browsers can run
+* Add polyfills for features that are missing from some browsers
+* Load other resource files such as fonts, styles and images
+* Strip out unused code from both our source code and imported dependencies (tree shaking)
+* Bundle the code into chunks that are faster to download and can also be lazily loaded on demand
+* Minify all the chunks so they are as small and as easy to download as possible
+
+All of this is taken care of by Vite and that's one of the main reasons of using it. Under the hood, it uses 2 main tools to achieve this, [SWC](https://swc.rs/) and [ESbuild](https://esbuild.github.io/) together with multiple plugins for these tools.
