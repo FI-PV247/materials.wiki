@@ -65,6 +65,73 @@ export default function Gallery() {
 }
 ```
 
+**ES6** brings new options of how to **split code** between **multiple files**. Before this official approach, there were other solutions like [RequireJs](https://requirejs.org/) which **allowed importing of code** from other files and you can still sometimes see this approach in **older code** or code written for **NodeJS environment**.
+
+```jsx
+// ES6 modules import
+import App from './App';
+
+// RequireJS import
+const App = require('./App');
+```
+
+### Default export
+
+These serve to export the main variable of a given file (so for React components it usually is the component itself) and there can always be only one.
+
+```tsx
+const App = () => <div className="App">{/* ... */}</div>;
+
+export default App;
+```
+
+### Named export
+
+They export your variables under specified names. In the Vite template, there are no named exports but we can add some as can be seen below.
+
+```tsx
+export const a = 1;
+export const b = 2;
+export const c = 3;
+
+const App = () => <div className="App">{/* ... */}</div>;
+
+export default App;
+```
+
+### Default import
+
+You can import the App variable from the example above like this. It's also good to know that the name you give a default import does not need to match the name of the exported variable because the export is considered unnamed.
+
+```tsx
+import App from './App';
+import DefaultComponent from './App'; // Will also work
+```
+
+### Named import
+
+To import named exports, wrap them in braces and separate them with comma. Here the name must match the name of the exported variable name. You can rename the variable locally with the keyword as followed by a new name.
+
+```tsx
+import { a, b, c } from './App';
+import { a as changedA } from './App'; // With a rename
+import App, { a, b, c } from './App'; // With default import
+```
+
+### Dynamic import
+
+One final import option is to use the import function. This function is used to dynamically load modules during runtime. In React apps it can be used to f.e. load different components for different page routes only when they are requested and React provides a useful lazy helper function together with the Suspense component for exactly that.
+
+```tsx
+import { lazy, Suspense } from 'react';
+const LazyApp = lazy(() => import('./App'));
+
+// Usage
+<Suspense fallback={<div>Loading...</div>}>
+  <LazyApp />
+</Suspense>;
+```
+
 ## Writing markup with JSX 
 
 Each **React component** is a **JavaScript function** that may contain some markup that React renders into the **browser**. React components use a syntax extension called **JSX** to represent that markup. JSX looks a lot like **HTML**, but it is a bit stricter and can display **dynamic information**.
