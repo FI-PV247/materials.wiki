@@ -29,22 +29,9 @@ export default function Gallery() {
 
 ![image](https://github.com/FI-PV247/materials/assets/15870876/fba68255-06f4-4cd5-9bdb-636a8302f324)
 
-## Single Page Application
+## Single Page Application (SPA
 
-**Modern web applications** are also called **Single Page Applications**, so what does it mean?
-
-In the past, when **browsers** were much **less capable** than today and JS performance was poor, every page was **coming from a server**. Every time you clicked on some element, there was a **new request** created and the browser subsequently **rendered the new page**. Browser's main task was to **serve mostly static documents** (HTML) and **switching between then** (hyperlinks).
-
-Single page application is an **approach**, where you **load application code** (HTML, CSS, JS) only **once**. When you **interact** with a **browser**, instead of a request to the server that returns a new document, the **client** (browser) **requests some data** (JSON) with a fetch or runs some **JavaScript locally**, but the page that you see is **never completely replaced** with a new document. This approach (popularized by modern front-end frameworks like React, Angular, etc.) is made possible because of JavaScript and **works in the browser**, but behaves more like a desktop application.
-
-Examples of SPAs:
-* Google
-* Facebook
-* Twitter
-
-A Single Page Application **feels much faster** to the user, because instead of waiting for a server to rerender your page, you can have **instant feedback in UI**. This solution is ideal for building a complex UI with **highly interactive elements**.
-
-The main negative of SPAs is how **heavily they rely on JavaScript**, which means that developers need to think about **performance**, and they can run **slowly** on some **older devices**. Also mechanisms like **web crawlers** and indexers **don't run** the page's JavaScript code so **discoverability of SPAs can suffer** because of that.
+A SPA is a **web application** or **website** that interacts with the user by **dynamically rewriting** the current page, rather than loading entire new pages from the server. In the context of React, a SPA is a web application that uses **React** as its **JavaScript library** for building the **user interface**, and it typically leverages **routing libraries** to manage the navigation and rendering of different "pages" within the application.
 
 ## Importing and exporting components 
 
