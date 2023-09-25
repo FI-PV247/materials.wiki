@@ -417,6 +417,8 @@ You can attach these event handlers to various elements within your functional c
 
 ### Passing event handlers as props
 
+Often you’ll want the parent component to specify a child’s event handler. Consider buttons: depending on where you’re using a `Button` component, you might want to execute a different function—perhaps one plays a movie and another uploads an image.
+
 [DEMO](https://react.dev/learn/adding-interactivity#responding-to-events)
 ```tsx
 export default const App = () => {
