@@ -6,7 +6,7 @@ React is a **JavaScript library** for rendering **user interfaces** (UI). UI is 
 React applications are built from **isolated pieces** of UI called **components**. A React component is a **JavaScript function** that you can sprinkle with markup. Components can be as small as a **button**, or as large as an **entire page**. Here is a `Gallery` component rendering three `Profile` components:
 
 ```tsx
-function Profile() {
+const Profile = () => {
   return (
     <img
       src="https://i.imgur.com/MK3eW3As.jpg"
@@ -15,7 +15,7 @@ function Profile() {
   );
 }
 
-export default function Gallery() {
+export default const Gallery = () => {
   return (
     <section>
       <h1>Amazing scientists</h1>
@@ -40,7 +40,7 @@ You can declare many components in one file, but large files can get **difficult
 ```tsx
 import Profile from './Profile.js';
 
-export default function Gallery() {
+export default const Gallery = () => {
   return (
     <section>
       <h1>Amazing scientists</h1>
@@ -121,7 +121,7 @@ const LazyApp = lazy(() => import('./App'));
 Each **React component** is a **JavaScript function** that may contain some markup that React renders into the **browser**. React components use a syntax extension called **JSX** to represent that markup. JSX looks a lot like **HTML**, but it is a bit stricter and can display **dynamic information**.
 
 ```tsx
-export default function TodoList() {
+export default const TodoList = () => {
   return (
     <>
       <h1>Hedy Lamarr's Todos</h1>
@@ -151,7 +151,7 @@ const person = {
   }
 };
 
-export default function TodoList() {
+export default const TodoList = () => {
   return (
     <div style={person.theme}>
       <h1>{person.name}'s Todos</h1>
@@ -179,7 +179,7 @@ React components use **props** to **communicate with each other**. Every parent 
 ```jsx
 import { getImageUrl } from './utils.js'
 
-export default function Profile() {
+export default const Profile = () => {
   return (
     <Card>
       <Avatar
@@ -193,7 +193,7 @@ export default function Profile() {
   );
 }
 
-function Avatar({ person, size }) {
+const Avatar = ({ person, size }) => {
   return (
     <img
       className="avatar"
@@ -205,7 +205,7 @@ function Avatar({ person, size }) {
   );
 }
 
-function Card({ children }) {
+const Card = ({ children }) => {
   return (
     <div className="card">
       {children}
@@ -221,7 +221,7 @@ Your components will often need to display **different things** depending on **d
 In this example, the JavaScript `&&` operator is used to **conditionally render** a checkmark:
 
 ```tsx
-function Item({ name, isPacked }) {
+const Item = ({ name, isPacked }) => {
   return (
     <li className="item">
       {name} {isPacked && '✔'}
@@ -229,7 +229,7 @@ function Item({ name, isPacked }) {
   );
 }
 
-export default function PackingList() {
+export default const PackingList = () => {
   return (
     <section>
       <h1>Sally Ride's Packing List</h1>
@@ -266,13 +266,13 @@ By strictly only writing your components as pure functions, you can avoid an ent
 ```tsx
 let guest = 0;
 
-function Cup() {
+const Cup = () => {
   // Bad: changing a preexisting variable!
   guest = guest + 1;
   return <h2>Tea cup for guest #{guest}</h2>;
 }
 
-export default function TeaSet() {
+export default const TeaSet = () => {
   return (
     <>
       <Cup />
@@ -293,11 +293,11 @@ Tea cup for guest #6
 You can make this component pure by passing a prop instead of modifying a preexisting variable:
 
 ```tsx
-function Cup({ guest }) {
+const Cup = ({ guest }) => {
   return <h2>Tea cup for guest #{guest}</h2>;
 }
 
-export default function TeaSet() {
+export default const TeaSet = () => {
   return (
     <>
       <Cup guest={1} />
@@ -326,7 +326,7 @@ React lets you add **event handlers** to your **JSX**. Event handlers are your *
 
 [DEMO](https://react.dev/learn/adding-interactivity#responding-to-events)
 ```jsx
-export default function App() {
+export default const App = () => {
   return (
     <Toolbar
       onPlayMovie={() => alert('Playing!')}
@@ -335,7 +335,7 @@ export default function App() {
   );
 }
 
-function Toolbar({ onPlayMovie, onUploadImage }) {
+const Toolbar = ({ onPlayMovie, onUploadImage }) => {
   return (
     <div>
       <Button onClick={onPlayMovie}>
@@ -348,7 +348,7 @@ function Toolbar({ onPlayMovie, onUploadImage }) {
   );
 }
 
-function Button({ onClick, children }) {
+const Button = ({ onClick, children }) => {
   return (
     <button onClick={onClick}>
       {children}
