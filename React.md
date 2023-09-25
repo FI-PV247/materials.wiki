@@ -337,12 +337,88 @@ Some things on the screen update in response to user input. For example, clickin
 
 ## Responding to events
 
-React lets you add **event handlers** to your **JSX**. Event handlers are your **own functions** that will be **triggered** in response to **user interactions** like **clicking**, **hovering**, **focusing** on form inputs, and so on.
+React lets you add **event handlers** to your **TSX**. Event handlers are your **own functions** that will be **triggered** in response to **user interactions** like **clicking**, **hovering**, **focusing** on form inputs, and so on.
 
-**Built-in components** like <button> only support **built-in browser events** like onClick. However, you can also **create your own components**, and give their event handler props any **application-specific names** that you like.
+**Built-in components** like <button> only support **built-in browser events** like `onClick`. However, you can also **create your own components**, and give their event handler props any **application-specific names** that you like.
+
+### Understanding Event Handling in Functional Components
+
+In React functional components, event handling is straightforward and follows a similar pattern as in class components. We define event handler functions and attach them to JSX elements to respond to user interactions.
+
+#### Basic example
+
+```tsx
+const EventExample = () => {
+  const handleClick = () => {
+    // Event handling logic goes here
+      alert("Hello there!");
+  };
+
+  return (
+    <button onClick={handleClick}>Click me</button>
+  );
+}
+```
+
+- We define a `handleClick` function inside our functional component. This function will be called when the button is clicked.
+- We attach the `handleClick` function to the `onClick` event of the button.
+
+
+### Event Parameters
+
+To access information about the event itself, such as the mouse position or the target element, you can pass the event object to your event handler function, just like in class components.
+
+```tsx
+const MouseTracker = () => {
+  const handleMouseMove = (event) => {
+    console.log(`Mouse position: x=${event.clientX}, y=${event.clientY}`);
+  };
+
+  return (
+    <div onMouseMove={handleMouseMove}>
+      Move your mouse over me!
+    </div>
+  );
+}
+```
+
+### Preventing Default Behavior
+
+To prevent the default behavior of an event, such as preventing a form from submitting or stopping a link from navigating to a new page, you can call `event.preventDefault()` within your event handler.
+
+```tsx
+const PreventDefaultExample = () => {
+  const handleSubmit = (event) => {
+    // prevent browser refresh
+    event.preventDefault(); 
+    console.log(event.target.surname.value);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input name="surname" />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+### Common Event Types
+
+React supports a wide range of events that you can handle in your functional components, just like in class components. Some common event types include:
+
+- `onClick`: Triggered when an element is clicked.
+- `onChange`: Triggered when the value of an input element changes (e.g., input field, textarea, select).
+- `onSubmit`: Triggered when a form is submitted.
+- `onMouseEnter` and `onMouseLeave`: Triggered when the mouse enters or leaves an element.
+- `onKeyDown`, `onKeyPress`, and `onKeyUp`: Triggered when a key is pressed, while a key is being pressed, or when a key is released, respectively.
+
+You can attach these event handlers to various elements within your functional components to create interactive and responsive user interfaces.
+
+### Passing event handlers as props
 
 [DEMO](https://react.dev/learn/adding-interactivity#responding-to-events)
-```jsx
+```tsx
 export default const App = () => {
   return (
     <Toolbar
