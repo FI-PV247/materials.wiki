@@ -52,14 +52,11 @@ export default function Gallery() {
 }
 ```
 
-**ES6** brings new options of how to **split code** between **multiple files**. Before this official approach, there were other solutions like [RequireJs](https://requirejs.org/) which **allowed importing of code** from other files and you can still sometimes see this approach in **older code** or code written for **NodeJS environment**.
+**ES6** brings new options of how to **split code** between **multiple files**.
 
 ```jsx
 // ES6 modules import
 import App from './App';
-
-// RequireJS import
-const App = require('./App');
 ```
 
 ### Default export
