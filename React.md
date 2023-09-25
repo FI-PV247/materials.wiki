@@ -309,7 +309,7 @@ type CupProps = {
   guest: number;
 }
 
-const Cup = ({ guest }) => {
+const Cup = ({ guest }: CupProps) => {
   return <h2>Tea cup for guest #{guest}</h2>;
 }
 
