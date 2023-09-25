@@ -177,6 +177,8 @@ export default const TodoList = () => {
 React components use **props** to **communicate with each other**. Every parent component can **pass some information** to its child components by giving them **props**. Props might remind you of **HTML attributes**, but you can pass any **JavaScript value** through them, including **objects**, **arrays**, **functions**, and even **JSX**!
 
 ```jsx
+import { PropsWithChildren } from 'react'
+
 import { getImageUrl } from './utils.js'
 
 export default const Profile = () => {
@@ -193,7 +195,12 @@ export default const Profile = () => {
   );
 }
 
-const Avatar = ({ person, size }) => {
+type AvatarProps = {
+  person: Person;
+  size: number;
+}
+
+const Avatar = ({ person, size }: AvatarProps) => {
   return (
     <img
       className="avatar"
@@ -205,7 +212,7 @@ const Avatar = ({ person, size }) => {
   );
 }
 
-const Card = ({ children }) => {
+const Card = ({ children }: PropsWithChildren) => {
   return (
     <div className="card">
       {children}
@@ -221,7 +228,12 @@ Your components will often need to display **different things** depending on **d
 In this example, the JavaScript `&&` operator is used to **conditionally render** a checkmark:
 
 ```tsx
-const Item = ({ name, isPacked }) => {
+type ItemProps = {
+  name: string;
+  isPacked: boolean;
+}
+
+const Item = ({ name, isPacked }: ItemProps) => {
   return (
     <li className="item">
       {name} {isPacked && '✔'}
@@ -293,6 +305,10 @@ Tea cup for guest #6
 You can make this component pure by passing a prop instead of modifying a preexisting variable:
 
 ```tsx
+type CupProps = {
+  guest: number;
+}
+
 const Cup = ({ guest }) => {
   return <h2>Tea cup for guest #{guest}</h2>;
 }
@@ -335,7 +351,11 @@ export default const App = () => {
   );
 }
 
-const Toolbar = ({ onPlayMovie, onUploadImage }) => {
+type ToolbarProps = {
+  onPlayMovie: () => void;
+  onUploadImage: () => void;
+
+const Toolbar = ({ onPlayMovie, onUploadImage }: ToolbarProps) => {
   return (
     <div>
       <Button onClick={onPlayMovie}>
@@ -348,7 +368,12 @@ const Toolbar = ({ onPlayMovie, onUploadImage }) => {
   );
 }
 
-const Button = ({ onClick, children }) => {
+type ButtonProps = {
+  onClick: () => void;
+  children: ReactNode;
+}
+
+const Button = ({ onClick, children }: ButtonProps) => {
   return (
     <button onClick={onClick}>
       {children}
