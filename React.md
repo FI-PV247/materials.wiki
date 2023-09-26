@@ -2,6 +2,18 @@ Source: [React documentation](https://react.dev/learn/describing-the-ui)
 
 ## What is React?
 React is a **JavaScript library** for rendering **user interfaces** (UI). UI is built from **small units** like buttons, text, and images. React lets you combine them into **reusable**, **nestable** components. From web sites to phone apps, everything on the screen can be **broken down into components**.
+
+
+## React component tree
+
+React components are structured into a hierarchical tree structure. The structure ensures a one-way data flow (via props). The children cannot update the data it receives from its parent. If data needs to be updated, children can receive another prop from the parent, that contains a function to update it. Each component is declaring what will be rendered on the screen based on the props it renders.
+
+<center>
+
+![React data flow between components](./assets/dataFlow.png)
+
+</center>
+
 ## React component
 React applications are built from **isolated pieces** of UI called **components**. A React component is a **JavaScript function** that you can sprinkle with markup. Components can be as small as a **button**, or as large as an **entire page**. Here is a `Gallery` component rendering three `Profile` components:
 
