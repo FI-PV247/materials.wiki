@@ -41,7 +41,7 @@ export default const Gallery = () => {
 
 ![image](https://github.com/FI-PV247/materials/assets/15870876/fba68255-06f4-4cd5-9bdb-636a8302f324)
 
-## Single Page Application (SPA
+## Single Page Application (SPA)
 
 A SPA is a **web application** or **website** that interacts with the user by **dynamically rewriting** the current page, rather than loading entire new pages from the server. In the context of React, a SPA is a web application that uses **React** as its **TypeScript library** for building the **user interface**, and it typically leverages **routing libraries** to manage the navigation and rendering of different "pages" within the application.
 
