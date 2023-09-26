@@ -233,6 +233,10 @@ const Card = ({ children }: PropsWithChildren) => {
 }
 ```
 
+### Rerendering
+
+Important note about props is that the component is rerendered each time the props change. In class components, you could use multiple methods to change this behavior, but in function components there was no such a thing until hooks came along. Hooks are what allows functional components with linear code execution to have things like persistent state and other features, but more on hooks later.
+
 ## Conditional rendering
 
 Your components will often need to display **different things** depending on **different conditions**. In React, you can **conditionally render** TSX using **TypeScript syntax** like `if` statements, `&&`, and `? :` operators.
