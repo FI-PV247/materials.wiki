@@ -15,7 +15,7 @@ React components are structured into a hierarchical tree structure. The structur
 </center>
 
 ## React component
-React applications are built from **isolated pieces** of UI called **components**. A React component is a **JavaScript function** that you can sprinkle with markup. Components can be as small as a **button**, or as large as an **entire page**. Here is a `Gallery` component rendering three `Profile` components:
+React applications are built from **isolated pieces** of UI called **components**. A React component is a **TypeScript function** that you can sprinkle with markup. Components can be as small as a **button**, or as large as an **entire page**. Here is a `Gallery` component rendering three `Profile` components:
 
 ```tsx
 const Profile = () => {
@@ -43,7 +43,7 @@ export default const Gallery = () => {
 
 ## Single Page Application (SPA
 
-A SPA is a **web application** or **website** that interacts with the user by **dynamically rewriting** the current page, rather than loading entire new pages from the server. In the context of React, a SPA is a web application that uses **React** as its **JavaScript library** for building the **user interface**, and it typically leverages **routing libraries** to manage the navigation and rendering of different "pages" within the application.
+A SPA is a **web application** or **website** that interacts with the user by **dynamically rewriting** the current page, rather than loading entire new pages from the server. In the context of React, a SPA is a web application that uses **React** as its **TypeScript library** for building the **user interface**, and it typically leverages **routing libraries** to manage the navigation and rendering of different "pages" within the application.
 
 ## Importing and exporting components 
 
@@ -66,7 +66,7 @@ export default const Gallery = () => {
 
 **ES6** brings new options of how to **split code** between **multiple files**.
 
-```jsx
+```tsx
 // ES6 modules import
 import App from './App';
 ```
@@ -128,9 +128,9 @@ const LazyApp = lazy(() => import('./App'));
 </Suspense>;
 ```
 
-## Writing markup with JSX 
+## Writing markup with TSX 
 
-Each **React component** is a **JavaScript function** that may contain some markup that React renders into the **browser**. React components use a syntax extension called **JSX** to represent that markup. JSX looks a lot like **HTML**, but it is a bit stricter and can display **dynamic information**.
+Each **React component** is a **TypeScript function** that may contain some markup that React renders into the **browser**. React components use a syntax extension called **TSX** to represent that markup. TSX looks a lot like **HTML**, but it is a bit stricter and can display **dynamic information**.
 
 ```tsx
 export default const TodoList = () => {
@@ -151,10 +151,10 @@ export default const TodoList = () => {
   );
 ```
 
-## JavaScript in JSX with curly braces
+## TypeScript in TSX with curly braces
 
-**JSX** lets you write **HTML-like markup** inside a **JavaScript file**, keeping rendering logic and content in the same place. Sometimes you will want to add a little **JavaScript logic** or reference a dynamic property inside that markup. In this situation, you can use **curly braces** in your JSX to “open a window” to JavaScript:
-```jsx
+**TSX** lets you write **HTML-like markup** inside a **TypeScript file**, keeping rendering logic and content in the same place. Sometimes you will want to add a little **TypeScript logic** or reference a dynamic property inside that markup. In this situation, you can use **curly braces** in your TSX to “open a window” to TypeScript:
+```tsx
 const person = {
   name: 'Gregorio Y. Zara',
   theme: {
@@ -186,9 +186,9 @@ export default const TodoList = () => {
 
 ## Passing props to a component 
 
-React components use **props** to **communicate with each other**. Every parent component can **pass some information** to its child components by giving them **props**. Props might remind you of **HTML attributes**, but you can pass any **JavaScript value** through them, including **objects**, **arrays**, **functions**, and even **JSX**!
+React components use **props** to **communicate with each other**. Every parent component can **pass some information** to its child components by giving them **props**. Props might remind you of **HTML attributes**, but you can pass any **TypeScript value** through them, including **objects**, **arrays**, **functions**, and even **TSX**!
 
-```jsx
+```tsx
 import { PropsWithChildren } from 'react'
 
 import { getImageUrl } from './utils.js'
@@ -235,9 +235,9 @@ const Card = ({ children }: PropsWithChildren) => {
 
 ## Conditional rendering
 
-Your components will often need to display **different things** depending on **different conditions**. In React, you can **conditionally render** JSX using **JavaScript syntax** like `if` statements, `&&`, and `? :` operators.
+Your components will often need to display **different things** depending on **different conditions**. In React, you can **conditionally render** TSX using **TypeScript syntax** like `if` statements, `&&`, and `? :` operators.
 
-In this example, the JavaScript `&&` operator is used to **conditionally render** a checkmark:
+In this example, the TypeScript `&&` operator is used to **conditionally render** a checkmark:
 
 ```tsx
 type ItemProps = {
@@ -280,7 +280,7 @@ export default const PackingList = () => {
 
 ## Keeping components pure 
 
-Some JavaScript functions are pure. A pure function:
+Some TypeScript functions are pure. A pure function:
 
 * **Minds its own business.** It does not change any objects or variables that existed before it was called.
 * **Same inputs, same output.** Given the same inputs, a pure function should always return the same result.
@@ -355,7 +355,7 @@ React lets you add **event handlers** to your **TSX**. Event handlers are your *
 
 ### Understanding Event Handling in Functional Components
 
-In React functional components, event handling is straightforward and follows a similar pattern as in class components. We define event handler functions and attach them to JSX elements to respond to user interactions.
+In React functional components, event handling is straightforward and follows a similar pattern as in class components. We define event handler functions and attach them to TSX elements to respond to user interactions.
 
 #### Basic example
 
