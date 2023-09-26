@@ -23,7 +23,7 @@ Course attendance is mandatory. Each student is allowed to have:
 
 Students collect points for these activities:
 
-- Up to 20 points from tasks (10 x task for each week)
+- Up to 21 points from tasks (9 x task for each week)
 - Up to 30 points from a team project
 - Extra points for active students (especially clean/smart task solutions, activity during lectures, and in the communication discord)
 
