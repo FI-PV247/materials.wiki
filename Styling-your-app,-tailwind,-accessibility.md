@@ -89,6 +89,20 @@ Using inline styles, every value is a magic number. With tailwindcss you use pre
 
 You can't do media queries in inline styles, as well as defining different states
 
+## DaisyUI - component library based on tailwindcss
+
+Component libraries based on tailwindcss aim to make development even faster. The prerequisite is, again, you must not be tied to very specific design, then you probably shouldn't use any component library and go for Headless library together with some type of styling approach. BUT if you can use basically any design you want among various projects, it might be very good choice to pick some of component libraries based on tailwindcss.
+
+These type of libraries does not provide you pre-built components, that you need to import, such as `import { Button } from "library"`. DaisyUI specifically provides, similarly as tailwind, utility classes, that you can apply directly to html tags.
+
+For example, styling a button to have it look like a DaisyUI button, looks like this:
+
+<img width="541" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/e8115936-201c-4939-b1dc-9eab0d877ab0">
+
+DaisyUI has created a utility classes for button, such as `btn btn-primary btn-outline btn-disabled` so it is enough to assign just few utility classes and have your html cleaner.
+
+Installation of this library is very simple. First you need to have tailwindcss already installed. Then you add DaisyUI as a dev dependency to your npm project and then add it as a plugin in `tailwind.config.js`. See https://daisyui.com/docs/install/
+
 
 
 
