@@ -2,12 +2,46 @@
 
 Your web application wouldn’t be really usable without any styling. Design plays such an important role when developing web app, no matter if it is some kind of SaaS product or another basic information system. Your design decides, how your users or customers feel while using it and it might also be an important thing when deciding whether they use your service or another. Styling your application properly is also important in order to give users intuitive UI. You can have really good implementation of functionality, but if users don’t know how to interact with your app, it is unusable.
 
-These are common approaches to style your web application
+These are common approaches to style your web application:
 
-- component library
-- sass/less
-- headless libraries
+- Traditional CSS
+- Sass/Less
+- CSS-in-JS
+
+_Traditional CSS, Sass/Less, CSS-in-JS and Utility-first approach are suitable for projects that do not rely on any JavaScript framework._
+
+- CSS modules
+- Component library
+- Headless libraries
 - Utility-first
+
+## Traditional css
+
+Traditional CSS, or Cascading Style Sheets, is the foundational approach to styling web applications. With CSS, developers have the ability to define and control the visual presentation of HTML elements, from fonts and colours to layouts and animations. It offers a level of customization that allows developers to craft unique and tailored user interfaces. 
+
+**WHY IT'S NOT A GOOD DEVELOPER EXPERIENCE**
+
+Although it's very powerful, traditional CSS can become unwieldy in larger projects, as maintaining consistency and avoiding conflicts can be challenging. Also, thinking about suitable class names is HARD. There are some standards that developer can follow, for example [BEM](https://getbem.com/).
+
+Nonetheless, it continues to be a foundational skill for web developers, and interestingly, all the other styling approaches ultimately rely on traditional CSS, as it is the only language browsers can interpret and render.
+
+## Sass/Less
+
+Sass is a dynamic stylesheet preprocessor that introduces powerful features such as variables, nesting, mixins, and functions. It enables more efficient and maintainable CSS code by allowing developers to reuse styles, create modular stylesheets, and apply logic within their stylesheets. Sass files have a ".scss" or ".sass" extension, and they need to be compiled into standard CSS for web browsers to interpret them correctly.
+
+## CSS-in-JS
+
+CSS-in-JS, unlike previous approaches, integrates CSS directly within JavaScript code. With CSS-in-JS libraries like styled-components and Emotion, developers can define styles using JavaScript syntax, allowing for dynamic and responsive design. This approach encapsulates styles within components, reducing the risk of conflicts.
+
+<img width="419" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/de58f9fd-3be4-4a19-91be-eaae85bb3a70">
+
+
+## CSS modules
+
+CSS Modules aims to solve some of the challenges associated with traditional CSS. With CSS Modules, styles are scoped to specific components, preventing global scope pollution and potential style conflicts. Each CSS Module is essentially a standalone file that encapsulates styles for a particular component. Developers can import and use these styles in their JavaScript or TypeScript files, ensuring a tight coupling between styles and components. Additionally, it supports features like local scoping and composition, allowing for the creation of modular and reusable styles. This approach (should) improve maintainability and reduces the chance of unintended style side effects.
+
+<img width="230" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/10eed185-5637-42c5-81de-d019896d7cc5">
+
 
 ## Component library
 
@@ -38,10 +72,6 @@ If you're not building your own, personal project, where you don't mind your des
 🔘 Dependencies, Complexity
 
 Bringing a lot of dependencies to your react project is not always good. Imagine you've picked your component library and will use most of components, but after a while you find out, that your library does not include a component you need, for example datepicker. Then you look for another component library, that has a datepicker and include it in your project as well. Not only customizing datepicker will be hard to be similar to your base component library, but you also introduced another dependency to your project. Having more of component libaries in one project can lead to style conflicts, also having them all updated might be difficult. Having more dependencies also lead to increase size of your JS bundle. Lastly, you might need something more specific to do with a pre-built component and you might need to create weird workaround to make a component work as you wish.
-
-## Sass/Less
-
-Sass is a dynamic stylesheet preprocessor that introduces powerful features such as variables, nesting, mixins, and functions. It enables more efficient and maintainable CSS code by allowing developers to reuse styles, create modular stylesheets, and apply logic within their stylesheets. Sass files have a ".scss" or ".sass" extension, and they need to be compiled into standard CSS for web browsers to interpret them correctly.
 
 ## Headless library
 
