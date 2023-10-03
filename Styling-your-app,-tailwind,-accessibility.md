@@ -79,7 +79,11 @@ You also must manage the library's dependencies, updates, and potential conflict
 
 A headless React component library is a collection of reusable user interface (UI) components. What sets these libraries apart is that the components are "headless," meaning they are stripped of any predefined styles. Instead, they provide the essential logic and functionality while leaving the visual styling entirely to the developer.
 
-Headless React component libraries offer a high degree of flexibility and customization, allowing developers to integrate these components into their projects and apply their own styling and design. For styling, you may use plain css, sass/less or utility first approach.
+Headless React component libraries offer a high degree of flexibility and customization, allowing developers to integrate these components into their projects and apply their own styling and design. For styling, developers may use any approach they want.
+
+**Accessibility**: One of the standout features of Headless libraries is their strong focus on accessibility. It provides accessible building blocks for common UI components, ensuring that your web application is usable by everyone, including individuals with disabilities. This can save a significant amount of time that would otherwise be spent implementing and testing accessibility features.
+
+Examples: [HeadlessUI](https://headlessui.com/), [RadixUI](https://www.radix-ui.com/)
 
 ## Utility first approach - Tailwindcss
 
