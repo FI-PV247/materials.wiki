@@ -147,6 +147,101 @@ DaisyUI has created a utility classes for button, such as `btn btn-primary btn-o
 
 Installation of this library is very simple. First you need to have tailwindcss already installed. Then you add DaisyUI as a dev dependency to your npm project and then add it as a plugin in `tailwind.config.js`. See https://daisyui.com/docs/install/
 
+# Accessibility
 
+Accessibility is an important part of web development that is often glanced over. There are many good reasons why you should think about it from the start.
 
+1. **Inclusivity:** Accessibility ensures that everyone, regardless of disabilities, can use your app.
+1. **Better User Experience:** Accessibility features improve overall user satisfaction.
+1. **SEO Benefits:** Accessible websites tend to rank better on search engines.
+1. **Future-Proofing:** Building accessibility from the start saves time and resources.
+1. **Legal Compliance:** When working on public-facing sites like government websites, accessibility features may even be required by law.
 
+Thankfully, modern HTML has many accessibility features built right into the elements websites are built from that browsers and accessibility tools understand and can work with.
+
+## Semantic elements
+
+While you are able to build your whole website out of `div` elements that are styled and hooked up with JS to do whatever you need, this approach is far from optimal. It's better to use correct HTML tags for the purposes they were made for. Let's take this awful HTML snippet as an example:
+
+```html
+<span style="font-size: 3em">My heading</span> <br /><br />
+This is the first section of my document.
+<br /><br />
+I'll add another paragraph here too.
+<br /><br />
+1. Here is
+<br /><br />
+2. a list for
+<br /><br />
+3. you to read
+<br /><br />
+<span style="font-size: 2.5em">My subheading</span>
+<br /><br />
+This is the first subsection of my document. I'd love people to be able to find
+this content!
+<br /><br />
+<span style="font-size: 2.5em">My 2nd subheading</span>
+<br /><br />
+This is the second subsection of my content. I think is more interesting than
+the last one.
+```
+
+While this page may look fine when you look at it in your browser, any visually impaired user would have a lot of issues trying to understand the information contained within. Another place where this snippet would perform poorly is SEO since search engines wouldn't know how to parse and index this content. Now compare it to semantically correct markup:
+
+```html
+<h1>My heading</h1>
+
+<p>This is the first section of my document.</p>
+
+<p>I'll add another paragraph here too.</p>
+
+<ol>
+  <li>Here is</li>
+  <li>a list for</li>
+  <li>you to read</li>
+</ol>
+
+<h2>My subheading</h2>
+
+<p>
+  This is the first subsection of my document. I'd love people to be able to
+  find this content!
+</p>
+
+<h2>My 2nd subheading</h2>
+
+<p>
+  This is the second subsection of my content, which I think is more interesting
+  than the last one.
+</p>
+```
+
+You can clearly see what is the title of this page, you can also see it has two sub-sections, an ordered list with 3 items and some paragraphs. This is the most basic difference between correct and incorrect usage of HTML elements.
+
+### Most important elements
+
+- `header`, `main`, and `footer`
+
+These three tags define the top-level structure of your website. Header usually contains common website name, general navigation or logged in user info. Not all sites require a footer, but you should expect to find contact info, terms and conditions links, opening hours for businesses or other useful links. Main tag then wraps the actual content of the given page you are currently on.
+
+Good practice is also to add a [Skip to Content link](https://css-tricks.com/how-to-create-a-skip-to-content-link/) that allows keyboard users to skip over header navigation directly into the main section of your page.
+
+- `h1`, `h2`, `h3`
+
+Heading tags are most useful for a proper SEO of your page. There should always only ever be one `h1` tag, followed by `h2` tags, that then can also have `h3` tags. You shouldn't skip from h1 directly to h3. Lower heading tags also should be used sparingly since overly structuring your content may lead to it being harder to follow.
+
+- `nav`
+
+Navigation should contain a list of links that are used to navigate your website. Usually, there is the main navigation inside the `header`, but you can also have other nav elements that handle navigation within separate subparts of your website. You can use `ul` and `li` elements to semantically structure the links as a list for screen readers that you can then style any way you want for general users.
+
+- `button` and `a`
+
+While you can style any element to look like a button and add JavaScript event handlers to it, screen readers won't be able to detect that it's intractable. That's why you should always prefer to use a `button` element for interactable parts of your website and an `a` tag for any links that trigger navigation.
+
+## Role attribute
+
+The reason why above mentioned elements work out of the box is the `role` attribute they have all defined. While these can cover many common use cases, there are a lot more roles that website elements can have. For example, different inputs have their roles like `radio` or `combobox`, or you can use more specific roles like `tab` or `menu` instead of generic `button`.
+
+## WAI-ARIA
+
+The role attribute is a part of the Accessible Rich Internet Applications (ARIA) set of rules that help make the web more accessible. ARIA also defines how to use other attributes than just the role that can describe the current state of various interactable elements like dialogs, draggable elements, etc. This is why often using existing UI libraries is advantageous because they should have all these accessibility features covered.
