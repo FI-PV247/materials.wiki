@@ -55,6 +55,10 @@ To most popular component libraries belong [material-ui](https://mui.com/), [Ant
 
 If you're fine with most of what particular component library provides you and you don't need much modification, you'll be probably developing faster. There might be no need to develop any small (or even huge) component. Depends on your choice, you might get all pieces of UI completely prepared for you and you just need to connect everything and write some logic for them.
 
+
+If you're satisfied with the majority of what a specific component library offers and require minimal customization, your development speed is likely to increase. You may not need to create any new components, whether they are small or complex. Depending on your preference, you could receive fully prepared UI components and simply connect them while adding the necessary functionality.
+Using a prebuilt component library like Material-UI in React development speeds up the process by offering ready-made, limited customizable components. These libraries adhere to design best practices, ensuring a consistent and user-friendly interface, and often include accessibility features, saving developers time and effort.
+
 🔘 Don't worry about styling at all
 
 If you're not very familiar with CSS and also you don't mind that your app will look exactly the same as the component library, you should definitely choose one of library.
