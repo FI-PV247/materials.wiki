@@ -53,19 +53,15 @@ To most popular component libraries belong [material-ui](https://mui.com/), [Ant
 
 🔘 Faster development
 
-If you're fine with most of what particular component library provides you and you don't need much modification, you'll be probably developing faster. There might be no need to develop any small (or even huge) component. Depends on your choice, you might get all pieces of UI completely prepared for you and you just need to connect everything and write some logic for them.
-
-
 If you're satisfied with the majority of what a specific component library offers and require minimal customization, your development speed is likely to increase. You may not need to create any new components, whether they are small or complex. Depending on your preference, you could receive fully prepared UI components and simply connect them while adding the necessary functionality.
-Using a prebuilt component library like Material-UI in React development speeds up the process by offering ready-made, limited customizable components. These libraries adhere to design best practices, ensuring a consistent and user-friendly interface, and often include accessibility features, saving developers time and effort.
 
 🔘 Don't worry about styling at all
 
-If you're not very familiar with CSS and also you don't mind that your app will look exactly the same as the component library, you should definitely choose one of library.
+You can largely bypass the need to worry about styling, thanks to its pre-designed and well-tested components. Libraries mostly follow established design principles and best practices, offering a consistent and visually appealing user interface out of the box. This eliminates the time-consuming and error-prone process of manually crafting styles.
 
 🔘 Consistency, Reusability, Efficiency
 
-You can be sure that you button you use on different places will look always the same, css classes for the won't be unexpectedly changed by different css class etc. You can also be sure, that interface of a component will be very flexible, scalable and mostly well documented. Component library is often made by teams of people resulting in minimum amount of bugs and efficiency.
+Using a library brings consistency, reusability, and efficiency to your web development projects. Pre-designed components ensure a consistent and uniform look and feel throughout your application, aligning with established design principles. These components are also highly reusable, reducing the need to recreate similar elements, which saves development time and minimizes code duplication. Furthermore, components come with extensive documentation, simplifying the integration process. In contrast, when creating custom components, you would need to design their interfaces and document them, which can be a time-consuming task.
 
 **Disadvantages of using component libraries**
 
@@ -75,7 +71,9 @@ If you're not building your own, personal project, where you don't mind your des
 
 🔘 Dependencies, Complexity
 
-Bringing a lot of dependencies to your react project is not always good. Imagine you've picked your component library and will use most of components, but after a while you find out, that your library does not include a component you need, for example datepicker. Then you look for another component library, that has a datepicker and include it in your project as well. Not only customizing datepicker will be hard to be similar to your base component library, but you also introduced another dependency to your project. Having more of component libaries in one project can lead to style conflicts, also having them all updated might be difficult. Having more dependencies also lead to increase size of your JS bundle. Lastly, you might need something more specific to do with a pre-built component and you might need to create weird workaround to make a component work as you wish.
+Component libraries come with a set of pre-designed components and styles, which can contribute to a larger bundle size. This can impact page load times, especially for users with slower internet connections or on mobile devices. Overall, almost 100 % you'll add unused code to your project when introducing component library.
+
+You also must manage the library's dependencies, updates, and potential conflicts, which can add complexity to your project's maintenance.
 
 ## Headless library
 
