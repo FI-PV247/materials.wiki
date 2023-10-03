@@ -91,29 +91,37 @@ Examples: [HeadlessUI](https://headlessui.com/), [RadixUI](https://www.radix-ui.
 
 Very good description of utility-first approach - https://tailwindcss.com/docs/utility-first
 
-Utility first css framework means that you get plenty of pre-defined css classes, that you can use to create your own components. These classes look like `flex mt-2 rounded-full shadow whitespace-nowrap` etc. A lot of developers consider creating new applications with tailwind as the fastest approach. There is no doubt you can create your designs faster in any other framework than tailwind. The fact you don't need to switch among plenty of css files and see your changes immediately is incredible.
+A utility-first CSS framework provides a variety of predefined CSS classes that you can utilize to construct your own components. These classes look like `flex mt-2 rounded-full shadow whitespace-nowrap` etc. Many developers consider creating new applications with tailwind as the fastest approach. The key advantage lies in the elimination of the need to navigate between numerous CSS files, enabling immediate visual feedback as you make changes.
 
-With utility first approach, you can create basically any design you want. You're not tied to one specific predefined stylesheet. Tailwind has predefined only the smallest parts that you need to apply properly. Here comes one prerequisite - **you need to understand css**. The cool thing is that you don't need to remember the specific css syntax. For example to give an element nice little shadow, it's enough to remember, that tailwind provides you class `shadow` with different "sizes" - `shadow-sm shadow shadow-md shadow-lg ...`. If you were using plain css, you would need to remeber something like this `box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);`
+With the utility-first approach, you have the flexibility to create basically any design you desire without being limited to a single predefined stylesheet. Tailwind has predefined classes for the most fundamental styling elements. However, a prerequisite is a basic **understanding of CSS**. The advantage is that you don't need to recall the exact CSS syntax.
 
-Here comes another advantage - Tailwind has predefined their classes based on certain standards and best practises. That means you won't see anything like `margin-top: 19.5px`. Your job is to use these classes correctly and have on your mind rules, that you need to apply - such as spacing rules, font sizes and weights, ...
+For instance, if you want to add a subtle shadow to an element, you only need to remember that Tailwind offers the shadow class with different "sizes," such as `shadow-sm shadow shadow-md shadow-lg` and so on. In contrast, using plain CSS would require you to remember a syntax like `box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);`
+
+![image](https://github.com/FI-PV247/materials/assets/72815195/f960f8f5-4c80-434d-b1bd-88f90d87bda2)
+
+Here's another benefit: Tailwind CSS has established its classes according to industry standards and best practices. Consequently, you won't encounter unconventional values like `margin-top: 19.5px`. Your task is to effectively utilize these classes while keeping in mind the predefined rules for spacing, font sizes, font weights, and other styling elements.
 
 **PERFORMANCE - IT'S TINY ON PRODUCTION**
 
-When using sass or event plain css, you very likely end up having unused css classes soon. You may also very easily have duplicate classes or styling. When using component library, it's shipped with usually huge amount of styling, that you might not even need. You might think that tailwindcss is even worse, because it provides insane amount of predefined classes, but you never need them all.
+When using Sass or even plain CSS, it's quite common to accumulate unused CSS classes and encounter duplicated styling over time. Similarly, when working with a component library, it often comes with an extensive amount of styling, much of which may not be relevant to your project. While it may seem that tailwindcss is even worse, because it provides insane amount of predefined classes, but you never need them all.
 
-Tailwind has something called JIT compiler. When building your project, tailwind scans all your source files and look for classes, that you use, so it can generate only those classes, that you need in your final css bundle, resulting in almost zero unused css.
+Tailwind CSS features a JIT (Just-in-Time) compiler. During the project build process, Tailwind scans your source files to identify the classes you've actually used. It then generates only those necessary classes for your final CSS bundle, effectively reducing the amount of unused CSS to nearly zero.
 
 **RESPONSIVE**
 
-Nowadays, more than half users use mobile device to access a web. Tailwind makes responsiveness much easier than it is in other approaches. There are specified screen sizes and you can apply different classes for different screen sizes. Common example is to have elements side by side on desktop screen, but have the under each other on mobile screen. You can easily do `<div className="flex flex-col lg:flex-row">{children}</div>`. It means that the default `flex-direction` will be `column`, but once screen size is over `lg` breakpoint, it will switch to `row` direction. It uses standard css' `media query` to achieve this. 
+More than half of users prefer accessing the web via mobile devices. Tailwind CSS simplifies the task of achieving responsiveness compared to other approaches. It offers well-established predefined screen sizes, allowing you to apply different classes based on these screen sizes. 
+
+A common example is arranging elements side by side on desktop screens while stacking them vertically on mobile screens. Achieving this is as straightforward as using `<div className="flex flex-col lg:flex-row">{children}</div>`. 
+
+This means that by default, the `flex-direction` is set to `column`, but once the screen size exceeds the `lg` breakpoint, it seamlessly switches to a `row direction`, all while utilizing standard CSS media queries to accomplish this responsive behavior.
 
 **HOVER, FOCUS and more**
 
-With modifiers like `hover:` `focus:` `disabled:` and others, you can have event better UX when interacting with your elements. To see all possibilities, take a look at tailwind's documentation https://tailwindcss.com/docs/hover-focus-and-other-states
+With modifiers like `hover:` `focus:` `disabled:` and others, you can achieve even better UX when interacting with all your elements. To see all possibilities, take a look at tailwind's documentation https://tailwindcss.com/docs/hover-focus-and-other-states
 
 **WHY NOT INLINE STYLES?**
 
-A common reaction to utility first approach is wondering, “isn’t this just inline styles?” and in some ways it is — you’re applying styles directly to elements instead of assigning them a class name and then styling that class.
+A frequent response to the utility-first approach is questioning whether it's essentially equivalent to inline styles. In certain respects, it does resemble inline styles because you're directly applying styles to elements instead of creating a class and styling that class separately.
 
 Few important advantages
 
