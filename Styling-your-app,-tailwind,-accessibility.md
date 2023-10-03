@@ -51,25 +51,25 @@ To most popular component libraries belong [material-ui](https://mui.com/), [Ant
 
 **Advantages of using component libraries**
 
-🔘 Faster development
+- Faster development
 
 If you're satisfied with the majority of what a specific component library offers and require minimal customization, your development speed is likely to increase. You may not need to create any new components, whether they are small or complex. Depending on your preference, you could receive fully prepared UI components and simply connect them while adding the necessary functionality.
 
-🔘 Don't worry about styling at all
+- Don't worry about styling at all
 
 You can largely bypass the need to worry about styling, thanks to its pre-designed and well-tested components. Libraries mostly follow established design principles and best practices, offering a consistent and visually appealing user interface out of the box. This eliminates the time-consuming and error-prone process of manually crafting styles.
 
-🔘 Consistency, Reusability, Efficiency
+- Consistency, Reusability, Efficiency
 
 Using a library brings consistency, reusability, and efficiency to your web development projects. Pre-designed components ensure a consistent and uniform look and feel throughout your application, aligning with established design principles. These components are also highly reusable, reducing the need to recreate similar elements, which saves development time and minimizes code duplication. Furthermore, components come with extensive documentation, simplifying the integration process. In contrast, when creating custom components, you would need to design their interfaces and document them, which can be a time-consuming task.
 
 **Disadvantages of using component libraries**
 
-🔘 Customization
+- Customization
 
 If you're not building your own, personal project, where you don't mind your design that much, you can decide to use pre-designed component library you like the most. At work, you often end up being forced to follow design, that your designer created in Figma. For some projects, there is needed to follow certain style advices or rules. Then, it might end up very hard to customize styling of pre-designed component library to fit your requirements.
 
-🔘 Dependencies, Complexity
+- Dependencies, Complexity
 
 Component libraries come with a set of pre-designed components and styles, which can contribute to a larger bundle size. This can impact page load times, especially for users with slower internet connections or on mobile devices. Overall, almost 100 % you'll add unused code to your project when introducing component library.
 
@@ -125,11 +125,11 @@ A frequent response to the utility-first approach is questioning whether it's es
 
 Few important advantages
 
-🔘 Consistent design, no magic number*
+- Consistent design, no magic number*
 
 Using inline styles, every value is a magic number. With tailwindcss you use predefined utilities leading to consistent design. However, you can create your own utility class if you need, even you can inline magic value `bg-[#ffffff]`
 
-🔘 Responsive design & hover, focus and other states
+- Responsive design & hover, focus and other states
 
 You can't do media queries in inline styles, as well as defining different states
 
