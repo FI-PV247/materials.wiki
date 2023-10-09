@@ -259,10 +259,6 @@ Specialized version of the `useMemo` hook, used for memoizing functions. Most co
 
 While preventing unnecessary rerenders is nice, wrapping all your callbacks in `useCallback` usually don't prevent them on its own. Instead of wasting time by preemptively optimizing something that wouldn't cause a problem anyways, keep a look out for possible performance bottlenecks and deal with them only when needed.
 
-## "Advanced" hooks
-
-Here are a couple more hooks that are commonly used, however, will not be required to be used in this class. For more information about the hooks, [check out the official documentation](https://react.dev/reference/react).
-
 ### `useLayoutEffect` hook
 
 In React, `useLayoutEffect` is a hook that is similar to `useEffect`, but with a few important differences.
