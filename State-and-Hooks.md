@@ -355,3 +355,7 @@ const App: FC = () => {
   );
 };
 ```
+
+## Further reading
+
+If you want to learn more about hooks and all the edge cases and details, check out [official React documentation](https://react.dev/learn/state-a-components-memory).
