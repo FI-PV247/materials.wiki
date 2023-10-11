@@ -26,7 +26,7 @@ When a new instance of a component is added to a component tree and renders for 
 <Checkbox>Foo</Checkbox>;
 
 // children receives 'Foo' as a value
-const Checkbox: FC<PropsWithChildren> = ({ children }) => {
+const Checkbox= ({ children }: PropsWithChildren) => {
   // initialValue false is used for the value of checked
   const [checked, setChecked] = useState(false);
   // New function is assigned to toggleChecked
@@ -66,7 +66,7 @@ Now let's demonstrate all of this in an example.
 
 ```tsx
 // Rerender is triggered when we click on the button
-const Checkbox: FC<PropsWithChildren> = ({ children }) => {
+const Checkbox = ({ children }: PropsWithChildren) => {
   // State is changed to `true`
   const [checked, setChecked] = useState(false);
   // toggleChecked is unchanged since its dependency setChecked has not changed
@@ -95,7 +95,7 @@ const Checkbox: FC<PropsWithChildren> = ({ children }) => {
 <Checkbox>Goo</Checkbox>;
 
 // Rerender is triggered because a prop children changed
-const Checkbox: FC<PropsWithChildren> = ({ children }) => {
+const Checkbox = ({ children }: PropsWithChildren) => {
   // State is unchanged and retains value true from previous render
   const [checked, setChecked] = useState(false);
   // toggleChecked and originalTitle remain unchanged
@@ -124,7 +124,7 @@ When a component is removed from the DOM, its resources like initialized hooks a
 
 ```tsx
 // Now as the component unmounts none of its code executes
-const Checkbox: FC<PropsWithChildren> = ({ children }) => {
+const Checkbox = ({ children }: PropsWithChildren) => {
   const [checked, setChecked] = useState(false);
   const toggleChecked = useCallback(() => setChecked(v => !v), [setChecked]);
   const originalTitle = useMemo(() => document.title, []);
@@ -211,13 +211,14 @@ The effect can be used to run specific code such as data fetching or side effect
 ```ts
 useEffect(() => {
   // Callback
-  // Only called when 'dependency' changes
-}, [dependency]);
+  // Called each render
+  // 99% of the time this is not what you want!
+});
 
 useEffect(() => {
   // Callback
-  // Called each render
-});
+  // Only called when 'dependency' changes
+}, [dependency]);
 
 useEffect(() => {
   // Callback
@@ -259,16 +260,6 @@ Specialized version of the `useMemo` hook, used for memoizing functions. Most co
 
 While preventing unnecessary rerenders is nice, wrapping all your callbacks in `useCallback` usually don't prevent them on its own. Instead of wasting time by preemptively optimizing something that wouldn't cause a problem anyways, keep a look out for possible performance bottlenecks and deal with them only when needed.
 
-### `useLayoutEffect` hook
-
-In React, `useLayoutEffect` is a hook that is similar to `useEffect`, but with a few important differences.
-
-While `useEffect` is asynchronous and runs after the component has rendered, `useLayoutEffect` is synchronous and runs before the browser has a chance to paint the screen. This means that any updates made inside of `useLayoutEffect` will be visible to the user immediately, without any flicker or delay.
-
-The main use case for `useLayoutEffect` is when you need to measure or manipulate the DOM in some way that affects the layout of the page. For example, if you need to measure the size of an element and use that size to position other elements on the page, you would want to do that inside of `useLayoutEffect`.
-
-It's important to note that because `useLayoutEffect` runs synchronously, it can potentially cause performance issues if it's used excessively or if it does a lot of work. In general, you should only use `useLayoutEffect` when you absolutely need to manipulate the layout of the page, and you should try to keep the amount of work that it does to a minimum.
-
 ### `useRef` hook
 
 `useRef` is a built-in hook in React that allows you to create a mutable reference to a DOM element or to a value, which persists between component re-renders.
@@ -278,10 +269,10 @@ The main use case for `useRef` is to access a DOM element and its properties or 
 ```tsx
 import { useRef } from 'react';
 
-function MyComponent() {
+const MyComponent = () => {
   const inputRef = useRef(null);
 
-  function handleClick() {
+  const handleClick = () => {
     inputRef.current.focus();
   }
 
@@ -303,7 +294,7 @@ In this example, we create a reference to the input element using `useRef`, and 
 You can also define your own hooks in React to more easily reuse code or to keep your components cleaner.
 
 ```tsx
-const App: FC = () => {
+const App = () => {
   // Number counter
   const [counter, setCounter] = useState(0);
   // Effect to set number into Title
@@ -342,7 +333,7 @@ const useCounter = () => {
   return { counter, increment };
 };
 
-const App: FC = () => {
+const App = () => {
   const { counter, increment } = useCounter();
   return (
     <div className="App">
@@ -355,6 +346,16 @@ const App: FC = () => {
   );
 };
 ```
+
+### `useLayoutEffect` hook
+
+In React, `useLayoutEffect` is a hook that is similar to `useEffect`, but with a few important differences.
+
+While `useEffect` is asynchronous and runs after the component has rendered, `useLayoutEffect` is synchronous and runs before the browser has a chance to paint the screen. This means that any updates made inside of `useLayoutEffect` will be visible to the user immediately, without any flicker or delay.
+
+The main use case for `useLayoutEffect` is when you need to measure or manipulate the DOM in some way that affects the layout of the page. For example, if you need to measure the size of an element and use that size to position other elements on the page, you would want to do that inside of `useLayoutEffect`.
+
+It's important to note that because `useLayoutEffect` runs synchronously, it can potentially cause performance issues if it's used excessively or if it does a lot of work. In general, you should only use `useLayoutEffect` when you absolutely need to manipulate the layout of the page, and you should try to keep the amount of work that it does to a minimum.
 
 ## Further reading
 
