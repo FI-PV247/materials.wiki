@@ -200,3 +200,224 @@ const Example: FC = () => {
 1. The `secondProps` are just under the first `Provider`, so they contain value **2**.
 1. The `thirdProps` are under the second `Provider`, so they contain value **3**.
 1. The `fourthProps` are the same as the `secondProps`.
+
+
+
+## React Query
+
+Caching is a hugely important part of building performant and optimal web services. While it's a big concern for backend technologies, we should also think about it on the frontend side. React Query helps with reducing redundant API calls and saving the client from downloading unnecessary data. React query handles fetching, caching, and updating backend data while keeping the need for manual data management to a minimum.
+
+Start by adding the react-query package to your project
+
+```
+npm i @tanstack/react-query
+```
+
+Now we need to add the `QueryClientProvider`, a context provider that accepts an instance of `QueryClient` that we can optionally set up with some global options but the defaults are quite reasonable. What's great about React Query is its dev tools. We can add `ReactQueryDevtools` component into our app and we should see the React Query logo in bottom left corner of our app that opens the dev tools. These dev tools are automatically hidden in the production build.
+
+```tsx
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 0,
+      refetchOnWindowFocus: false,
+      staleTime: 3600000
+    }
+  }
+});
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <MyComponent />
+    <ReactQueryDevtools />
+  </QueryClientProvider>
+);
+```
+
+> The defaults used in the example make sense since the data we will be using doesn't change much. That means we can set high stale time and we also don't need to refetch when the user gets back to our app.
+
+### useQuery
+
+Queries are the basis of how to work with React Query. Each query is identified by a `key` that can be a simple string, string array, or any JSON serializable object. You can hierarchically prepare these keys for related queries, so you can also refer to them collectively. The second important part of a query is the callback that returns a `Promise`. This means that you don't necessarily need to manage only network requests using React Query, but any async data you would like.
+
+In our example app, we have two functions that represent API endpoints for searching in the card database with a query and retrieving specific cards by id.
+
+```ts
+export const cardsSearch = (q: string) =>
+  fetch(`cards/search?order=cmc&q=${q}`).json<ScryList<ScryCard>>();
+
+export const cardById = (id: string) => fetch(`cards/${id}`).json<ScryCard>();
+```
+
+We can refactor these two simple functions to queries:
+
+```ts
+export const useCardSearch = (query: string) =>
+  useQuery(['list', 'cards', 'search', { query }], () =>
+    fetch(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>()
+  );
+
+export const useCardById = (id: string) =>
+  useQuery(['get', 'cards', { id }], () =>
+    fetch(`cards/${id}`).json<ScryCard>()
+  );
+```
+
+What changed:
+
+- To follow the hooks naming convention, we renamed the functions (`cardsSearch` => `useCardsSearch`)
+- We added keys that are logically structured to describe what given query returns. Remember to always include everything that can change the response of a query in its key. You can think of it as a form of dependency array.
+  - Query starts with either `'list'` or `'get'` to specify if it returns single object or a list
+  - Then `'cards'` describes what object it returns
+  - `'search'` key is used to distinguish between this endpoint and other endpoints that also return a list if we were to add them later
+  - Last is an object containing the arguments of the query
+- Original fetch is now wrapped in a callback and provided as a second argument
+
+Since we also know the structure of error messages returned by the API we can type the query to give us the correct typing on errors. This means that we also need to explicitly provide the first generic argument that was implicitly deduced before, but oh well, could be worse.
+
+```tsx
+export const useCardSearch = (query: string) =>
+  useQuery<ScryList<ScryCard>, ScryError>(
+    ['list', 'cards', 'search', { query }],
+    () =>
+      fetch(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>()
+  );
+
+export const useCardById = (id: string) =>
+  useQuery<ScryCard, ScryError>(['get', 'cards', { id }], () =>
+    fetch(`cards/${id}`).json<ScryCard>()
+  );
+```
+
+We also need to update the usage from the original:
+
+```tsx
+const Card = () => {
+  const { id } = useParams();
+
+  const [result, setResult] = useState<ScryCard>();
+  const [error, setError] = useState<ScryError>();
+
+  useEffect(() => {
+    setResult(undefined);
+    setError(undefined);
+
+    id && cardById(id).then(setResult).catch(setError);
+  }, [id]);
+
+  if (error) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+        <Typography color="error" variant="h4" textAlign="center">
+          {error.details}
+        </Typography>
+      </Box>
+    );
+  }
+
+  if (!result) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  return <CardDetail {...result} />;
+};
+```
+
+To use the new hook.
+
+```tsx
+const Card = () => {
+  const { id } = useParams();
+  const result = useCardById(id ?? '');
+
+  if (result.isError) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+        <Typography color="error" variant="h4" textAlign="center">
+          {result.error.details}
+        </Typography>
+      </Box>
+    );
+  }
+
+  if (result.isLoading || !result.data) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', flexGrow: 1 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  return <CardDetail {...result.data} />;
+};
+```
+
+As you can see, we have removed two states and an effect we needed to manage manually before, we get nice `.isLoading` and `.isError` flags to check, and also we can use `.refetch()` to trigger the call again if needed. What's most important though is that the result is now actually cached and is not re-fetched if we have a fresh version of the data.
+
+### Query states
+
+Queries can be in multiple distinct states:
+
+- **fresh**: query has up-to-date data
+- **fetching**: actively waiting for a new data
+- **stale**: query has some data from the previous fetch, but they will be re-fetched when requested again
+- **inactive**: query data is no longer actively used but is still saved in the query cache and won't need to be re-fetched
+
+Tied to these four states are two important settings:
+
+- `cacheTime` specifies how long the query will be kept in the cache, if it is not actively used anywhere, it will be deleted
+- `staleTime` specifies for how long the data stays _fresh_, fresh data is not re-fetched but directly used
+
+### Mutations
+
+We have demonstrated how to use React Query to get data, but when working with backend data, we also usually send changes to our backend as well. For these kinds of operations, React Query provides us with a `useMutation` hook. It's a simple wrapper that accepts a callback returning a Promise. To execute the mutation we need to call the `.mutate(args)` function or better `.mutateAsync(args)` that actually returns a promise we can await if needed. Together with the callback, we can also provide an options object with additional callbacks like `onSuccess` or `onError` where you can manipulate the query cache with the new changes.
+
+Since the example we used for demonstration so far does not have any meaningful API we can use to cause mutations, lets instead create a simple standalone example:
+
+```tsx
+type Todo = { id: string; note: string };
+
+// List query
+const useListTodo = () =>
+  useQuery(['list', 'todo'], () => api.get('todo/all').json<Todo[]>());
+
+// Get query
+const useGetTodo = (id: string) =>
+  useQuery(['get', 'todo', { id }], () => api.get(`todo/${id}`).json<Todo>());
+
+// Delete mutation
+const useDeleteTodo = () =>
+  useMutation((id: string) => api.delete(`todo/${id}`), {
+    onSuccess: (_data, id) => {
+      // Remove item from get cache by id
+      queryClient.removeQueries(['get', 'todo', { id }]);
+
+      // Remove items from list cache
+      queryClient.setQueriesData<Todo[]>(['list', 'todo'], oldData =>
+        oldData?.filter(t => t.id !== id)
+      );
+    }
+  });
+```
+
+By using the `useDeleteTodo` mutation, we can automatically update relevant queries and remove the deleted item from our cache without the need to refetch anything. We can programmatically update query cache even in other queries, so now back to the original example, we can easily populate our `get card` cache with a response from `list card`. Now when we open up the card detail, there is no new request sent since we already have the data in the cache from the search endpoint.
+
+```tsx
+export const useCardSearch = (query: string) =>
+  useQuery<ScryList<ScryCard>, ScryError>(
+    ['list', 'cards', 'search', { query }],
+    () =>
+      api.get(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>(),
+    {
+      onSuccess: data =>
+        data.data.forEach(card => {
+          queryClient.setQueryData(['get', 'cards', { id: card.id }], card);
+        })
+    }
+  );
+```
+
