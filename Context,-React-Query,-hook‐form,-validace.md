@@ -383,15 +383,17 @@ type Todo = { id: string; note: string };
 
 // List query
 const useListTodo = () =>
-  useQuery(['list', 'todo'], () => api.get('todo/all').json<Todo[]>());
+  useQuery(['list', 'todo'], () => fetch('todo/all').json<Todo[]>());
 
 // Get query
 const useGetTodo = (id: string) =>
-  useQuery(['get', 'todo', { id }], () => api.get(`todo/${id}`).json<Todo>());
+  useQuery(['get', 'todo', { id }], () => fetch(`todo/${id}`).json<Todo>());
 
 // Delete mutation
 const useDeleteTodo = () =>
-  useMutation((id: string) => api.delete(`todo/${id}`), {
+  useMutation((id: string) => fetch(`todo/${id}`, {
+        method: 'DELETE'
+    }), {
     onSuccess: (_data, id) => {
       // Remove item from get cache by id
       queryClient.removeQueries(['get', 'todo', { id }]);
@@ -411,7 +413,7 @@ export const useCardSearch = (query: string) =>
   useQuery<ScryList<ScryCard>, ScryError>(
     ['list', 'cards', 'search', { query }],
     () =>
-      api.get(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>(),
+      (`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>(),
     {
       onSuccess: data =>
         data.data.forEach(card => {
