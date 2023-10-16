@@ -423,3 +423,140 @@ export const useCardSearch = (query: string) =>
   );
 ```
 
+## Hook form
+
+As we discovered in task 02, handling inputs in pure HTML `<form>` kinda sucks. So let's introduce `react-hook-form` library that will help us with managing form state and values. 
+
+```tsx
+import { useForm, SubmitHandler } from "react-hook-form"
+
+type Inputs = {
+  example: string
+  exampleRequired: string
+}
+
+export default function App() {
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<Inputs>()
+  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data)
+
+  console.log(watch("example")) // watch input value by passing the name of it
+
+  return (
+    /* "handleSubmit" will validate your inputs before invoking "onSubmit" */
+    <form onSubmit={handleSubmit(onSubmit)}>
+      {/* register your input into the hook by invoking the "register" function */}
+      <input defaultValue="test" {...register("example")} />
+
+      {/* include validation with required or other standard HTML validation rules */}
+      <input {...register("exampleRequired", { required: true })} />
+      {/* errors will return when field validation fails  */}
+      {errors.exampleRequired && <span>This field is required</span>}
+
+      <input type="submit" />
+    </form>
+  )
+}
+```
+
+### Register fields
+
+One of the key concepts in React Hook Form is to `register` your component into the hook. This will make its value available for both the form validation and submission.
+
+**Note:** Each field is required to have a `name` as a key for the registration process.
+
+We can also pass additional props to register, like `maxLength`.
+
+```tsx
+      <input {...register("firstName", { required: true, maxLength: 20 })} />
+      <input {...register("lastName", { pattern: /^[A-Za-z]+$/i })} />
+      <input type="number" {...register("age", { min: 18, max: 99 })} />
+```
+
+### Handle errors
+
+React Hook Form provides an `errors` object to show you the errors in the form. errors' type will return given validation constraints. The following example showcases a required validation rule.
+
+```tsx
+import { useForm } from "react-hook-form"
+
+type RegistrationData = {
+  firstName: string;
+  mail: string;
+}
+
+export default function App() {
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm<RegistrationData>()
+  const onSubmit = (data: RegistrationData) => console.log(data)
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input
+        {...register("firstName", { required: true })}
+        aria-invalid={errors.firstName ? "true" : "false"}
+      />
+      {errors.firstName?.type === "required" && (
+        <p role="alert">First name is required</p>
+      )}
+
+      <input
+        {...register("mail", { required: "Email Address is required" })}
+        aria-invalid={errors.mail ? "true" : "false"}
+      />
+      {errors.mail && <p role="alert">{errors.mail.message}</p>}
+
+      <input type="submit" />
+    </form>
+  )
+}
+```
+
+### Hooks
+
+#### `useController` 
+
+Add control to uncontrolled components (eg. from UI library).
+
+#### `useFormContext` 
+
+This custom hook allows you to access the form context. `useFormContext` is intended to be used in deeply nested structures, where it would become inconvenient to pass the context as a prop.
+
+```tsx
+import React from "react"
+import { useForm, FormProvider, useFormContext } from "react-hook-form"
+
+export const App = () => {
+  const methods = useForm()
+  const onSubmit = (data) => console.log(data)
+
+  return (
+    // Don't forget to wrap the form into form provider. It's context
+    <FormProvider {...methods}>
+      // pass all methods into the context
+      <form onSubmit={methods.handleSubmit(onSubmit)}>
+        <NestedInput />
+        <input type="submit" />
+      </form>
+    </FormProvider>
+  )
+}
+
+const NestedInput = () => {
+  const { register } = useFormContext() // retrieve all hook methods
+  return <input {...register("test")} />
+}
+```
+
+### Zod -- Schema validation
+
+Hook form supports schema-based validation. We will be using [Zod](https://github.com/colinhacks/zod) library for it.
+
+# TODO
