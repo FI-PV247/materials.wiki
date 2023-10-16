@@ -654,43 +654,172 @@ For creating a new form, you can use [Form Builder](https://react-hook-form.com/
 
 ## Zod 
 
-[Zod](https://github.com/colinhacks/zod) is a library for defining the schemas of our app. With them, we can ensure that the data have the expected shape. 
+[Zod](https://github.com/colinhacks/zod) is a library for defining the schemas of our app. With them, we can ensure that the data have the expected shape. `Zod` also provides inferring to types. Thus, we can define our type by `Zod` and then infer it to TS `type`.
 
+```ts
+import { z } from "zod";
 
+// creating a schema for strings
+const mySchema = z.string();
+
+// parsing
+mySchema.parse("tuna"); // => "tuna"
+mySchema.parse(12); // => throws ZodError
+```
+
+#### Inferring type from zod schema
+
+```ts
+const User = z.object({
+  username: z.string(),
+});
+
+// extract the inferred type
+type User = z.infer<typeof User>;
+// { username: string }
+```
+
+#### Schema examples
+
+```ts
+import { z } from "zod";
+
+// primitive values
+z.string();
+z.number();
+z.bigint();
+z.boolean();
+z.date();
+z.symbol();
+
+// empty types
+z.undefined();
+z.null();
+z.void(); // accepts undefined
+
+// catch-all types
+// allows any value
+z.any();
+z.unknown();
+
+// never type
+// allows no values
+z.never();
+
+// enum
+z.enum(["Salmon", "Tuna", "Trout"]);
+
+// optional
+z.string().optional() // you can also wrap something in `z.optional(z.string())`
+
+// null -- can be null but not undefined
+z.string().nullable()
+
+// can be null and undefined
+z.string().nullish()
+
+// array
+z.array(z.string()) // or z.string().array()
+z.string().optional().array(); // (string | undefined)[]
+z.string().array().optional(); // string[] | undefined
+
+// map
+z.map(z.string(), z.number())
+
+// set
+z.set(z.number())
+```
+
+> See full [documentation](https://github.com/colinhacks/zod) 
+
+#### Object
+
+```ts
+const User = z.object({
+  username: z.string(),
+});
+```
+
+- `.shape` -- Access the schemas for a particular key.
+- `.extend` -- Add additional fields to an object schema with the .extend method.
+- `.merge` -- Merging two objects 
+- `.pick`, `.omit`, `.partial`, `.deepPartial` -- similar to TS utility types
+
+### Defining validation and error messages
+
+**String**
+
+```ts
+z.string().min(5, { message: "Must be 5 or more characters long" });
+z.string().max(5, { message: "Must be 5 or fewer characters long" });
+z.string().length(5, { message: "Must be exactly 5 characters long" });
+z.string().email({ message: "Invalid email address" });
+z.string().url({ message: "Invalid url" });
+// ...
+```
+
+**Number**
+
+```ts
+// error message
+z.number().lte(5, { message: "this👏is👏too👏big" });
+
+z.number().gt(5);
+z.number().gte(5); // alias .min(5)
+z.number().lt(5);
+z.number().lte(5); // alias .max(5)
+
+z.number().int(); // value must be an integer
+
+z.number().positive(); //     > 0
+z.number().nonnegative(); //  >= 0
+z.number().negative(); //     < 0
+z.number().nonpositive(); //  <= 0
+
+z.number().multipleOf(5); // Evenly divisible by 5. Alias .step(5)
+```
+
+**Array*
+
+```ts
+z.string().array().nonempty({message: "Can't be empty!"})
+
+z.string().array().min(5); // must contain 5 or more items
+z.string().array().max(5); // must contain 5 or fewer items
+z.string().array().length(5); // must contain 5 items exactly
+```
 
 ### Hook form schema validation
 
-The hook form supports schema-based validation. 
+The hook form supports schema-based validation. For resolvers, you need an extra `npm install @hookform/resolvers` library.
 
 ```tsx
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 
 const schema = z.object({
-  name: z.string(),
-  age: z.number(),
-})
-
-type Schema = z.infer<typeof schema>
+  name: z.string().min(1, { message: 'Required' }),
+  age: z.number().min(10),
+});
 
 const App = () => {
-  const { register, handleSubmit } =
-    useForm<Schema>
-    {
-      resolver: zodResolver(schema),
-    }
-
-  const onSubmit = (data: Schema) => {
-    console.log(data)
-  }
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(schema),
+  });
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <input {...register("name")} />
-      <input {...register("age", { valueAsNumber: true })} type="number" />
+    <form onSubmit={handleSubmit((d) => console.log(d))}>
+      <input {...register('name')} />
+      {errors.name?.message && <p>{errors.name?.message}</p>}
+      <input type="number" {...register('age', { valueAsNumber: true })} />
+      {errors.age?.message && <p>{errors.age?.message}</p>}
       <input type="submit" />
     </form>
-  )
-}
+  );
+};
 ```
