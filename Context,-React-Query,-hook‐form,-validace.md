@@ -201,13 +201,15 @@ const Example: FC = () => {
 1. The `thirdProps` are under the second `Provider`, so they contain value **3**.
 1. The `fourthProps` are the same as the `secondProps`.
 
-
-
 ## React Query
 
 Caching is a hugely important part of building performant and optimal web services. While it's a big concern for backend technologies, we should also think about it on the frontend side. React Query helps with reducing redundant API calls and saving the client from downloading unnecessary data. React query handles fetching, caching, and updating backend data while keeping the need for manual data management to a minimum.
 
-Start by adding the react-query package to your project
+### Prerequisites
+
+It's good to have a basic understanding of how async calls work in JS. You can read our old [materials](https://github.com/FI-PV247/materials/wiki/zOld-Async)
+
+Start by adding the react-query package to your project.
 
 ```
 npm i @tanstack/react-query
@@ -521,9 +523,26 @@ export default function App() {
 
 ### Hooks
 
+#### `useForm`
+
+The `useForm` is a custom hook for managing forms with ease. It takes one object as optional argument. 
+
+Interesting props:
+- `mode` -- This option allows you to configure the validation strategy before a user submits the form. 
+- `resolver` -- Validation schema
+- `defaultValues` -- You should avoid providing `undefined` as a default value, as it conflicts with the default state of a controlled component.
+```tsx
+useForm({
+  defaultValues: {
+    firstName: '',
+    lastName: ''
+  }
+})
+```
+
 #### `useController` 
 
-Add control to uncontrolled components (eg. from UI library).
+Add control to uncontrolled components (e.g. from the UI library).
 
 #### `useFormContext` 
 
@@ -538,7 +557,7 @@ export const App = () => {
   const onSubmit = (data) => console.log(data)
 
   return (
-    // Don't forget to wrap the form into form provider. It's context
+    // Don't forget to wrap the form in the form provider. It's context
     <FormProvider {...methods}>
       // pass all methods into the context
       <form onSubmit={methods.handleSubmit(onSubmit)}>
@@ -555,8 +574,123 @@ const NestedInput = () => {
 }
 ```
 
-### Zod -- Schema validation
+#### `useWatch`
 
-Hook form supports schema-based validation. We will be using [Zod](https://github.com/colinhacks/zod) library for it.
+Re-renderes the component if some value in form has changed. Interesting custom hook to watch values and get data:
 
-# TODO
+```tsx
+const useFormValues = () => {
+  const { getValues } = useFormContext()
+
+  return {
+    ...useWatch(), // subscribe to form value updates
+
+    ...getValues(), // always merge with latest form values
+  }
+}
+```
+
+#### `useFormState`
+
+Accessing form state in a nested child. 
+
+```tsx
+import * as React from "react";
+import { useForm, useFormState } from "react-hook-form";
+
+function Child({ control }) {
+  const { dirtyFields } = useFormState({
+    control
+  });
+
+  return dirtyFields.firstName ? <p>Field is dirty.</p> : null;
+};
+
+export default function App() {
+  const { register, handleSubmit, control } = useForm({
+    defaultValues: {
+      firstName: "firstName"
+    }
+  });
+  const onSubmit = (data) => console.log(data);
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input {...register("firstName")} placeholder="First Name" />
+      <Child control={control} />
+
+      <input type="submit" />
+    </form>
+  );
+}
+```
+
+#### `useFieldArray`
+
+Custom hook for working with Field Arrays (dynamic form). 
+
+```tsx
+function FieldArray() {
+  const { control, register } = useForm();
+  const { fields, append, prepend, remove, swap, move, insert } = useFieldArray({
+    control, // control props comes from useForm (optional: if you are using FormContext)
+    name: "test", // unique name for your Field Array
+  });
+
+  return (
+    {fields.map((field, index) => (
+      <input
+        key={field.id} // important to include key with field's id
+        {...register(`test.${index}.value`)} 
+      />
+    ))}
+  );
+}
+```
+
+### Form builder
+
+For creating a new form, you can use [Form Builder](https://react-hook-form.com/form-builder).
+
+## Zod 
+
+[Zod](https://github.com/colinhacks/zod) is a library for defining the schemas of our app. With them, we can ensure that the data have the expected shape. 
+
+
+
+### Hook form schema validation
+
+The hook form supports schema-based validation. 
+
+```tsx
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import * as z from "zod"
+
+const schema = z.object({
+  name: z.string(),
+  age: z.number(),
+})
+
+type Schema = z.infer<typeof schema>
+
+const App = () => {
+  const { register, handleSubmit } =
+    useForm<Schema>
+    {
+      resolver: zodResolver(schema),
+    }
+
+  const onSubmit = (data: Schema) => {
+    console.log(data)
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input {...register("name")} />
+      <input {...register("age", { valueAsNumber: true })} type="number" />
+      <input type="submit" />
+    </form>
+  )
+}
+```
