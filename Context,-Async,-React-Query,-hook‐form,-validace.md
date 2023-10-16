@@ -225,7 +225,7 @@ const myPromise = new Promise((resolve, reject) => {
 });
 ```
 
-## Async/Await
+### Async/Await
 
 Async/Await is a language feature that is a part of the ES8 standard. It is the next step in the evolution of handling asynchronous operations in JavaScript. It gives you two new keywords to use in your code: `async` and `await`.
 
@@ -259,7 +259,7 @@ const fetchJson = async (path: string) => {
 };
 ```
 
-### Error handling
+#### Error handling
 
 Inside the scope of an async function you can use try/catch for error handling and even though you await an asynchronous operation, any errors will end up in that catch block:
 
