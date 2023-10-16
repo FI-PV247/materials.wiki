@@ -201,6 +201,83 @@ const Example: FC = () => {
 1. The `thirdProps` are under the second `Provider`, so they contain value **3**.
 1. The `fourthProps` are the same as the `secondProps`.
 
+## Async
+
+This is not the case with JavaScript. That is because a JavaScript program is single threaded and all code is executed in a sequence, not in parallel. In JavaScript this is handled by using what is called an "asynchronous non-blocking I/O model". What that means is that while the execution of JavaScript is blocking, I/O operations are not.
+
+**I/O operations can be:**
+
+1. fetching data over the internet with `fetch` or over WebSocket connections,
+1. querying data from a database such as MongoDB,
+1. accessing the filesystem with the NodeJS "fs" module.
+
+All these kinds of operations are done in parallel to the execution of your code and **it is not JavaScript that does these operations** to put it simply, the underlying engine does.
+
+
+```ts
+const myPromise = new Promise((resolve, reject) => {
+  // Asynchronous operation
+  if (/* operation successful */) {
+    resolve('Data was retrieved successfully');
+  } else {
+    reject('An error occurred');
+  }
+});
+```
+
+## Async/Await
+
+Async/Await is a language feature that is a part of the ES8 standard. It is the next step in the evolution of handling asynchronous operations in JavaScript. It gives you two new keywords to use in your code: `async` and `await`.
+
+**Async** is for declaring that a function will handle asynchronous operations. **Await** is used to declare that we want to wait for ("await") the result of an asynchronous operation.
+
+```ts
+const fetchJson = async (path: string) => {
+  const result = await fetch(`http://www.somepage.com/${path}`);
+  const json = await result.json();
+  return json;
+};
+```
+
+You can only use the `await` keyword on a "awaitable" expression. An expression is "awaitable" if it returns a `Promise` and all `async` functions automatically return a `Promise`. Also you can only use `await` inside a `async` function.
+
+This means we can also manually create an "awaitable" function by returning a instance of `Promise` class from it.
+
+```ts
+const myFetch = (url: string) =>
+  new Promise<string>((resolve, reject) => {
+    if (!url) {
+      reject(`Url can't be empty.`);
+      return;
+    }
+    resolve('Hi');
+  });
+
+const fetchJson = async (path: string) => {
+  const result = await myFetch(`http://www.somepage.com/${path}`);
+  return result;
+};
+```
+
+### Error handling
+
+Inside the scope of an async function you can use try/catch for error handling and even though you await an asynchronous operation, any errors will end up in that catch block:
+
+```ts
+const fetchJson = async (path: string) => {
+  try {
+    const result = await myFetch(`http://www.somepage.com/${path}`);
+    return result;
+  } catch (error) {
+    // Handle error
+  }
+};
+```
+
+#### More reading
+
+It's good to have a basic understanding of how async calls work in JS more in-depth. You can read our old [materials](https://github.com/FI-PV247/materials/wiki/zOld-Async)
+
 ## React Query
 
 Caching is a hugely important part of building performant and optimal web services. While it's a big concern for backend technologies, we should also think about it on the frontend side. React Query helps with reducing redundant API calls and saving the client from downloading unnecessary data. React query handles fetching, caching, and updating backend data while keeping the need for manual data management to a minimum.
