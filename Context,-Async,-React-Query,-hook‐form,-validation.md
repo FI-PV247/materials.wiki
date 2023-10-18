@@ -322,23 +322,32 @@ Queries are the basis of how to work with React Query. Each query is identified 
 In our example app, we have two functions that represent API endpoints for searching in the card database with a query and retrieving specific cards by id.
 
 ```ts
-export const cardsSearch = (q: string) =>
-  fetch(`cards/search?order=cmc&q=${q}`).json<ScryList<ScryCard>>();
+export const cardsSearch = async (q: string) => {
+  const response = fetch(`cards/search?order=cmc&q=${q}`);
+  return (await response.json()) as ScryList<ScryCard>;
+}
 
-export const cardById = (id: string) => fetch(`cards/${id}`).json<ScryCard>();
+export const cardById = async (id: string) => {
+  const response = await fetch(`cards/${id}`);
+  return (await response.json()) as ScryCard; 
+}
 ```
 
 We can refactor these two simple functions to queries:
 
 ```ts
 export const useCardSearch = (query: string) =>
-  useQuery(['list', 'cards', 'search', { query }], () =>
-    fetch(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>()
+  useQuery(['list', 'cards', 'search', { query }], async () => {
+    const response = fetch(`cards/search?order=cmc&q=${q}`);
+    return (await response.json()) as ScryList<ScryCard>;
+  }
   );
 
 export const useCardById = (id: string) =>
-  useQuery(['get', 'cards', { id }], () =>
-    fetch(`cards/${id}`).json<ScryCard>()
+  useQuery(['get', 'cards', { id }], async () => {
+    const response = await fetch(`cards/${id}`);
+    return (await response.json()) as ScryCard; 
+  }
   );
 ```
 
@@ -358,14 +367,18 @@ Since we also know the structure of error messages returned by the API we can ty
 export const useCardSearch = (query: string) =>
   useQuery<ScryList<ScryCard>, ScryError>(
     ['list', 'cards', 'search', { query }],
-    () =>
-      fetch(`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>()
+    async () => {
+      const response = await fetch(`cards/search?order=cmc&q=${query}`);
+      return (await response.json()) as ScryList<ScryCard>;
+    }
   );
 
 export const useCardById = (id: string) =>
-  useQuery<ScryCard, ScryError>(['get', 'cards', { id }], () =>
-    fetch(`cards/${id}`).json<ScryCard>()
-  );
+  useQuery<ScryCard, ScryError>(['get', 'cards', { id }], async () => {
+     const response = await fetch(`cards/${id}`);
+     return (await response.json()) as ScryCard;
+   }
+   );
 ```
 
 We also need to update the usage from the original:
@@ -462,11 +475,17 @@ type Todo = { id: string; note: string };
 
 // List query
 const useListTodo = () =>
-  useQuery(['list', 'todo'], () => fetch('todo/all').json<Todo[]>());
+  useQuery(['list', 'todo'], async () => {
+    const response = await fetch('todo/all');
+    return (await response.json()) as Todo[];
+  });
 
 // Get query
 const useGetTodo = (id: string) =>
-  useQuery(['get', 'todo', { id }], () => fetch(`todo/${id}`).json<Todo>());
+  useQuery(['get', 'todo', { id }], async () => {
+    const response = await fetch(`todo/${id}`)
+    return (await response.json()) as Todo;
+  });
 
 // Delete mutation
 const useDeleteTodo = () =>
@@ -491,8 +510,10 @@ By using the `useDeleteTodo` mutation, we can automatically update relevant quer
 export const useCardSearch = (query: string) =>
   useQuery<ScryList<ScryCard>, ScryError>(
     ['list', 'cards', 'search', { query }],
-    () =>
-      (`cards/search?order=cmc&q=${query}`).json<ScryList<ScryCard>>(),
+    async () => {
+      const response = await fetch(`cards/search?order=cmc&q=${query}`);
+      return (await response.json()) as ScryList<ScryCard>;
+    },
     {
       onSuccess: data =>
         data.data.forEach(card => {
