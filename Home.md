@@ -78,11 +78,12 @@ Majority of points are awarded for the team project you will be working on near 
 ### Technological requirements
 
 - All features implemented
-- Git collaboration (each student must have a contribution in the codebase)
+- Git collaboration (each student must have a contribution to the codebase)
 - Responsive design
-- User authentication (Firebase Auth, Github/Google/Facebook login etc.)
-- Working with BE storage (Firebase Firestore, Google Drive, Github gists etc.)
-- Built project hosted online (Firebase, Heroku, gh-pages etc.)
+- User authentication 
+- Server-side rendering alongside client-side rendering
+- Database (CRUD operations)
+- Hosted online (Vercel)
 
 ### Example projects from previous semesters
 
