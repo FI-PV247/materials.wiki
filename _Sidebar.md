@@ -4,3 +4,4 @@
 1. ### [[Styling your app, tailwind, accessibility]]
 1. ### [[State and Hooks]]
 1. ### [[Context, Async, React Query, hook‐form, validation]]
+1. ### [[Next.JS, The React Framework for the Web]]
