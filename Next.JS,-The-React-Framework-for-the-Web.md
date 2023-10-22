@@ -40,9 +40,9 @@ The skeleton of every application is routing. Unlike React, NextJS has built in 
 
 ### Terminology
 
-![Alt text](image-1.png)
+<img width="1057" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/105f5d37-9d79-4bfd-906a-5cfbd2baa6a5">
 
-![Alt text](image.png)
+<img width="1011" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/02baabca-831c-498d-9b2a-b6a8ababc664">
 
 **URL segment** - part of the URL path delimited by slashes,
 **URL path** - Whole path that comes after the domain (composed segments)
@@ -55,7 +55,7 @@ Before NextJS v13, the only way to define routes was to use `pages` directory, w
 
 NextJS has router based on folder structure. Each **folder** in a route represents a route segment. Each route segment is mapped to a corresponding segment in a URL path.
 
-![Alt text](image-2.png)
+<img width="599" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/bf0cc4fb-6e10-4e68-9ca3-158959c0c7d5">
 
 In order to create nested route such as `/dashboard/settings`, you need to nest folders inside each other.
 
@@ -73,11 +73,11 @@ Next.js provides a set of special files to create UI with specific behavior in n
 
 ### Component Hierarchy
 
-![Alt text](image-3.png)
+<img width="1189" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/a497478b-ea1c-4efe-b3e9-c0e07151a142">
 
 Example of nested routes component hierarchy
 
-![Alt text](image-4.png)
+<img width="1126" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/0518db91-98db-4255-b3df-953837fb10ce">
 
 ### Colocation
 
@@ -95,12 +95,12 @@ Apart from routing folder and file conventions, NextJS is unopinionated about ho
 
 To organize routes without affecting the URL, create a group to keep related routes together. The folders in parenthesis will be omitted from the URL (e.g. (marketing) or (shop)).
 
-![Alt text](image-8.png)
+<img width="921" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/391d0a81-0a79-4969-870c-10f596024fc0">
 
 - You can create a folder using parenthesis `(folderName)`, which indicates that this folder is for organizational purposes and should not be considered a route segment.
 - Route groups are not used only for colocation purposes. You can also use them to define shared layout for multiple routes. For example, if you want to have `/dashboard`, `/dashboard/overview` `/dashboard/settings` routes, all three routes need to share the same layout, but first two need to have another shared layout, which we don't want to be used for `settings`
 
-- ![Alt text](image-7.png)
+<img width="589" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/d456d411-630b-481d-935c-fcc9705f0484">
 
 - Multiple root layouts - with the same approach as above, you can create multiple root layouts. Normally, when you route between pages, your app is not fully reloaded, NextJS uses something called Soft navigation. However, if you use more root layouts, NextJS will need to reload whole application, since each root layout defines it's own `<html>` tag.
 
@@ -249,3 +249,74 @@ PARTIAL RENDERING
 Partial rendering means only the route segments that change on navigation re-render on the client, and any shared segments are preserved.
 
 ## Dynamic routes
+
+When you don't know the exact segment names ahead of time and want to create routes from dynamic data, you can use Dynamic Segments that are filled in at request time or prerendered at build time.
+
+A Dynamic Segment can be created by wrapping a folder's name in square brackets: `[folderName]`. For example, `[id]` or `[slug]`
+
+Dynamic segments are passed as the `params` prop to layout, page, route and generateMetadata functions.
+
+Think about a blog website. You want a separate page for each blog post. The layout of each page is the same, except for the actual blog content. So, you can set up a dynamic route for these pages to handle different blog posts.
+
+<img width="881" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/d9875822-4c9f-45e5-9441-60b5d16befc1">
+
+```js
+type BlogPostPageProps = {
+  params: {
+    slug: string,
+  },
+};
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const response = await fetch(`https://example.com/posts/${params.slug}`);
+  const post = await response.json();
+
+  return (
+    <div>
+      <h1>{post.title}</h1>
+    </div>
+  );
+}
+```
+
+### Generate Static Params
+
+The `generateStaticParams` function can be used in combination with dynamic route segments to statically generate routes at build time instead of on-demand at request time.
+
+In certain situations, you might need to utilize dynamic route segments while having advance knowledge of the routes you want to define. For instance, if you have five distinct posts and intend to create a unique page for each of them, you can employ the `generateStaticParams` function to precompute and generate these routes during the build process.
+
+```js
+export async function generateStaticParams() {
+  const response = await fetch("https://.../posts");
+  const posts = await response.json();
+
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
+```
+
+Using `dynamicSegments` property, you can specify, what should happen if unknown slug is provided:
+
+- **true**: (default) Dynamic segments not included in generateStaticParams are generated on demand.
+- **false**: Dynamic segments not included in generateStaticParams will return a 404
+
+```js
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  return [...]
+}
+```
+
+### Catch-all Segments
+
+Dynamic Segments can be extended to catch-all subsequent segments by adding an ellipsis inside the brackets `[...folderName]`.
+
+<img width="936" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/9971734b-c49b-4bae-be52-775d0f14ab5a">
+
+This is a common approach when working with authentication using the NextAuth library. More specifically, NextAuth relies on numerous API routes that you must incorporate into your application. While the library already includes these API routes, you must instruct your application to direct any requests to NextAuth's API routes to be processed by the NextAuth library. You can achieve this by establishing a catch-all route.
+
+<img width="1186" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/b708b5af-88eb-4c62-9892-a94d242da382">
+
+## Metadata
