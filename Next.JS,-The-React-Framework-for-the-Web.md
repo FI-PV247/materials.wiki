@@ -18,7 +18,7 @@ Next.js takes advantage of RSCs and enables server-side rendering. In fact, all 
 
 ### Routing
 
-To create multi page SPA applications with React, you need to use a third-party library like React Router. Next.js, on the other hand, comes with a built-in routing system that allows you to create multi page applications with ease. It also supports dynamic routes, which are useful for creating pages that share the same layout but have different content.
+To simulate routes in SPA React application, you need to use 3rd party libraries like React router or Tankstack router. Next.js, on the other hand, comes with a built-in routing system that allows you to create multi page applications with ease. It also supports dynamic routes, which are useful for creating pages that share the same layout but have different content.
 
 ### Data fetching
 
