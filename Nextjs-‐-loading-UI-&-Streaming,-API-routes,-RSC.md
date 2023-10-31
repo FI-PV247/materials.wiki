@@ -1,5 +1,3 @@
-# Nextjs cont.
-
 In this lecture, we will continue with loading UI and streaming, API routes and React Server Components vs Client components
 
 ## Loading UI and Streaming
