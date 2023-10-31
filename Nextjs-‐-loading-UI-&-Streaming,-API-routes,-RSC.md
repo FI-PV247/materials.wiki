@@ -346,8 +346,6 @@ export default function SearchBar() {
 }
 ```
 
-TODO: some graph from Teo
-
 ## Client components
 
 In order to implement client component, you need to explicitly specify that using "use client". Client components are needed in order to integrate some interactivity such as filling forms, submitting or updating data, having some dynamic changes to UI etc.
