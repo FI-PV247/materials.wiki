@@ -1,6 +1,6 @@
 # Nextjs cont.
 
-In this lecture, we will continue with loading UI and streaing, ...
+In this lecture, we will continue with loading UI and streaming, API routes and React Server Components vs Client components
 
 ## Loading UI and Streaming
 
@@ -269,8 +269,6 @@ export function GET(request: NextRequest) {
 }
 ```
 
-## Data fetching
-
 ## Rendering
 
 Nextjs allows you to create hybrid applications, where parts of your code can be rendered on the server or the client. Rendering is the process when code is converted into user interface.
@@ -278,7 +276,7 @@ Nextjs allows you to create hybrid applications, where parts of your code can be
 - The **client** refers to the browser on a user's device that sends a request to a server for your application code. It receives the code and renders the UI on the client side.
 - The **server** refers to the computer in a data center that stores your application code, receives requests from a client, and sends back an appropriate response.
 
-It used to be necessary to use different languages for client and server code. With frameworks like Nextjs, developers can use the same language, which brings a lot of benefits. Developer exeprience is anarguably better. You can setup your project to easily jump from client side code to server side code, write type safe API routes etc.
+It used to be necessary to use different languages for client and server code. With frameworks like Nextjs, developers can use the same language, which brings a lot of benefits. Developer experience is inarguably better. You can setup your project to easily jump from client side code to server side code, write type safe API routes etc.
 
 ## Server components
 
@@ -362,7 +360,7 @@ HOW ARE CLIENT COMPONENTS RENDERED
 
 It depends whether you're doing full page reload or loading component on subsequent navigation.
 
-- Full page reload - To optimize the initial page load, Next.js will use React's APIs to render a static HTML preview on the server for both Client and Server Components. Then, this preview is converted into special data format called React Server Component Payload, which includes referenec to Client Components. Then on client, preview is shown and based on JS, components are hydrated to make UI interactive.
+- Full page reload - To optimize the initial page load, Next.js will use React's APIs to render a static HTML preview on the server for both Client and Server Components. Then, this preview is converted into special data format called React Server Component Payload, which includes references to Client Components. Then on client, preview is shown and based on JS, components are hydrated to make UI interactive.
 - Subsequent navigation - client component are rendered entirely on the client, without the server-rendered HTML
 
 ## Server and Client composition patterns
