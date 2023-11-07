@@ -1,5 +1,3 @@
-# Next.JS, The React Framework for the Web
-
 > Next.js enables you to create full-stack Web applications by extending the latest React features, and integrating powerful Rust-based JavaScript tooling for the fastest builds.
 
 Next.JS is a powerful and versatile framework for building modern web applications with JavaScript and React. Developed by Vercel, Next.JS has quickly become one of the most popular tools in the world of web development. What sets Next.js apart is its unique approach to building web applications. It seamlessly combines the best of server-side rendering and client-side rendering, offering an exceptional developer experience while optimizing for performance.
@@ -117,7 +115,7 @@ export default function Page() {
 
 ```js
 export default async function Page() {
-  const response = await fetch("https://example.com/data");
+  const response = await fetch('https://example.com/data');
   const text = await response.text();
 
   return <h1>Hello, {text}</h1>;
@@ -132,9 +130,9 @@ Layouts can also fetch data, if they are server components (obviously, you can a
 
 ```js
 export default function DashboardLayout({
-  children, // will be a page or nested layout
+  children // will be a page or nested layout
 }: {
-  children: React.ReactNode,
+  children: React.ReactNode
 }) {
   return (
     <section>
@@ -161,7 +159,7 @@ There are two ways to navigate between routes in Next.js:
 It's built-in component that extends the HTML `<a>` tag to provide prefetching and client-side navigation between routes. It is **preferred** way to navigate between routes in NextJS.
 
 ```js
-import Link from "next/link";
+import Link from 'next/link';
 
 export default function Page() {
   return <Link href="/dashboard">Dashboard</Link>;
@@ -171,10 +169,10 @@ export default function Page() {
 You might need to check, on what page the user currently is and want to mark Link as active. You can do that by using `usePathname` hook. As it is a hook, it must be used inside client component only.
 
 ```js
-"use client";
+'use client';
 
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 export function Navigation() {
   const pathname = usePathname();
@@ -183,13 +181,13 @@ export function Navigation() {
     <nav>
       <ul>
         <li>
-          <Link className={`link ${pathname === "/" ? "active" : ""}`} href="/">
+          <Link className={`link ${pathname === '/' ? 'active' : ''}`} href="/">
             Home
           </Link>
         </li>
         <li>
           <Link
-            className={`link ${pathname === "/about" ? "active" : ""}`}
+            className={`link ${pathname === '/about' ? 'active' : ''}`}
             href="/about"
           >
             About
@@ -208,15 +206,15 @@ There are other optional props you can pass to `<Link>`. See the [API reference]
 This hook proves useful in various scenarios. You can use `useRouter` to programmatically navigate to different pages in response to user actions or other events. For example, when a user clicks a button and you want to take them to a new page after a certain action is completed.
 
 ```js
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
+import { useRouter } from 'next/navigation';
 
 export default function Page() {
   const router = useRouter();
 
   return (
-    <button type="button" onClick={() => router.push("/dashboard")}>
+    <button type="button" onClick={() => router.push('/dashboard')}>
       Dashboard
     </button>
   );
@@ -263,8 +261,8 @@ Think about a blog website. You want a separate page for each blog post. The lay
 ```js
 type BlogPostPageProps = {
   params: {
-    slug: string,
-  },
+    slug: string
+  }
 };
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -287,11 +285,11 @@ In certain situations, you might need to utilize dynamic route segments while ha
 
 ```js
 export async function generateStaticParams() {
-  const response = await fetch("https://.../posts");
+  const response = await fetch('https://.../posts');
   const posts = await response.json();
 
-  return posts.map((post) => ({
-    slug: post.slug,
+  return posts.map(post => ({
+    slug: post.slug
   }));
 }
 ```
