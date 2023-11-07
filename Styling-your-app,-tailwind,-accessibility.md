@@ -1,5 +1,3 @@
-# Styling your web application
-
 Styling is an essential element of any web application, as it greatly influences the user experience. Whether you're building a SaaS product or another basic information system, design plays a crucial role in determining how users perceive and interact with your application. A well-thought-out design can impact user satisfaction and even influence their choice between your service and competitors. Effective styling isn't just about aesthetics; it's also about providing an intuitive user interface. Even if your application has excellent functionality, if users can't easily understand how to navigate and interact with it, it becomes practically unusable.
 
 These are common approaches to style your web application:
@@ -17,7 +15,7 @@ _Traditional CSS, Sass/Less, CSS-in-JS and Utility-first approach are suitable f
 
 ## Traditional css
 
-Traditional CSS, or Cascading Style Sheets, is the foundational approach to styling web applications. With CSS, developers have the ability to define and control the visual presentation of HTML elements, from fonts and colours to layouts and animations. It offers a level of customization that allows developers to craft unique and tailored user interfaces. 
+Traditional CSS, or Cascading Style Sheets, is the foundational approach to styling web applications. With CSS, developers have the ability to define and control the visual presentation of HTML elements, from fonts and colours to layouts and animations. It offers a level of customization that allows developers to craft unique and tailored user interfaces.
 
 **WHY IT'S NOT A GOOD DEVELOPER EXPERIENCE**
 
@@ -35,13 +33,11 @@ CSS-in-JS, unlike previous approaches, integrates CSS directly within JavaScript
 
 <img width="419" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/de58f9fd-3be4-4a19-91be-eaae85bb3a70">
 
-
 ## CSS modules
 
 CSS Modules aims to solve some of the challenges associated with traditional CSS. With CSS Modules, styles are scoped to specific components, preventing global scope pollution and potential style conflicts. Each CSS Module is essentially a standalone file that encapsulates styles for a particular component. Developers can import and use these styles in their JavaScript or TypeScript files, ensuring a tight coupling between styles and components. Additionally, it supports features like local scoping and composition, allowing for the creation of modular and reusable styles. This approach (should) improve maintainability and reduces the chance of unintended style side effects.
 
 <img width="230" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/10eed185-5637-42c5-81de-d019896d7cc5">
-
 
 ## Component library
 
@@ -109,9 +105,9 @@ Tailwind CSS features a JIT (Just-in-Time) compiler. During the project build pr
 
 **RESPONSIVE**
 
-More than half of users prefer accessing the web via mobile devices. Tailwind CSS simplifies the task of achieving responsiveness compared to other approaches. It offers well-established predefined screen sizes, allowing you to apply different classes based on these screen sizes. 
+More than half of users prefer accessing the web via mobile devices. Tailwind CSS simplifies the task of achieving responsiveness compared to other approaches. It offers well-established predefined screen sizes, allowing you to apply different classes based on these screen sizes.
 
-A common example is arranging elements side by side on desktop screens while stacking them vertically on mobile screens. Achieving this is as straightforward as using `<div className="flex flex-col lg:flex-row">{children}</div>`. 
+A common example is arranging elements side by side on desktop screens while stacking them vertically on mobile screens. Achieving this is as straightforward as using `<div className="flex flex-col lg:flex-row">{children}</div>`.
 
 This means that by default, the `flex-direction` is set to `column`, but once the screen size exceeds the `lg` breakpoint, it seamlessly switches to a `row direction`, all while utilizing standard CSS media queries to accomplish this responsive behavior.
 
@@ -125,7 +121,7 @@ A frequent response to the utility-first approach is questioning whether it's es
 
 Few important advantages
 
-- Consistent design, no magic number*
+- Consistent design, no magic number\*
 
 Using inline styles, every value is a magic number. With tailwindcss you use predefined utilities leading to consistent design. However, you can create your own utility class if you need, even you can inline magic value `bg-[#ffffff]`
 
