@@ -5,5 +5,5 @@
 1. ### [[State and Hooks]]
 1. ### [[Context, Async, React Query, hook‐form, validation]]
 1. ### [[Next.js - The React Framework for the Web]]
-1. ### [[Next.js ‐ Loading UI & Streaming, API routes, RSC]]
-1. ### [[Next.js ‐ Caching & DB]]
+1. ### [[Next.js - Loading UI & Streaming, API routes, RSC]]
+1. ### [[Next.js - Caching & DB]]
