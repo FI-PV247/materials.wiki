@@ -274,9 +274,218 @@ export default async function Profile() {
 }
 ```
 
-## Search engine optimization and Metadata
+## Metadata
 
 <!-- TODO: https://nextjs.org/docs/app/building-your-application/optimizing/metadata https://nextjs.org/docs/app/api-reference/functions/generate-metadata -->
+If you want your users to be able to find your page using search engines like Google, it us really important to have metadata for your pages set up correctly. In the past, when SPAs were the go-to way of implementing React apps, this was a tricky thing to do. But now with Next.js, we can create not only static metadata, but also generate dynamic previews for our dynamic pages. And all of this is optimized by the same caching system as are all routes in our apps.
+
+### Defining metadata
+
+Each `layout.tsx` and `page.tsx` file can export its own metadata which will then be merged. You can export metadata in two ways.
+
+```tsx
+import { Metadata } from 'next'
+ 
+// either Static metadata
+export const metadata: Metadata = {
+  title: '...',
+}
+ 
+// or Dynamic metadata
+export async function generateMetadata({ params }) {
+  return {
+    title: '...',
+  }
+}
+```
+
+You can always choose only one of these options and also should prefer the static option if no dynamic data needs to be fetched from somewhere else.
+
+When you use `fetch` in the `generateMetadata`, all the rules about response memoization and cashing also applies to it, just like in other RSC code.
+
+### Title and description
+
+These are the two most basic attributes. Search engines use them to display your page in search results.
+
+```tsx
+import { Metadata } from 'next'
+ 
+export const metadata: Metadata = {
+  title: 'My Site',
+  description: 'Description of my amazing Next.js site.'
+}
+```
+
+You can also define page title template that is then used to build the full page title.
+
+```tsx
+// src/app/layout.tsx
+export const metadata: Metadata = {
+  title: {
+    template: '%s | My Site',
+    default: 'My Site'
+  },
+}
+
+// src/app/about/page.tsx
+export const metadata: Metadata = {
+  title: 'About',
+}
+ 
+// Result will be 'About | My Site'
+```
+
+For other metadata attributes, you can find [full documentation here](https://nextjs.org/docs/app/api-reference/functions/generate-metadata).
+
+### Dynamic image generation
+
+It is also possible to dynamically generate image previews from jsx code using `next/og` package. By adding `opengraph-image.tsx` we can create dynamic image preview for our pages.
+
+```tsx
+import { ImageResponse } from 'next/og'
+ 
+// Route segment config
+export const runtime = 'edge'
+ 
+// Image metadata
+export const alt = 'About Acme'
+export const size = {
+  width: 1200,
+  height: 630,
+}
+ 
+export const contentType = 'image/png'
+ 
+// Image generation
+export default async function Image() {
+  // Font
+  const interSemiBold = fetch(
+    new URL('./Inter-SemiBold.ttf', import.meta.url)
+  ).then((res) => res.arrayBuffer())
+ 
+  return new ImageResponse(
+    (
+      // ImageResponse JSX element
+      <div
+        style={{
+          fontSize: 128,
+          background: 'white',
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        About Acme
+      </div>
+    ),
+    // ImageResponse options
+    {
+      // For convenience, we can re-use the exported opengraph-image
+      // size config to also set the ImageResponse's width and height.
+      ...size,
+      fonts: [
+        {
+          name: 'Inter',
+          data: await interSemiBold,
+          style: 'normal',
+          weight: 400,
+        },
+      ],
+    }
+  )
+}
+```
+
+### Sitemap, robots.txt and icons
+
+This remaining metadata uses file-based routing (like the above mentioned opengraph-image) but should only be present in the root of your app since it applies globally to your whole site.
+
+Example of `src/app/robots.txt`. You can learn more about this file [here](https://en.m.wikipedia.org/wiki/Robots.txt#Standard).
+```
+User-Agent: *
+Allow: /
+Disallow: /private/
+
+Sitemap: https://acme.com/sitemap.xml
+```
+
+Example of dynamic `src/app/sitemap.ts`. Learn more about this file [here](https://www.sitemaps.org/protocol.html).
+
+```ts
+import { MetadataRoute } from 'next'
+ 
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: 'https://acme.com',
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 1,
+    },
+    {
+      url: 'https://acme.com/about',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://acme.com/blog',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
+  ]
+}
+```
+
+And a example of dynamic `src/app/icon.tsx`.
+
+```tsx
+import { ImageResponse } from 'next/og'
+ 
+// Route segment config
+export const runtime = 'edge'
+ 
+// Image metadata
+export const size = {
+  width: 32,
+  height: 32,
+}
+export const contentType = 'image/png'
+ 
+// Image generation
+export default function Icon() {
+  return new ImageResponse(
+    (
+      // ImageResponse JSX element
+      <div
+        style={{
+          fontSize: 24,
+          background: 'black',
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: 'white',
+        }}
+      >
+        A
+      </div>
+    ),
+    // ImageResponse options
+    {
+      // For convenience, we can re-use the exported icons size metadata
+      // config to also set the ImageResponse's width and height.
+      ...size,
+    }
+  )
+}
+```
+
+> Note that icons don't have to only be in the root of your app, but you can also provide more icons for different routes.
 
 ## Deployment
 
