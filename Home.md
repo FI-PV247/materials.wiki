@@ -83,6 +83,7 @@ Majority of points are awarded for the team project you will be working on near 
 - User authentication 
 - Server-side rendering alongside client-side rendering
 - Database (CRUD operations)
+- Proper metadata
 - Hosted online (Vercel)
 
 ### Example projects from previous semesters
