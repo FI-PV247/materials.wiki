@@ -27,7 +27,7 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
 - @testing-library/react, @testing-library/user-event
 - jest-mock
 
-Example of component:
+#### Example of component:
 ```tsx
 import React, { FC } from 'react';
 
@@ -90,3 +90,32 @@ describe('ButtonGroup component', () => {
   });
 });
 ```
+
+#### Queries
+Are returned by `render` function. We have 6 types of queries:
+
+-- | No Match | 1 Match | 1+ Match | Await?
+-- | -- | -- | -- | --
+getBy | throw | return | throw | No
+findBy | throw | return | throw | Yes
+queryBy | null | return | throw | No
+getAllBy | throw | array | array | No
+findAllBy | throw | array | array | Yes
+queryAllBy | [] | array | array | No
+
+`getBy`: Use getBy queries when you expect a single element to match the query criteria. It throws an error if no matching element is found or if more than one element is found.
+
+`findBy`
+- Use findBy queries when you're dealing with asynchronous actions, such as fetching data or delayed rendering. It returns a promise that resolves when the element matching the query is found or times out.
+
+`queryBy`
+- Use queryBy queries when you expect to find either one matching element or none at all. It returns null if no element is found, making it suitable for optional elements.
+
+`getAllBy`
+- Use getAllBy queries when you expect multiple elements to match the query criteria. It throws an error if no elements are found that match the query.
+
+`findAllBy`
+- Use findAllBy queries when handling asynchronous scenarios where you expect multiple elements to match the query criteria. It returns a promise that resolves to an array of elements once they are found or times out.
+
+`queryAllBy`
+- Use queryAllBy queries when you expect to find zero or more elements that match the query criteria. It returns an empty array if no elements are found, making it suitable for optional or multiple elements.
