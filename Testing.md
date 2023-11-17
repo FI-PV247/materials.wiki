@@ -1,7 +1,7 @@
 # Testing
 ![](https://programmerhumor.io/wp-content/uploads/2023/04/programmerhumor-io-testing-memes-programming-memes-5b1a553e6c791f7.jpg)
 ## Motivation
-### Why should you test your code?
+### Why should you test your code in my opinion?
 - Does it do what is expected by a task?
 - Is it well structured?
 - Didn't I break it with my edits?
