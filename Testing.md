@@ -170,23 +170,71 @@ expect(elementsByLabelText).toHaveLength(2);
 `ByLabelText`
 - find by label or aria-label text content (getByLabelText, queryByLabelText, getAllByLabelText, queryAllByLabelText, findByLabelText, findAllByLabelText)
 
+```tsx
+const { getByLabelText } = render(/*...*/);
+const elementByLabelText = getByLabelText('Label Text');
+expect(elementByLabelText).toBeInTheDocument();
+```
+
 `ByPlaceholderText`
 - find by input placeholder value (getByPlaceholderText, queryByPlaceholderText, getAllByPlaceholderText, queryAllByPlaceholderText, findByPlaceholderText, findAllByPlaceholderText)
+
+```tsx
+const { getByPlaceholderText } = render(/*...*/);
+const elementByPlaceholderText = getByPlaceholderText('Placeholder Text');
+expect(elementByPlaceholderText).toBeInTheDocument();
+```
 
 `ByText`
 - find by element text content (getByText, queryByText, getAllByText, queryAllByText, findByText, findAllByText)
 
+```tsx
+const { getByText } = render(/*...*/);
+const elementByText = getByText('Element Text');
+expect(elementByText).toBeInTheDocument();
+```
+
 `ByDisplayValue`
 - find by form element current value (getByDisplayValue, queryByDisplayValue, getAllByDisplayValue, queryAllByDisplayValue, findByDisplayValue, findAllByDisplayValue)
+
+```tsx
+const { getByDisplayValue } = render(/*...*/);
+const elementByDisplayValue = getByDisplayValue('Displayed Value');
+expect(elementByDisplayValue).toBeInTheDocument();
+```
 
 `ByAltText`
 - find by img alt attribute (getByAltText, queryByAltText, getAllByAltText, queryAllByAltText, findByAltText, findAllByAltText)
 
+```tsx
+const { getByAltText } = render(/*...*/);
+const elementByAltText = getByAltText('Alt Text');
+expect(elementByAltText).toBeInTheDocument();
+```
+
 `ByTitle`
 - find by title attribute or SVG title tag (getByTitle, queryByTitle, getAllByTitle, queryAllByTitle, findByTitle, findAllByTitle)
+
+```tsx
+const { getByTitle } = render(/*...*/);
+const elementByTitle = getByTitle('Title Text');
+expect(elementByTitle).toBeInTheDocument();
+```
 
 `ByRole`
 - find by ARIA role (getByRole, queryByRole, getAllByRole, queryAllByRole, findByRole, findAllByRole)
 
+```tsx
+const { getByRole } = render(/*...*/);
+const elementByRole = getByRole('button');
+expect(elementByRole).toBeInTheDocument();
+```
+
 `ByTestId`
 - find by data-testid attribute (getByTestId, queryByTestId, getAllByTestId, queryAllByTestId, findByTestId, findAllByTestId)
+
+```tsx
+const { getByTestId } = render(/*...*/);
+const elementByTestId = getByTestId('some-testing-id');
+expect(elementByTestId).toBeInTheDocument();
+```
