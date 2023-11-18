@@ -23,17 +23,17 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
 - Focus: Verify that each unit of code works as expected.
 - Implementation: Test individual React components or utility functions without reliance on external resources or dependencies.
 #### Technologies
-- jest
+- `jest`
   - Popular JavaScript framework primarily used for testing JavaScript code.
   - It provides a comprehensive suite for writing, running, and managing tests.
   - Offers features like built-in assertion libraries, mocking capabilities, parallel test execution, and code coverage reports.
-- @testing-library/react
+- `@testing-library/react`
   - Is a testing utility focused on helping developers write tests.
   - Offers a set of functions to query and interact with rendered components.
-- @testing-library/user-event
+- `@testing-library/user-event`
   - Is an extension of `@testing-library/react` that provides simulated user interactions, such as typing, clicking, and selecting, to mimic how real users interact with the application.
   - It enhances testing by accurately simulating user behavior, ensuring a more realistic testing environment and better test coverage.
-- jest-mock
+- `jest-mock`
   - Is a feature within the Jest testing framework that allows developers to create mock versions of functions, modules, or objects during testing.
   - These mocks simulate the behavior of real code elements, enabling isolated testing and eliminating dependencies on external resources or complex functionalities.
   - Mocks help in creating predictable and controlled testing scenarios, enabling thorough testing without relying on the actual implementation of certain functionalities or components.
@@ -291,6 +291,23 @@ it('should test something', () => {
   ...
   const elementByTestId = getByTestId('some-testing-id');
   expect(elementByTestId).toBeInTheDocument();
+  ...
+});
+```
+### 2. Snapshot Tests
+- Purpose: Capture the visual representation of a component or UI.
+- Focus: Ensure that UI components don't unexpectedly change their appearance.
+- Implementation: Take snapshots (HTML + CSS) of the rendered component and compare them to previously stored snapshots to detect unintended changes.
+#### Technologies
+- `jest`
+- `@testing-library`
+#### Example
+Following code will store snapshost in a folder `__snapshots__`:
+```tsx
+it('should test something', () => {
+  const { getByTestId } = render(...);
+  ...
+  expect(getByTestId('some-testing-id')).toMatchSnapshot();
   ...
 });
 ```
