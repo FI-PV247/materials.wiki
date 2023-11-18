@@ -24,8 +24,19 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
 - Implementation: Test individual React components or utility functions without reliance on external resources or dependencies.
 #### Technologies
 - jest
-- @testing-library/react, @testing-library/user-event
+  - Popular JavaScript framework primarily used for testing JavaScript code.
+  - It provides a comprehensive suite for writing, running, and managing tests.
+  - Offers features like built-in assertion libraries, mocking capabilities, parallel test execution, and code coverage reports.
+- @testing-library/react
+  - Is a testing utility focused on helping developers write tests.
+  - Offers a set of functions to query and interact with rendered components.
+- @testing-library/user-event
+  - Is an extension of `@testing-library/react` that provides simulated user interactions, such as typing, clicking, and selecting, to mimic how real users interact with the application.
+  - It enhances testing by accurately simulating user behavior, ensuring a more realistic testing environment and better test coverage.
 - jest-mock
+  - Is a feature within the Jest testing framework that allows developers to create mock versions of functions, modules, or objects during testing.
+  - These mocks simulate the behavior of real code elements, enabling isolated testing and eliminating dependencies on external resources or complex functionalities.
+  - Mocks help in creating predictable and controlled testing scenarios, enabling thorough testing without relying on the actual implementation of certain functionalities or components.
 
 #### Example of component:
 ```tsx
@@ -107,62 +118,75 @@ queryAllBy | [] | array | array | No
 - Use getBy queries when you expect a single element to match the query criteria. It throws an error if no matching element is found or if more than one element is found.
 
 ```tsx
-const { getByTestId } = render(...)
-...
-expect(getByTestId('some-testing-id')).toBeInTheDocument();
-...
+it('should test something', () => {
+  const { getByTestId } = render(...)
+  ...
+  expect(getByTestId('some-testing-id')).toBeInTheDocument();
+  ...
+});
 ```
 
 `findBy`
 - Use findBy queries when you're dealing with asynchronous actions, such as fetching data or delayed rendering. It returns a promise that resolves when the element matching the query is found or times out.
 
 ```tsx
-const { findByText } = render(...);
-...
-const elementWithText = await findByText('Your Text');
-expect(elementWithText).toBeInTheDocument();
-...
+it('should test something', async () => {
+  const { findByText } = render(...);
+  ...
+  const elementWithText = await findByText('Your Text');
+  expect(elementWithText).toBeInTheDocument();
+  ...
+});
 ```
 
 `queryBy`
 - Use queryBy queries when you expect to find either one matching element or none at all. It returns null if no element is found, making it suitable for optional elements.
 
 ```tsx
-const { queryByAltText } = render(...);
-...
-expect(queryByAltText('Alt Text')).not.toBeInTheDocument();
-...
+it('should test something', () => {
+  const { queryByAltText } = render(...);
+  ...
+  expect(queryByAltText('Alt Text')).not.toBeInTheDocument();
+  ...
+});
 ```
 
 `getAllBy`
 - Use getAllBy queries when you expect multiple elements to match the query criteria. It throws an error if no elements are found that match the query.
 
 ```tsx
-const { getAllByTestId } = render(...)
-...
-expect(getAllByTestId('some-testing-id')).toHaveLength(2);
-...
+it('should test something', () => {
+  const { getAllByTestId } = render(...)
+  ...
+  expect(getAllByTestId('some-testing-id')).toHaveLength(2);
+  ...
+});
 ```
 
 `findAllBy`
 - Use findAllBy queries when handling asynchronous scenarios where you expect multiple elements to match the query criteria. It returns a promise that resolves to an array of elements once they are found or times out.
 
 ```tsx
-const { findAllByTitle } = render(...);
-...
-const elementsByTitle = await findAllByTitle('Some Title');
-expect(elementsByTitle).toHaveLength(2);
-...
+it('should test something', async () => {
+  const { findAllByTitle } = render(...);
+  ...
+  const elementsByTitle = await findAllByTitle('Some Title');
+  expect(elementsByTitle).toHaveLength(2);
+  ...
+});
 ```
 
 `queryAllBy`
 - Use queryAllBy queries when you expect to find zero or more elements that match the query criteria. It returns an empty array if no elements are found, making it suitable for optional or multiple elements.
 
 ```tsx
-const { queryAllByLabelText } = render(/*...*/);
-//...
-const elementsByLabelText = queryAllByLabelText('Some Label');
-expect(elementsByLabelText).toHaveLength(2);
+it('should test something', () => {
+  const { queryAllByLabelText } = render(...);
+  ...
+  const elementsByLabelText = queryAllByLabelText('Some Label');
+  expect(elementsByLabelText).toHaveLength(2);
+  ...
+});
 ```
 
 **Each type can have following sufixes**:
@@ -171,70 +195,102 @@ expect(elementsByLabelText).toHaveLength(2);
 - find by label or aria-label text content (getByLabelText, queryByLabelText, getAllByLabelText, queryAllByLabelText, findByLabelText, findAllByLabelText)
 
 ```tsx
-const { getByLabelText } = render(/*...*/);
-const elementByLabelText = getByLabelText('Label Text');
-expect(elementByLabelText).toBeInTheDocument();
+it('should test something', () => {
+  const { getByLabelText } = render(...);
+  ...
+  const elementByLabelText = getByLabelText('Label Text');
+  expect(elementByLabelText).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByPlaceholderText`
 - find by input placeholder value (getByPlaceholderText, queryByPlaceholderText, getAllByPlaceholderText, queryAllByPlaceholderText, findByPlaceholderText, findAllByPlaceholderText)
 
 ```tsx
-const { getByPlaceholderText } = render(/*...*/);
-const elementByPlaceholderText = getByPlaceholderText('Placeholder Text');
-expect(elementByPlaceholderText).toBeInTheDocument();
+it('should test something', () => {
+  const { getByPlaceholderText } = render(...);
+  ...
+  const elementByPlaceholderText = getByPlaceholderText('Placeholder Text');
+  expect(elementByPlaceholderText).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByText`
 - find by element text content (getByText, queryByText, getAllByText, queryAllByText, findByText, findAllByText)
 
 ```tsx
-const { getByText } = render(/*...*/);
-const elementByText = getByText('Element Text');
-expect(elementByText).toBeInTheDocument();
+it('should test something', () => {
+  const { getByText } = render(...);
+  ...
+  const elementByText = getByText('Element Text');
+  expect(elementByText).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByDisplayValue`
 - find by form element current value (getByDisplayValue, queryByDisplayValue, getAllByDisplayValue, queryAllByDisplayValue, findByDisplayValue, findAllByDisplayValue)
 
 ```tsx
-const { getByDisplayValue } = render(/*...*/);
-const elementByDisplayValue = getByDisplayValue('Displayed Value');
-expect(elementByDisplayValue).toBeInTheDocument();
+it('should test something', () => {
+  const { getByDisplayValue } = render(...);
+  ...
+  const elementByDisplayValue = getByDisplayValue('Displayed Value');
+  expect(elementByDisplayValue).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByAltText`
 - find by img alt attribute (getByAltText, queryByAltText, getAllByAltText, queryAllByAltText, findByAltText, findAllByAltText)
 
 ```tsx
-const { getByAltText } = render(/*...*/);
-const elementByAltText = getByAltText('Alt Text');
-expect(elementByAltText).toBeInTheDocument();
+it('should test something', () => {
+  const { getByAltText } = render(...);
+  ...
+  const elementByAltText = getByAltText('Alt Text');
+  expect(elementByAltText).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByTitle`
 - find by title attribute or SVG title tag (getByTitle, queryByTitle, getAllByTitle, queryAllByTitle, findByTitle, findAllByTitle)
 
 ```tsx
-const { getByTitle } = render(/*...*/);
-const elementByTitle = getByTitle('Title Text');
-expect(elementByTitle).toBeInTheDocument();
+it('should test something', () => {
+  const { getByTitle } = render(...);
+  ...
+  const elementByTitle = getByTitle('Title Text');
+  expect(elementByTitle).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByRole`
 - find by ARIA role (getByRole, queryByRole, getAllByRole, queryAllByRole, findByRole, findAllByRole)
 
 ```tsx
-const { getByRole } = render(/*...*/);
-const elementByRole = getByRole('button');
-expect(elementByRole).toBeInTheDocument();
+it('should test something', () => {
+  const { getByRole } = render(...);
+  ...
+  const elementByRole = getByRole('button');
+  expect(elementByRole).toBeInTheDocument();
+  ...
+});
 ```
 
 `ByTestId`
 - find by data-testid attribute (getByTestId, queryByTestId, getAllByTestId, queryAllByTestId, findByTestId, findAllByTestId)
 
 ```tsx
-const { getByTestId } = render(/*...*/);
-const elementByTestId = getByTestId('some-testing-id');
-expect(elementByTestId).toBeInTheDocument();
+it('should test something', () => {
+  const { getByTestId } = render(...);
+  ...
+  const elementByTestId = getByTestId('some-testing-id');
+  expect(elementByTestId).toBeInTheDocument();
+  ...
+});
 ```
