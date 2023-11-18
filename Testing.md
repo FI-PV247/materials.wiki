@@ -320,7 +320,58 @@ it('should test something', () => {
 - `@testing-library/react`
 - `@testing-library/user-event`
 
-TODO
+#### Setup
+```tsx
+import userEvent from '@testing-library/user-event'
+...
+it('should test something', () => {
+  const user = userEvent.setup();
+  ...
+```
+
+#### Options to test
+
+**Typing into Input Fields**
+- Simulate typing text into input fields.
+
+```tsx
+describe('Typing into input fields', () => {
+  it('should type text into input field', () => {
+    // Arrange
+    render(<input />);
+    const inputField = screen.getByRole('textbox');
+
+    // Act
+    userEvent.type(inputField, 'Hello, World!');
+
+    // Assert
+    expect(inputField).toHaveValue('Hello, World!');
+  });
+
+  // Add more specific scenarios related to typing
+});
+```
+
+**Clicking Buttons or Interactive Elements**
+- Trigger click events on buttons or other interactive elements.
+
+```tsx
+describe('Clicking buttons or interactive elements', () => {
+  it('should trigger click event on a button', () => {
+    // Arrange
+    render(<button onClick={() => console.log('Button clicked!')}>Click me</button>);
+    const button = screen.getByRole('button');
+
+    // Act
+    userEvent.click(button);
+
+    // Assert
+    expect(console.log).toHaveBeenCalledWith('Button clicked!');
+  });
+
+  // Add more specific scenarios related to clicking
+});
+```
 
 ### 4. End-to-End (E2E) Tests:
 - Purpose: Test the entire application flow from start to finish.
