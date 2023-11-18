@@ -103,7 +103,8 @@ getAllBy | throw | array | array | No
 findAllBy | throw | array | array | Yes
 queryAllBy | [] | array | array | No
 
-`getBy`: Use getBy queries when you expect a single element to match the query criteria. It throws an error if no matching element is found or if more than one element is found.
+`getBy`
+- Use getBy queries when you expect a single element to match the query criteria. It throws an error if no matching element is found or if more than one element is found.
 
 `findBy`
 - Use findBy queries when you're dealing with asynchronous actions, such as fetching data or delayed rendering. It returns a promise that resolves when the element matching the query is found or times out.
@@ -119,3 +120,21 @@ queryAllBy | [] | array | array | No
 
 `queryAllBy`
 - Use queryAllBy queries when you expect to find zero or more elements that match the query criteria. It returns an empty array if no elements are found, making it suitable for optional or multiple elements.
+
+Each type can have following sufixes:
+`ByLabelText`
+- find by label or aria-label text content (getByLabelText, queryByLabelText, getAllByLabelText, queryAllByLabelText, findByLabelText, findAllByLabelText)
+`ByPlaceholderText`
+- find by input placeholder value (getByPlaceholderText, queryByPlaceholderText, getAllByPlaceholderText, queryAllByPlaceholderText, findByPlaceholderText, findAllByPlaceholderText)
+`ByText`
+- find by element text content (getByText, queryByText, getAllByText, queryAllByText, findByText, findAllByText)
+`ByDisplayValue`
+- find by form element current value (getByDisplayValue, queryByDisplayValue, getAllByDisplayValue, queryAllByDisplayValue, findByDisplayValue, findAllByDisplayValue)
+`ByAltText`
+- find by img alt attribute (getByAltText, queryByAltText, getAllByAltText, queryAllByAltText, findByAltText, findAllByAltText)
+`ByTitle`
+- find by title attribute or SVG title tag (getByTitle, queryByTitle, getAllByTitle, queryAllByTitle, findByTitle, findAllByTitle)
+`ByRole`
+- find by ARIA role (getByRole, queryByRole, getAllByRole, queryAllByRole, findByRole, findAllByRole)
+`ByTestId`
+- find by data-testid attribute (getByTestId, queryByTestId, getAllByTestId, queryAllByTestId, findByTestId, findAllByTestId)
