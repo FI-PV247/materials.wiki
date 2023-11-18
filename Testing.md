@@ -107,12 +107,12 @@ Are returned by `render` function. **We have 6 types of queries**:
 
 -- | No Match | 1 Match | 1+ Match | Await?
 -- | -- | -- | -- | --
-getBy | throw | return | throw | No
-findBy | throw | return | throw | Yes
-queryBy | null | return | throw | No
-getAllBy | throw | array | array | No
-findAllBy | throw | array | array | Yes
-queryAllBy | [] | array | array | No
+getBy... | throw | return | throw | No
+findBy... | throw | return | throw | Yes
+queryBy... | null | return | throw | No
+getAllBy... | throw | array | array | No
+findAllBy... | throw | array | array | Yes
+queryAllBy... | [] | array | array | No
 
 `getBy`
 - Use getBy queries when you expect a single element to match the query criteria. It throws an error if no matching element is found or if more than one element is found.
