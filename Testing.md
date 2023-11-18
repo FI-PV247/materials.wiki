@@ -300,7 +300,7 @@ it('should test something', () => {
 - Implementation: Take snapshots (HTML + CSS) of the rendered component and compare them to previously stored snapshots to detect unintended changes.
 #### Technologies
 - `jest`
-- `@testing-library`
+- `@testing-library/react`
 #### Example
 Following code will store snapshost in a folder `__snapshots__`:
 ```tsx
@@ -311,3 +311,22 @@ it('should test something', () => {
   ...
 });
 ```
+### 3. Async Tests
+- Purpose: Test asynchronous behavior such as API calls, state updates or user interactions (clicking, typing...).
+- Focus: Verify the correctness of code that depends on asynchronous operations.
+- Implementation: Use techniques like mocking or async/await to handle asynchronous behavior in tests.
+#### Technologies
+- `jest`
+- `@testing-library/react`
+- `@testing-library/user-event`
+
+TODO
+
+### 4. End-to-End (E2E) Tests:
+- Purpose: Test the entire application flow from start to finish.
+- Focus: Simulate real user scenarios and interactions.
+- Implementation: Use tools like Cypress or Selenium to automate user interactions and verify the functionality of the application as a whole.
+### 5. Integration Tests:
+- Purpose: Test interactions between multiple components.
+- Focus: Ensure that different parts of the application work together seamlessly.
+- Implementation: Check how components interact and function together within a larger context or feature.
