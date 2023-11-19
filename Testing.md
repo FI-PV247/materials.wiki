@@ -302,6 +302,10 @@ it('should test something', () => {
   ...
 });
 ```
+#### Mocking
+Jest provides powerful mocking capabilities to simulate or replace functionality during testing. Here's an overview of Jest mocking:
+** TODO
+
 ### 2. Snapshot Tests
 - Purpose: Capture the visual representation of a component or UI.
 - Focus: Ensure that UI components don't unexpectedly change their appearance.
