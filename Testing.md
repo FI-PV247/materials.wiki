@@ -378,7 +378,6 @@ describe('Using act to manage component side effects', () => {
 
 **waitFor - Handling Asynchronous Operations**
 - is used for handling asynchronous operations in tests, especially for scenarios where the component updates asynchronously (like fetching data or delayed state changes). It waits for a provided condition to be true before moving on with assertions, ensuring that the test doesn't proceed until the expected condition is met.
-#### Options to test
 
 ```tsx
 describe('Using waitFor to handle asynchronous operations', () => {
@@ -414,6 +413,7 @@ describe('Using waitFor to handle asynchronous operations', () => {
 });
 ```
 
+#### Options to test
 **Typing into Input Fields**
 - Simulate typing text into input fields.
 
