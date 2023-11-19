@@ -30,9 +30,6 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
 - `@testing-library/react`
   - Is a testing utility focused on helping developers write tests.
   - Offers a set of functions to query and interact with rendered components.
-- `@testing-library/user-event`
-  - Is an extension of `@testing-library/react` that provides simulated user interactions, such as typing, clicking, and selecting, to mimic how real users interact with the application.
-  - It enhances testing by accurately simulating user behavior, ensuring a more realistic testing environment and better test coverage.
 - `jest-mock`
   - Is a feature within the Jest testing framework that allows developers to create mock versions of functions, modules, or objects during testing.
   - These mocks simulate the behavior of real code elements, enabling isolated testing and eliminating dependencies on external resources or complex functionalities.
@@ -312,13 +309,15 @@ it('should test something', () => {
 #### Technologies
 - `jest`
 - `@testing-library/react`
+#### Setup
+- Install dependencies and setup jest config as in Unit tests.
 #### Example
 Following code will store snapshost in a folder `__snapshots__`:
 ```tsx
 it('should test something', () => {
-  const { getByTestId } = render(...);
+  const { asFragment } = render(...);
   ...
-  expect(getByTestId('some-testing-id')).toMatchSnapshot();
+  expect(asFragment()).toMatchSnapshot();
   ...
 });
 ```
@@ -330,8 +329,12 @@ it('should test something', () => {
 - `jest`
 - `@testing-library/react`
 - `@testing-library/user-event`
+  - Is an extension of `@testing-library/react` that provides simulated user interactions, such as typing, clicking, and selecting, to mimic how real users interact with the application.
+  - It enhances testing by accurately simulating user behavior, ensuring a more realistic testing environment and better test coverage.
 
 #### Setup
+- Install dependencies and setup jest config as in Unit tests.
+- Import userEvent and use it like this:
 ```tsx
 import userEvent from '@testing-library/user-event'
 ...
