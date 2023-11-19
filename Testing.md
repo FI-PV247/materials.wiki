@@ -38,6 +38,17 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
   - These mocks simulate the behavior of real code elements, enabling isolated testing and eliminating dependencies on external resources or complex functionalities.
   - Mocks help in creating predictable and controlled testing scenarios, enabling thorough testing without relying on the actual implementation of certain functionalities or components.
 
+#### Setup
+
+Install devDependencies:
+```
+npm install --save-dev jest jest-mock @types/jest @types/node @testing-library/react @testing-library/user
+```
+Create `jest.config.ts` file in root folder:
+```
+TODO
+```
+
 #### Example of component:
 ```tsx
 import React, { FC } from 'react';
