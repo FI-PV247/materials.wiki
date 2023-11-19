@@ -344,10 +344,10 @@ it('should test something', () => {
 ```
 
 #### Notable functions
-##### act - Managing Component Side Effects
+**act - Managing Component Side Effects**
 -  is used to manage interactions with components, ensuring that state updates and side effects are correctly handled within tests. It wraps code that triggers updates to the component and helps in synchronizing component state with the test environment.
 
-#### waitFor - Handling Asynchronous Operations
+**waitFor - Handling Asynchronous Operations**
 - is used for handling asynchronous operations in tests, especially for scenarios where the component updates asynchronously (like fetching data or delayed state changes). It waits for a provided condition to be true before moving on with assertions, ensuring that the test doesn't proceed until the expected condition is met.
 #### Options to test
 
