@@ -373,6 +373,95 @@ describe('Clicking buttons or interactive elements', () => {
 });
 ```
 
+**Selecting Options in Dropdowns**
+- Simulate selecting options in dropdown/select elements.
+
+```tsx
+describe('Selecting options in dropdowns', () => {
+  it('should select an option in a dropdown', () => {
+    // Arrange
+    render(
+      <select>
+        <option value="apple">Apple</option>
+        <option value="orange">Orange</option>
+      </select>
+    );
+    const dropdown = screen.getByRole('combobox');
+
+    // Act
+    userEvent.selectOptions(dropdown, 'orange');
+
+    // Assert
+    expect(dropdown).toHaveValue('orange');
+  });
+
+  // Add more specific scenarios related to dropdown selections
+});
+```
+
+**Checking Checkboxes/Radio Buttons**
+- Trigger checkbox or radio button selections.
+
+```tsx
+describe('Checking checkboxes/radio buttons', () => {
+  it('should check a checkbox', () => {
+    // Arrange
+    render(<input type="checkbox" />);
+    const checkbox = screen.getByRole('checkbox');
+
+    // Act
+    userEvent.click(checkbox);
+
+    // Assert
+    expect(checkbox).toBeChecked();
+  });
+
+  // Add more specific scenarios related to checking checkboxes/radio buttons
+});
+```
+
+**Focusing Elements**
+- Simulate focusing elements.
+
+```tsx
+describe('Focusing elements', () => {
+  it('should focus an element', () => {
+    // Arrange
+    render(<input />);
+    const inputField = screen.getByRole('textbox');
+
+    // Act
+    userEvent.tab();
+
+    // Assert
+    expect(inputField).toHaveFocus();
+  });
+
+  // Add more specific scenarios related to focusing elements
+});
+```
+
+**Simulating Keyboard Events**
+- Trigger specific keyboard events.
+
+```tsx
+describe('Simulating keyboard events', () => {
+  it('should simulate keyboard events', () => {
+    // Arrange
+    render(<input />);
+    const inputField = screen.getByRole('textbox');
+
+    // Act
+    userEvent.type(inputField, '{arrowdown}');
+
+    // Assert
+    // Validate the effect of the keyboard event in your component
+  });
+
+  // Add more specific scenarios related to keyboard events
+});
+```
+
 ### 4. End-to-End (E2E) Tests:
 - Purpose: Test the entire application flow from start to finish.
 - Focus: Simulate real user scenarios and interactions.
