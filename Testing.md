@@ -347,9 +347,72 @@ it('should test something', () => {
 **act - Managing Component Side Effects**
 -  is used to manage interactions with components, ensuring that state updates and side effects are correctly handled within tests. It wraps code that triggers updates to the component and helps in synchronizing component state with the test environment.
 
+```tsx
+describe('Using act to manage component side effects', () => {
+  it('should use act to update component state', () => {
+    // Arrange
+    let count = 0;
+    const IncrementComponent = () => {
+      const [value, setValue] = useState(0);
+      const handleClick = () => setValue(value + 1);
+      count = value;
+
+      return <button onClick={handleClick}>{value}</button>;
+    };
+
+    // Act
+    act(() => {
+      render(<IncrementComponent />);
+    });
+
+    const button = screen.getByRole('button');
+    fireEvent.click(button);
+
+    // Assert
+    expect(count).toBe(1);
+  });
+
+  // Add more specific scenarios related to act
+});
+```
+
 **waitFor - Handling Asynchronous Operations**
 - is used for handling asynchronous operations in tests, especially for scenarios where the component updates asynchronously (like fetching data or delayed state changes). It waits for a provided condition to be true before moving on with assertions, ensuring that the test doesn't proceed until the expected condition is met.
 #### Options to test
+
+```tsx
+describe('Using waitFor to handle asynchronous operations', () => {
+  it('should use waitFor to wait for DOM element', async () => {
+    // Arrange
+    const AsyncComponent = () => {
+      const [loaded, setLoaded] = useState(false);
+
+      useEffect(() => {
+        setTimeout(() => {
+          setLoaded(true);
+        }, 1000);
+      }, []);
+
+      return <div>{loaded ? 'Loaded!' : 'Loading...'}</div>;
+    };
+
+    // Act
+    render(<AsyncComponent />);
+    const loadingElement = screen.getByText('Loading...');
+
+    // Assert & Wait
+    await waitFor(() => {
+      expect(loadingElement).toBeInTheDocument();
+    });
+
+    // Additional assertions once loading has finished
+    const loadedElement = screen.getByText('Loaded!');
+    expect(loadedElement).toBeInTheDocument();
+  });
+
+  // Add more specific scenarios related to waitFor
+});
+```
 
 **Typing into Input Fields**
 - Simulate typing text into input fields.
