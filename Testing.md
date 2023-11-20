@@ -1,5 +1,13 @@
 # Testing
 ![](https://programmerhumor.io/wp-content/uploads/2023/04/programmerhumor-io-testing-memes-programming-memes-5b1a553e6c791f7.jpg)
+## Important links
+- [React Testing Library Documentation](https://testing-library.com/docs/react-testing-library/intro)
+- [Queries - React Testing Library](https://testing-library.com/docs/queries/about/)
+- [waitFor - React Testing Library](https://testing-library.com/docs/dom-testing-library/api-async#waitfor)
+- [userEvent - React Testing Library](https://testing-library.com/docs/user-event/intro)
+To be honest, I am lazy to write tests... And because of this:
+- [Your best friend to generate tests](chat.openai.com)
+- [Your second best friend to generate tests](https://github.com/features/copilot)
 ## Motivation
 ### Why should you test your code in my opinion?
 - Does it do what is expected by a task?
