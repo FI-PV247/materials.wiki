@@ -304,7 +304,25 @@ it('should test something', () => {
 ```
 #### Mocking
 Jest provides powerful mocking capabilities to simulate or replace functionality during testing. Here's an overview of Jest mocking:
-** TODO
+
+**Mocking a props of a component**
+- When you want to test for example that some function has been called.
+```tsx
+// Component.tsx
+const Component = ({ buttonText, onClick}: ComponentProps) => (
+  <button onClick={onClick}>{buttonText}</button>
+);
+// Component.test.tsx
+const onClickMock = jest.fn();
+
+describe('<Component />', () => {
+  it('should call onClick on button click', () => {
+    const { getByText } = render(<Component buttonText="someText" onClick={onClickMock} />);
+    userEvent.click(getByText('someText'));
+    await waitFor(() => expect(onClickMock).toHaveBeenCalledTimes(1));
+  });
+});
+```
 
 ### 2. Snapshot Tests
 - Purpose: Capture the visual representation of a component or UI.
