@@ -325,8 +325,61 @@ describe('<Component />', () => {
 ```
 
 **Mocking an external function/hook**
-- When you want to mock return data of a function/hook
 - When you want to test that some function/hook has been called.
+
+```tsx
+// Component.tsx
+import { login } from '@/utils/login';
+
+const Component = ({ buttonText }: ComponentProps) => (
+  <button onClick={login}>{buttonText}</button>
+);
+// Component.test.tsx
+import { mocked } from 'jest-mock';
+
+import { login } from '@/utils/login';
+
+jest.mock('@/utils/login');
+const loginMock = mocked(login);
+
+describe('<Component />', () => {
+  it('should call onClick on button click', async () => {
+    const { getByText } = render(<Component buttonText="someText" />);
+    userEvent.click(getByText('someText'));
+    await waitFor(() => expect(loginMock).toHaveBeenCalledTimes(1));
+  });
+});
+```
+
+- When you want to mock return data of a function/hook
+
+```tsx
+// Component.tsx
+import { useUserData } from '@/hooks/useUserData';
+
+const Component = () => {
+  const { name } = useUserData();
+
+  return (
+    <div>{name}</div>
+  );
+};
+// Component.test.tsx
+import { mocked } from 'jest-mock';
+
+import { useUserData } from '@/hooks/useUserData';
+
+jest.mock('@/hooks/useUserData');
+const useUserDataMock = mocked(useUserData);
+
+describe('<Component />', () => {
+  it('should display correct name', () => {
+    useUserData.mockReturnValue({ name: 'someName' });
+    const { getByText } = render(<Component />);
+    expect(getByText('someName')).toBeInTheDocument();
+  });
+});
+```
 
 ### 2. Snapshot Tests
 - Purpose: Capture the visual representation of a component or UI.
