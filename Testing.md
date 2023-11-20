@@ -5,9 +5,12 @@
 - [Queries - React Testing Library](https://testing-library.com/docs/queries/about/)
 - [waitFor - React Testing Library](https://testing-library.com/docs/dom-testing-library/api-async#waitfor)
 - [userEvent - React Testing Library](https://testing-library.com/docs/user-event/intro)
+
 To be honest, I am lazy to write tests... And because of this:
-- [Your best friend to generate tests](chat.openai.com)
+- [Your best friend to generate tests](https://chat.openai.com)
 - [Your second best friend to generate tests](https://github.com/features/copilot)
+
+Always check what those friends generate for you. Every time you need to edit it a little bit.
 ## Motivation
 ### Why should you test your code in my opinion?
 - Does it do what is expected by a task?
