@@ -305,8 +305,8 @@ it('should test something', () => {
 #### Mocking
 Jest provides powerful mocking capabilities to simulate or replace functionality during testing. Here's an overview of Jest mocking:
 
-**Mocking a props of a component**
-- When you want to test for example that some function has been called.
+**Mocking a prop of a component**
+- When you want to test that some function has been called.
 ```tsx
 // Component.tsx
 const Component = ({ buttonText, onClick}: ComponentProps) => (
@@ -323,6 +323,10 @@ describe('<Component />', () => {
   });
 });
 ```
+
+**Mocking an external function/hook**
+- When you want to mock return data of a function/hook
+- When you want to test that some function/hook has been called.
 
 ### 2. Snapshot Tests
 - Purpose: Capture the visual representation of a component or UI.
