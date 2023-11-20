@@ -50,11 +50,38 @@ Testing isn't just about catching bugs; it's about building confidence, improvin
 
 Install devDependencies:
 ```
-npm install --save-dev jest jest-mock @types/jest @types/node @testing-library/react @testing-library/user
+npm install --save-dev jest jest-mock @types/jest @types/node @testing-library/react @testing-library/user @testing-library/jest-dom ts-jest jest-environment-jsdom
 ```
-Create `jest.config.ts` file in root folder:
+Run test init script
 ```
-TODO
+npx ts-jest config:init
+```
+Make sure that your `jest.config.ts` file looks like this:
+```
+const nextJest = require('next/jest');
+
+const createJestConfig = nextJest({
+	// Provide the path to your Next.js app to load next.config.js and .env files in your test environment
+	dir: './'
+});
+
+// Add any custom config to be passed to Jest
+/** @type {import('jest').Config} */
+const config = {
+	setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+	testEnvironment: 'jest-environment-jsdom',
+	preset: 'ts-jest',
+	verbose: true,
+  collectCoverageFrom: ['<rootDir>/src/**/*.ts?(x)'],
+  coverageReporters: ['text-summary', 'html', 'cobertura'],
+};
+
+// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
+module.exports = createJestConfig(config);
+```
+Add `setup.ts` to `tests` folder containing this:
+```
+import '@testing-library/jest-dom';
 ```
 
 #### Example of component:
