@@ -355,8 +355,9 @@ const onClickMock = jest.fn();
 
 describe('<Component />', () => {
   it('should call onClick on button click', async () => {
+    const user = userEvent.setup();
     const { getByText } = render(<Component buttonText="someText" onClick={onClickMock} />);
-    userEvent.click(getByText('someText'));
+    await user.click(getByText('someText'));
     await waitFor(() => expect(onClickMock).toHaveBeenCalledTimes(1));
   });
 });
@@ -382,8 +383,9 @@ const loginMock = mocked(login);
 
 describe('<Component />', () => {
   it('should call onClick on button click', async () => {
+    const user = userEvent.setup();
     const { getByText } = render(<Component buttonText="someText" />);
-    userEvent.click(getByText('someText'));
+    await user.click(getByText('someText'));
     await waitFor(() => expect(loginMock).toHaveBeenCalledTimes(1));
   });
 });
@@ -504,11 +506,14 @@ it('should test something', () => {
 - Install dependencies and setup jest config as in Unit tests.
 - Import userEvent and use it like this:
 ```tsx
-import userEvent from '@testing-library/user-event'
+import { waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 ...
-it('should test something', () => {
+it('should test something', async () => {
   const user = userEvent.setup();
   ...
+  await user.click(getByTestId(...));
+  await waitFor(() => expect(...).toHaveBeenCalledTimes(1));
 ```
 
 #### Notable functions
@@ -587,16 +592,17 @@ describe('Using waitFor to handle asynchronous operations', () => {
 
 ```tsx
 describe('Typing into input fields', () => {
-  it('should type text into input field', () => {
+  it('should type text into input field', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(<input />);
     const inputField = screen.getByRole('textbox');
 
     // Act
-    userEvent.type(inputField, 'Hello, World!');
+    await user.type(inputField, 'Hello, World!');
 
     // Assert
-    expect(inputField).toHaveValue('Hello, World!');
+    await waitFor(() => expect(inputField).toHaveValue('Hello, World!'));
   });
 
   // Add more specific scenarios related to typing
@@ -608,16 +614,17 @@ describe('Typing into input fields', () => {
 
 ```tsx
 describe('Clicking buttons or interactive elements', () => {
-  it('should trigger click event on a button', () => {
+  it('should trigger click event on a button', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(<button onClick={() => console.log('Button clicked!')}>Click me</button>);
     const button = screen.getByRole('button');
 
     // Act
-    userEvent.click(button);
+    await user.click(button);
 
     // Assert
-    expect(console.log).toHaveBeenCalledWith('Button clicked!');
+    await waitFor(() => expect(console.log).toHaveBeenCalledWith('Button clicked!'));
   });
 
   // Add more specific scenarios related to clicking
@@ -629,8 +636,9 @@ describe('Clicking buttons or interactive elements', () => {
 
 ```tsx
 describe('Selecting options in dropdowns', () => {
-  it('should select an option in a dropdown', () => {
+  it('should select an option in a dropdown', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(
       <select>
         <option value="apple">Apple</option>
@@ -640,10 +648,10 @@ describe('Selecting options in dropdowns', () => {
     const dropdown = screen.getByRole('combobox');
 
     // Act
-    userEvent.selectOptions(dropdown, 'orange');
+    await user.selectOptions(dropdown, 'orange');
 
     // Assert
-    expect(dropdown).toHaveValue('orange');
+    await waitFor(() => expect(dropdown).toHaveValue('orange'));
   });
 
   // Add more specific scenarios related to dropdown selections
@@ -655,16 +663,17 @@ describe('Selecting options in dropdowns', () => {
 
 ```tsx
 describe('Checking checkboxes/radio buttons', () => {
-  it('should check a checkbox', () => {
+  it('should check a checkbox', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(<input type="checkbox" />);
     const checkbox = screen.getByRole('checkbox');
 
     // Act
-    userEvent.click(checkbox);
+    await user.click(checkbox);
 
     // Assert
-    expect(checkbox).toBeChecked();
+    await waitFor(() => expect(checkbox).toBeChecked());
   });
 
   // Add more specific scenarios related to checking checkboxes/radio buttons
@@ -676,16 +685,17 @@ describe('Checking checkboxes/radio buttons', () => {
 
 ```tsx
 describe('Focusing elements', () => {
-  it('should focus an element', () => {
+  it('should focus an element', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(<input />);
     const inputField = screen.getByRole('textbox');
 
     // Act
-    userEvent.tab();
+    await user.tab();
 
     // Assert
-    expect(inputField).toHaveFocus();
+    await waitFor(() => expect(inputField).toHaveFocus());
   });
 
   // Add more specific scenarios related to focusing elements
@@ -697,13 +707,14 @@ describe('Focusing elements', () => {
 
 ```tsx
 describe('Simulating keyboard events', () => {
-  it('should simulate keyboard events', () => {
+  it('should simulate keyboard events', async () => {
     // Arrange
+    const user = userEvent.setup();
     render(<input />);
     const inputField = screen.getByRole('textbox');
 
     // Act
-    userEvent.type(inputField, '{arrowdown}');
+    await user.type(inputField, '{arrowdown}');
 
     // Assert
     // Validate the effect of the keyboard event in your component
