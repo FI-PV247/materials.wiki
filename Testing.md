@@ -6,7 +6,7 @@
 - [waitFor - React Testing Library](https://testing-library.com/docs/dom-testing-library/api-async#waitfor)
 - [userEvent - React Testing Library](https://testing-library.com/docs/user-event/intro)
 
-To be honest, I am lazy to write tests... And because of this:
+To be honest I am lazy to write tests... And because of this:
 - [Your best friend to generate tests](https://chat.openai.com)
 - [Your second best friend to generate tests](https://github.com/features/copilot)
 
@@ -388,6 +388,57 @@ describe('<Component />', () => {
     useUserData.mockReturnValue({ name: 'someName' });
     const { getByText } = render(<Component />);
     expect(getByText('someName')).toBeInTheDocument();
+  });
+});
+```
+
+#### Actions before and after a test or tests
+
+`beforeAll`, `afterAll`, `beforeEach`, and `afterEach` are Jest's built-in functions used to set up and tear down test environments or perform specific actions before or after tests. They help in maintaining clean and predictable test setups.
+
+- `beforeAll`: Runs once before all tests in a test suite.
+- `afterAll`: Runs once after all tests in a test suite.
+
+```tsx
+describe('Scoped test suite with beforeAll and afterAll', () => {
+  jest.mock('@hooks/useData');
+  const useDataMock = mocked('@hooks/useData');
+
+  beforeAll(() => {
+    useDataMock.mockReturnValue({ name: 'someName' });
+  });
+
+  afterAll(() => {
+    jest.unmock('@hooks/useData');
+  });
+
+  it('Test 1', () => {
+    // Test component that uses useData hook
+  });
+});
+```
+
+- `beforeEach`: Runs before each test in a test suite.
+- `afterEach`: Runs after each test in a test suite.
+
+```tsx
+describe('Scoped test suite with beforeEach and afterEach', () => {
+  let counter = 0;
+
+  beforeEach(() => {
+    counter += 1;
+  });
+
+  afterEach(() => {
+    counter = 0; // Reset the counter after each test
+  });
+
+  it('Test 1', () => {
+    expect(counter).toBe(1);
+  });
+
+  it('Test 2', () => {
+    expect(counter).toBe(1);
   });
 });
 ```
