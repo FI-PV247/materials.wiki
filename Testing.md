@@ -316,7 +316,7 @@ const Component = ({ buttonText, onClick}: ComponentProps) => (
 const onClickMock = jest.fn();
 
 describe('<Component />', () => {
-  it('should call onClick on button click', () => {
+  it('should call onClick on button click', async () => {
     const { getByText } = render(<Component buttonText="someText" onClick={onClickMock} />);
     userEvent.click(getByText('someText'));
     await waitFor(() => expect(onClickMock).toHaveBeenCalledTimes(1));
