@@ -21,14 +21,11 @@ Course attendance is mandatory. Each student is allowed to have:
 
 Students collect points for these activities:
 
-- Up to 21 points from tasks (9 x task for each week)
-- Up to 30 points from a team project
+- Up to 210 points from tasks (9 x task for each week)
+- Up to 250 points from a team project
 - Extra points for active students (especially clean/smart task solutions, activity during lectures, and in the communication discord)
 
-**Assessment:**
-
-- Z: 35 - 50+
-- N: 34 - 0
+At least 320 is required to pass the course.
 
 ## Weekly assignments
 
@@ -38,7 +35,7 @@ For (almost) every lecture there will be a weekly assignment for you to do. You 
 
 To work on assignments you need to have a GitHub account. We will be using Github Classroom for distributing and submitting the assignments.
 
-> **IMPORTANT!** When accepting first assignment you will be asked to authorize GitHub Classroom to access your account. You will also be asked to select your UCO from the list of students, so your GitHub account can be linked. If you don't see your UCO on the list or you somehow skip the step, please contact us so we can link it manually.
+> **IMPORTANT!** When accepting first assignment you will be asked to authorize GitHub Classroom to access your account. You will also be asked to select your UCO and name from the list of students, so your GitHub account can be linked. If you don't see your UCO on the list or you somehow skip the step, please contact us so we can link it manually.
 
 Each assignment will have an invitation link that should look like example below that will be sent via email
 
@@ -46,11 +43,11 @@ Each assignment will have an invitation link that should look like example below
 https://classroom.github.com/a/foogoo
 ```
 
-Accept the assignment and use the provided link to get to your repository. Instructions will be provided in `README.txt`. You should then clone the repository or you can also use Github's built in VS Code editor by pressing `.` or changing `.com` to `.dev` on repository dashboard (you can read more about this feature [here](https://docs.github.com/en/codespaces/developing-in-codespaces/web-based-editor))
+Accept the assignment and use the provided link to get to your repository. Instructions will be provided in `README.MD`. You should then clone the repository or you can also use Github's built in VS Code editor by pressing `.` or changing `.com` to `.dev` on repository dashboard (you can read more about this feature [here](https://docs.github.com/en/codespaces/developing-in-codespaces/web-based-editor))
 
 ### Submitting the finished assignment
 
-After accepting the assignment, apart from starter code and instructions, your repository should contain a **Feedback** pull request merging from `master` to a `feedback` branch. Push your change to `master` branch and when you are done [label](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels#applying-a-label) the **Feedback** PR with a `Submitted` label. Automatic pipeline will run that will build and lint your project. If the pipeline fails, you need to fix the errors and submit again.
+After accepting the assignment, apart from starter code and instructions, your repository should contain a **Feedback** pull request merging from `master` to a `feedback` branch. Push your change to `master` branch and when you are done [label](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels#applying-a-label) the **Feedback** PR with a `Submitted` label. There is an automatic pipeline to build & lint your project.
 
 There should be a successful submission **before** the deadline otherwise you will be penalized. Important timestamp is of you labeling the PR as `Submitted`.
 
@@ -66,8 +63,8 @@ Majority of points are awarded for the team project you will be working on near 
 
 ### Base requirements
 
-- Team of 2-3 students
-- README.md containing specification and scope of the project
+- Team of 3-4 students
+- README.MD containing specification and scope of the project
 - Access to source code
 - Presentation of the project (~10 min)
   - project overview and demo (~5 min)
