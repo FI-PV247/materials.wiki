@@ -27,7 +27,7 @@ Is a frontend developer with overlap into the backend as well, with more than th
 
 #### Adam Grygar
 
-[TBA]
+Was a frontend developer at InQool for 2 years and have recently switched to the backend. Together, he has 3 years of FE work experience.
 
 Other teachers that you can come into contact with are **Tadeáš Pavlík**, **Miroslav Janska**, and **Ladislav Burgr**.
 
