@@ -1,320 +1,406 @@
-> Next.js enables you to create full-stack Web applications by extending the latest React features, and integrating powerful Rust-based JavaScript tooling for the fastest builds.
+# Context cont., Async, Tanstack Query, Zod, Forms
 
-Next.JS is a powerful and versatile framework for building modern web applications with JavaScript and React. Developed by Vercel, Next.JS has quickly become one of the most popular tools in the world of web development. What sets Next.js apart is its unique approach to building web applications. It seamlessly combines the best of server-side rendering and client-side rendering, offering an exceptional developer experience while optimizing for performance.
+In this lesson, we will briefly return to Context to review how it works and how it is used. Then, we'll look at asynchronous functions and how to work with them in React. Next, we'll take a look at the Tanstack Query library to make working with data easier. We'll examine the Zod library and explain why we need runtime data validation. Finally, we'll look at forms and the React Hook Form library.
 
-## React vs Next.JS
+## Context
 
-React is a JavaScript library for building user interfaces. It focuses on the "view" part of the application and provides a component-based architecture for creating dynamic and interactive web applications.
+### Why global state
 
-Next.JS is a **framework** built on top of React. It extends React's capabilities to enable server-side rendering, routing, and other features, making it suitable for building **fullstack** web applications.
+While having components self-sufficient and not relying on their context is great, there are cases where you need to share some data across your whole application. Some examples may include user preferences, your app theme, translations, or backend data cache.
 
-### SSR & SEO
+### Prop drilling
 
-React primarily renders components on the client-side. React Server Components (RSC) were unveiled by the React team in December 2020. However, employing them with the vanilla React library isn't straightforward, as it necessitates supplementary configurations and setup. Since React is still mostly client-side, achieving robust SEO performance remains an issue. This is because an empty HTML page is transmitted to the client initially, and it's the responsibility of JavaScript to render the content.
+Let's say that our application must be translated into English and Czech. The whole application has to know whether to output Czech or English texts. Last but not least, we need a component allowing the user to switch between languages. If we did not use Context or other global state, we would have to pass the language information to all components that need it. This would mean that we would have to pass prop `language` from the root component to those that need it. This problem is called prop drilling and is one of the reasons why the global state is used.
 
-Next.js takes advantage of RSCs and enables server-side rendering. In fact, all components by default server components. This is a fundamentally different from React, as Next.js dispatches pre-rendered HTML, which is already populated with the correct data (fetched from the server, an API, a database, or any other source). This approach empowers the potential for achieving excellent SEO performance. Moreover, Next.js offers a metadata API that allows for configuring page-specific elements like titles, descriptions, and tags, further enhancing SEO capabilities.
+<img width="812" alt="lecture6-prop-drilling-diagram" src="https://github.com/FI-PV247/materials/assets/72815195/811abf48-983a-4767-99eb-d91ff658df5c">
 
-### Routing
+### createContext, Context.Provider, useContext
 
-To simulate routes in SPA React application, you need to use 3rd party libraries like React router or Tankstack router. Next.js, on the other hand, comes with a built-in routing system that allows you to create multi page applications with ease. It also supports dynamic routes, which are useful for creating pages that share the same layout but have different content.
+Three basic functions you need to know to use Context.
 
-### Data fetching
+![lecture6-context-overview](https://github.com/FI-PV247/materials/assets/72815195/4ede2c97-845c-4fa7-b8d0-1d48ccf7ee39)
 
-In React, data retrieval usually occurs on the client side, employing tools such as Axios or the `fetch` API. In Next.js, data can be fetched from both the client and the server. With React Server Components (RSC), you gain direct access to your resources, such as databases, directly within your component. This eliminates the need to wait for data to arrive from the server before rendering your page; instead, you have immediate access to the required data right within your component.
+### Multiple context providers
 
-### Different ways to render a page
+It is common for an application to need to define multiple global states. It is also the case that a library requires its context provider to be defined, and at the same time, we need to create our global context provider within the application. In this case, for clarity, it is useful to create a custom component that defines all global providers and then use this one provider in our application in the root component.
 
-We already know, how pure React application work. In NextJS, you have freedom to choose page rendering strategy per page.
+![lecture6-app-provider](https://github.com/FI-PV247/materials/assets/72815195/d04d367e-acb6-4dc7-89db-db042619da39)
 
-**Static site generation (SSG)** - page is rendered at build time. By default, NextJS will try to pre-render all your pages at build time (even if you have some server components with data fetching).
+> Interestingly, for example, the `SettingsProvider` component can use the context from `UserProvider`. We can use `AppProvider` in the root component of our application, with the rest of our application as `children`.
 
-**Server-side rendering (SSR)** - used to require the use of the getServerSideProps function for an entire page in Next.js, where all data had to be fetched on the server and then sent to the client. However, this approach had its drawbacks in terms of developer experience, as data might be required deep within the component tree, necessitating its passing down to the component. Moreover, if a server request took a significant amount of time, it could block the entire page from rendering, even if only a single component on the page needed that particular data. Starting from Next.js 13, React Server Components (RSC) provide a more granular solution, allowing data to be fetched on the component level, addressing these limitations.
+## Async
 
-**Incremental static regeneration (ISR)** - pages created using SSG are static, so their content doesn't change until you rebuild the whole application. But sometimes, you want the information on those pages to update regularly or when something specific happens. With ISR, you can set a schedule for when these updates should happen, or you can make them happen whenever you want. A good example is a blog page, where most of the content doesn't change often, but you might want to add new blog posts now and then.
+Asynchronous programming is a key component of modern JavaScript and React, allowing efficient processing of operations that may take a long time - for example, retrieving data from an API. Traditionally, callbacks were used in JS; now, async/await is used.
 
-## Routing fundamentals
+![lecture6-fetch-data-then](https://github.com/FI-PV247/materials/assets/72815195/504b629a-a433-42d5-9bae-e8fc8fe604f0)
 
-The skeleton of every application is routing. Unlike React, NextJS has built in file based routing. With NextJS v13, it is possible to define common layout for route segments, dynamic routes etc.
+> This is what data retrieval looked like before the advent of ES6 and async/await.
 
-### Terminology
+![lecture6-try-catch](https://github.com/FI-PV247/materials/assets/72815195/1e05413e-0843-44a6-bdbf-93638fb95d8f)
 
-<img width="1057" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/105f5d37-9d79-4bfd-906a-5cfbd2baa6a5">
+> This is what the equivalent code looks like using async/await.
 
-<img width="1011" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/02baabca-831c-498d-9b2a-b6a8ababc664">
+### Understanding of asynchronous javascript
 
-**URL segment** - part of the URL path delimited by slashes,
-**URL path** - Whole path that comes after the domain (composed segments)
+Javascript is a single-threaded language, which means it can only perform one operation at a time. The seemingly asynchronous behavior is achieved by using event loops and callbacks, which allow operations to be executed in the background and processed after completion. This concept is critical to understanding how asynchronous programming works in JS.
 
-### Pages vs App directory
+When javascript encounters an asynchronous operation, such as `setTimeout` or `fetch`, it passes that operation via BrowserAPI to the background where it is processed. Let's take a specific example:
 
-Before NextJS v13, the only way to define routes was to use `pages` directory, where with NextJS 13, new `app` directory was introduced. In this course, you should use the new app directory in most cases. However, it is still possible to use pages directory alongside with app directory, mainly due to backward compatibility.
+![lecture6-asynchronous-js](https://github.com/FI-PV247/materials/assets/72815195/0fe479e6-82d7-4785-b506-2bb3403d716f)
 
-### Roles of folders and files
+The flow of execution of this code will be as follows:
 
-NextJS has router based on folder structure. Each **folder** in a route represents a route segment. Each route segment is mapped to a corresponding segment in a URL path.
+- The `main` function is moved to the call stack.
 
-<img width="599" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/bf0cc4fb-6e10-4e68-9ca3-158959c0c7d5">
+- The first line is a call to the console.log function, which is not asynchronous, so it will execute immediately and print `A`.
 
-In order to create nested route such as `/dashboard/settings`, you need to nest folders inside each other.
+- On the second line is a call to `setTimeout`, which is asynchronous. This function uses BrowserAPI to delay the `delayed` function call by 0ms. After this time, the `delayed` function call will be added to the Task queue. However, this is already under the browser's control and does not block the main javascript thread, which continues without waiting for the asynchronous operation to complete.
 
-### File conventions
+- The third line is a call to the console.log function, which is not asynchronous, so it executes immediately and prints `C`
 
-Next.js provides a set of special files to create UI with specific behavior in nested routes:
+- The `main` function is removed from the call stack
 
-- **layout** - defines shared UI for a segment and its children. Every NextJS application has a root layout, which must include `<html>` and `<body>` tags. Here, you can for example define your context providers or `QueryClientProvider` for React Query.
-- **page** - defines unique UI for a route. For example if you want to have `/dashboard` route, you need to create first create a folder named `dashboard` and inside this folder create `page.tsx` to define UI for this route. Optionally, you can have also `layout.tsx` file inside this folder to wrap UI defined in `page.tsx` with some shared UI.
-- **loading** - your page is by default server component, that can optionally fetch some data, which can obviously take some time. In order to provide instant page for user, you can optionally define `loading.tsx` file, which will be display immediatelly, while your page is fetching data.
-- **not-found** - if you want to define custom 404 page, you can create `not-found.tsx` file, which will be displayed when user navigates to non existing route.
-- **error** - if you want to define custom error page, you can create `error.tsx` file, which will be displayed when error occurs during page rendering.
-- **template** - similar to layout, but it does not persist state between route changes.
-- **route** - inside `app/api`, you can define folders, which can then contain `route.ts` files, that defines server side API endpoint. For example you want to have GET endpoint `/api/users`, you need to create folder `users` inside `app/api` and inside this folder create `route.ts` file, which will container export function named `GET`.
+- The event loop detects that the call stack is empty and checks if there is any function in the task queue that should be executed. In this case, there is, so the function `delayed` is added to the call stack and executed, outputting `B`
 
-### Component Hierarchy
+> This example is called non-blocking, which means that the asynchronous operation does not block the main javascript thread and allows it to continue executing the code.
 
-<img width="1189" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/a497478b-ea1c-4efe-b3e9-c0e07151a142">
+[Here](https://www.jsv9000.app/?code=ZnVuY3Rpb24gbWFpbigpIHsNCiAgY29uc29sZS5sb2coJ0EnKTsNCiAgDQogIHNldFRpbWVvdXQoZnVuY3Rpb24gZXhlYygpIHsNCiAgICBjb25zb2xlLmxvZygnQicpOw0KICB9LCAwKTsNCiAgDQogIGNvbnNvbGUubG9nKCdDJyk7DQp9DQoNCm1haW4oKTs%3D) is a great web application visualizing JS execution process.
 
-Example of nested routes component hierarchy
+To learn more about asynchronous programming in JS, you can check out our older materials, linked [here](https://github.com/FI-PV247/materials/wiki/zOld-Async).
 
-<img width="1126" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/0518db91-98db-4255-b3df-953837fb10ce">
+### Blocking example
 
-### Colocation
+Without using asynchronous programming, it is possible to block a javascript thread and prevent the user from interacting with the application in any way. An example of a "blocking" function is the `wait` function, which blocks a javascript thread for a specified number of milliseconds. If we try to click another button on the page while waiting (executing a for loop), the page will appear unresponsive.
 
-Not only these specific files can occur inside app directory. You can create other files, that can be components, styles, utils, ... and colocate them with specific route. Routing system will ignore these files as long as they're not named with one of the special names. It might make sense, if you have a component, that is really specific for one route and you don't want to use it anywhere else, to not put it into shared components folder, but rather colocate it with specific route.
+![lecture6-blocking-button-wait](https://github.com/FI-PV247/materials/assets/72815195/8eccddce-9845-401d-929e-3cd9380e2120)
 
-> This is different from the pages directory, where any file in `pages` is considered a route.
+> In this case, clicking the `Click me to block main JS thread` button will block the javascript thread for 2 seconds. If we try to click the `Click me to log` button, the page will seemingly not respond at all.
 
-PROJECT ORGANIZATION
+What's going on:
 
-Apart from routing folder and file conventions, NextJS is unopinionated about how you organize and colocate your project files.
+- Clicking the `Click me to block main JS thread` button will block the javascript thread for 2 seconds. JS cannot receive other events, such as clicking another button during this time.
 
-**Private folders** - inside app directory, if you define folder starting with `_`, it will be ignored by routing system (example `_components`)
+- Once the `Click me to log` button is clicked, it is not possible to place this function in the event loop because it is blocked. However, the button click is not discarded but is logged to the browser's event queue.
 
-**Route groups**
+- After 2 seconds, the `wait` function completes and the event loop detects that there is a function in the event queue that should be executed. This function is added to the call stack and executed. This also means that if the user clicks the `Click me to log` button three times while waiting, for example, the function will also be executed 3 times despite the page appearing to be completely unresponsive.
 
-To organize routes without affecting the URL, create a group to keep related routes together. The folders in parenthesis will be omitted from the URL (e.g. (marketing) or (shop)).
+### Setting state in async functions
 
-<img width="921" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/391d0a81-0a79-4969-870c-10f596024fc0">
+It is common in React that we need to set the state of a component in an asynchronous function. For example, when retrieving data from the API, we want to put the `loading` state to `true` before we start loading the data and then to `false` again when the data is loaded. As we know from the lesson on state, if we call `setState` inside a function, the state change is not triggered immediately but only after the entire function is complete.
 
-- You can create a folder using parenthesis `(folderName)`, which indicates that this folder is for organizational purposes and should not be considered a route segment.
-- Route groups are not used only for colocation purposes. You can also use them to define shared layout for multiple routes. For example, if you want to have `/dashboard`, `/dashboard/overview` `/dashboard/settings` routes, all three routes need to share the same layout, but first two need to have another shared layout, which we don't want to be used for `settings`
+However, this is different for asynchronous functions. If we call `setState` in an asynchronous function, the state change is performed before the first occurrence of `await`. After the asynchronous function is complete, we can call `setState` again, which is executed after the entire function is complete. That is, all state changes that are called before the first `await` are executed before this `await`, and all state changes that are called after the `await` are executed after the entire function has been completed.
 
-<img width="589" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/d456d411-630b-481d-935c-fcc9705f0484">
+![lecture6-set-loading-async](https://github.com/FI-PV247/materials/assets/72815195/4b6d6765-c19e-4d4c-b84f-0870779f51f7)
 
-- Multiple root layouts - with the same approach as above, you can create multiple root layouts. Normally, when you route between pages, your app is not fully reloaded, NextJS uses something called Soft navigation. However, if you use more root layouts, NextJS will need to reload whole application, since each root layout defines it's own `<html>` tag.
+What happens step by step in this code:
 
-## Pages and layouts
+- The `onClick` function is executed when the button is clicked.
 
-You can define new page by creating `page.tsx` file inside some folder in app directory. All components (including page components) are by default server components. You can turn them into client components using `"use client"` directive at the very top of the file. As a server component, page can fetch data by simply making component `async` and awaiting some promise inside a component.
+- There is first a call to the `setLoading(true)` function, but that does not produce an immediate rerender. It only schedules the update state of the component.
 
-```js
-// `app/page.tsx` is the UI for the `/` URL
-export default function Page() {
-  return <h1>Hello, Home page!</h1>;
-}
-```
+- Execution of the function hits `await`.At this point, the JS engine releases control of the thread, allowing the browser to execute other tasks, such as updating the UI.
 
-```js
-export default async function Page() {
-  const response = await fetch('https://example.com/data');
-  const text = await response.text();
+- One UI update is scheduled thanks to `setLoading(true)`, which was called before `await`. So now the rerender takes place, and the browser displays "Loading...".
 
-  return <h1>Hello, {text}</h1>;
-}
-```
+- After 2 seconds have passed, the `onClick` function execution returns to the event loop and continues. Now `setLoading(false)` is called, which again schedules the component state update.
 
-### Layouts
+- Since this ends the `onClick` function, the rerender takes place and displays "Not loading" in the browser.
 
-A layout is UI that is shared between multiple pages. On navigation, layouts preserve state, do not re-render. Layouts can also be nested. It always accepts a `children` prop, which is the page or nested layout. Layout can be either server or client component. Root layout of NextJS application is required and must be server component. Optionally, route segments or route groups can have their own layout as well.
+### Error handling in async functions
 
-Layouts can also fetch data, if they are server components (obviously, you can also perform client side fetching using `useQuery` hook, if you mark layout as client component). It is not possible to pass data from layout to page (or children in general). However, you can use the same `fetch` function in both layout and page or any other child component and that `fetch` will be executed just once (more on this later).
+If an error occurs in an asynchronous function, it is necessary to catch it and deal with it somehow. Usually, errors are caught using a `try/catch` block, which allows you to see the error and deal with it in some way.
 
-```js
-export default function DashboardLayout({
-  children // will be a page or nested layout
+![lecture6-error-handling](https://github.com/FI-PV247/materials/assets/72815195/68f9ddf8-4785-4a17-89ff-536ef5e10fdc)
+
+> In this case, we just print the error to the console and return null from the function. However, we can work with the error in any way we want, for example, by displaying it to the user or logging it to the server. If we didn't use the try/catch block, the error would be displayed in the console, causing the whole application to crash.
+
+## Tanstack Query
+
+> Powerful asynchronous state management for TS/JS
+
+Tanstack Query is a library that makes it easy to work with asynchronous data, providing data retrieval, caching, synchronization and invalidation. Most JS frameworks don't come with an opinionated way to retrieve data or how to create or update data.
+
+### Why use Tanstack Query when I can get the data in useEffect and store it in a state?
+
+If, in our application, we just need to get data from the API and display it, it is still a good idea to use Tanstack Query. It doesn't matter that we don't need to use all the options like caching, polling, invalidation, retries, etc. The benefit is that we don't have to traditionally use useEffect and set the data to a state to get the data. It is straightforward to introduce a bug in this traditional approach, and if we want to treat it properly, we have to write a large amount of code that is already worthwhile to use Tanstack Query.
+
+![lecture6-fetch-useEffect](https://github.com/FI-PV247/materials/assets/72815195/e42c4aae-ebef-438c-af76-41963e6e7f4d)
+
+> In this case, the data acquisition looks fine at first glance. But there are +- 5 bugs!
+
+If you want to learn about all the problems this code has, check out this blog post from the developer of Tanstack Query: [Why do you need React Query](https://tkdodo.eu/blog/why-you-want-react-query)
+
+### Setup
+
+After installing the library, we need to register a `queryClient` to be available throughout our application, and we can use the library's hooks. A `QueryClient` is an object on which we can define some default options, such as how long to cache the data, how often to refetch the data, how to invalidate the data, etc. We then pass this client to `QueryClientProvider`, making it available to all application components.
+
+![lecture6-queryClient](https://github.com/FI-PV247/materials/assets/72815195/09faeb68-6c04-4ca0-bc5b-6df89300921b)
+
+### useQuery
+
+A `useQuery` is a hook used to retrieve data from an asynchronous source, such as retrieving data via an API. This hook has several parameters, the basic one being `queryKey`.
+
+**Query key**
+
+The `queryKey` defines the key under which the retrieved data will be cached. If two components access the data under the same key, they will only realistically retrieve it once, and the other component will use the cached data. The `queryKey` must be an array, and the reason for this is that we can form our keys hierarchically.
+
+For example, I have one queryKey to retrieve all users, which we define as `[users]`. We also have a custom `queryKey` for each user, which is defined as `["users", userId]`. In case we need to invalidate all users, we just need to call `queryClient.invalidateQueries(["users"])`, which invalidates all queryKeys that start with `["users"]`, including all queryKeys that are defined as `["users", userId]`.
+
+**Query function**
+
+The `queryFn` is a function that is called when the cache data cannot be retrieved. This function should return a Promise that resolves to the data we want to retrieve. This function can be, for example, a call to fetch, or a call to some function that gets data from another source.
+
+![lecture6-use-query](https://github.com/FI-PV247/materials/assets/72815195/9a477ac8-f0d7-4465-849b-cbcbf572aaa8)
+
+> In this case we have overridden the data retrieval from useEffect + useState to use `useQuery`.
+
+In an application, it is typical for multiple components to access data defined under a single queryKey. Therefore, it is customary to create a custom function for each query as a wrapper over `useQuery`, where all `queryOptions` are defined only once and all other components then access only their own hook.
+
+![lecture6-use-query-custom-hook](https://github.com/FI-PV247/materials/assets/72815195/19f11f27-3e60-475e-b66a-46299bad8489)
+
+> We extracted `queryFn` into a custom function and wrapped the whole `useQuery` into `useCategoryQuery`, which can be used by any component in the application.
+
+**data, isPending, isError, refetch**
+
+The most commonly used properties that `useQuery` returns are `data`, `isLoading`, `isError` and `refetch`.
+
+- The `data` is the actual data we retrieved in the `queryFn` we defined. They are typed as what we return in `queryFn`. They may also be undefined if the data has not yet been retrieved.
+
+- The `isPending`, `isError` are booleans that tell us if the data is already available or if there was an error while getting the data. These two booleans are important for typescript and inferring the data type. If `isPending` is false and `isError` is also untrue, typescript will correctly infer the data type, and we no longer need to check if `data` is undefined.
+
+![lecture6-use-query-typescript](https://github.com/FI-PV247/materials/assets/72815195/8be2ad42-965f-4064-aa16-aa4776135326)
+
+- The `refetch` function allows us to retrieve the data even though the data is cached. It is useful when we add a new category and need to retrieve all categories again with the newly added category. After successfully adding a category, we can call `refetch` on the query, which fetches all the categories to get the new data.
+
+**Invalidation, Refetching**
+
+Two very similar principles for getting fresh data. Invalidating a query is the process of marking the data as stale and the next time the data is accessed (some component on the screen uses useQuery on the invalidated query), the data is retrieved again. Conversely, refetching is the process of retrieving data using `queryFn` immediately when `refetch` is called, despite the fact that no component currently displayed on the screen needs the data.
+
+Invalidation or refetch is normally called via queryClient, not directly on query. In a component that is supposed to be able to invoke invalidation, we get a `queryClient` via `useQueryClient`, on which we can call `invalidateQueries` or `refetchQueries`.
+
+![lecture6-invalidate-refetch](https://github.com/FI-PV247/materials/assets/72815195/2462bfb3-fb7a-491b-9e77-1fb4d227be13)
+
+### useMutation
+
+Unlike queries, mutations are typically used to create/update/delete data or perform server side-effects. For this purpose, TanStack Query exports a `useMutation` hook. The only required option that needs to be passed to `useMutation` hook is `mutationFn`, which is a function that can accept single parameter and returns a Promise.
+
+![lecture6-mutation](https://github.com/FI-PV247/materials/assets/72815195/11f0a6e5-8b45-405a-a17b-fb9183c37fea)
+
+> Again, we directly extracted `useMutation` into a custom hook that any component in the application can use.
+
+**mutate, mutateAsync, isPending, isError, callbacks**
+
+The most commonly used properties that `useMutation` returns are `mutate`, `mutateAsync`, `isPending` and `isError`.
+
+- The `mutate` function allows us to call `mutationFn` to perform a mutation. This function can be called with a parameter that is passed to `mutationFn`. Notably, `mutationFn` must always accept at most one parameter. In case we want to pass more parameters to `mutationFn`, we have to wrap them in an object.
+
+```tsx
+async function createCategory({
+  category,
+  anotherParameter,
 }: {
-  children: React.ReactNode
-}) {
-  return (
-    <section>
-      {/* Include shared UI here e.g. a header or sidebar */}
-      <nav></nav>
+  category: string;
+  anotherParameter: string;
+}) { ... }
 
-      {children}
-    </section>
-  );
-}
-```
+function useCreateCategoryMutation() { ... }
 
-## Linking and Navigation
-
-By default, the browser performs a hard navigation between pages. This means the browser reloads the page and resets React state such as `useState` hooks in your app and browser state such as the user's scroll position or focused element. However, in Next.js, the App Router uses **soft navigation**. This means React only renders the segments that have changed while preserving React and browser state, and there is no full page reload.
-
-There are two ways to navigate between routes in Next.js:
-
-- Using the `Link` component
-- Using the `useRouter` hook
-
-### Link component
-
-It's built-in component that extends the HTML `<a>` tag to provide prefetching and client-side navigation between routes. It is **preferred** way to navigate between routes in NextJS.
-
-```js
-import Link from 'next/link';
-
-export default function Page() {
-  return <Link href="/dashboard">Dashboard</Link>;
-}
-```
-
-You might need to check, on what page the user currently is and want to mark Link as active. You can do that by using `usePathname` hook. As it is a hook, it must be used inside client component only.
-
-```js
-'use client';
-
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-
-export function Navigation() {
-  const pathname = usePathname();
+function Home({ category }: { category: string }) {
+  const mutation = useCreateCategoryMutation();
 
   return (
-    <nav>
-      <ul>
-        <li>
-          <Link className={`link ${pathname === '/' ? 'active' : ''}`} href="/">
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link
-            className={`link ${pathname === '/about' ? 'active' : ''}`}
-            href="/about"
-          >
-            About
-          </Link>
-        </li>
-      </ul>
-    </nav>
-  );
-}
-```
-
-There are other optional props you can pass to `<Link>`. See the [API reference](https://nextjs.org/docs/app/api-reference/components/link) for more.
-
-### useRouter hook
-
-This hook proves useful in various scenarios. You can use `useRouter` to programmatically navigate to different pages in response to user actions or other events. For example, when a user clicks a button and you want to take them to a new page after a certain action is completed.
-
-```js
-'use client';
-
-import { useRouter } from 'next/navigation';
-
-export default function Page() {
-  const router = useRouter();
-
-  return (
-    <button type="button" onClick={() => router.push('/dashboard')}>
-      Dashboard
+    <button
+      onClick={() =>
+        mutation.mutate({ category, anotherParameter: 'another parameter' })
+      }
+    >
+      Create category
     </button>
   );
 }
 ```
 
-### How does navigation and routing work
+- The `mutate` function takes not only the parameters that are sent to `mutationFn`, but also an object with several callbacks that are called if the mutation succeeds or fails. These callbacks are `onSuccess` and `onError`. The `onSuccess` is the right place to put the invalidation of another query, for example, since you know for sure that the data has been changed, and you need to reflect that in the UI. The `onError` is the right place to call the notification that something has failed, for example.
 
-PREFETCHING
+![lecture6-mutation-callbacks](https://github.com/FI-PV247/materials/assets/72815195/aa616496-167e-40c5-9072-6e562ae2eaad)
 
-Prefetching involves preloading a route in advance, behind the scenes, before the user actually accesses it. This offers the advantage that when a user clicks on a link, the page loads instantly because it was already prefetched. If the page is a server component that involves data fetching, the data is already retrieved in the background, making it instantly accessible when the user clicks the link.
+- `mutateAsync` is an alternative to `mutate`, except that here we have control over the Promis that returns `mutationFn`. In general, it is more recommended to stick with `mutate` with the proviso that we pass `onSuccess` or `onError` callbacks.
 
-Both Link component and useRouter hook allow to perform route prefetching. Link is prefetched, once page containing a Link is loaded and Link is visible in viewport. With useRouter hook, you can prefetch route using `router.prefetch` method.
+- The `isPending` and `isError` booleans tell us whether a mutation is in progress or an error occurred while performing the mutation. Based on these, we can update the UI, for example, by displaying a spinner or an error notification.
 
-NextJS prefetches every Link by default. You can turn it off by passing `prefetch={false}` prop to Link component. Prefetching behaviour is different based on route type:
+- As shown above, we can pass `callbacks` to the `mutate` function. Setting them directly at the `useMutation` hook definition level is also possible. Consequently, the way this works is that the `onSuccess` defined at the `useMutation` level is executed first, and if we define a second `onSuccess` at the `mutate` level, it is executed after the first `onSuccess` is completed.
 
-- Static route - page is prefetched and cached.
-- Dynamic route - only first `loading.tsx` file is prefetched and cached (if it exists).
+```tsx
+async function wait(ms: number) {
+  await new Promise((resolve) =>
+    setTimeout(() => {
+      console.log('Wait finished!');
+      resolve('ok');
+    }, ms),
+  );
+}
 
-CACHING
+async function createCategory(category: string) {
+  // Simulate a network request
+  await wait(1000);
 
-NextJS has in-memory client-side cache called the Router cache. Once user visited some page, whole route is cached (payload of RSC with data fetching). This is supposed to improve performance and reduce number of request and data transfer. We will talk about all of the caching layers later. For more information about router cache, see [documentation](https://nextjs.org/docs/app/building-your-application/caching#router-cache).
+  return 'ok';
+}
 
-> It's not possible to opt out of the Router Cache.
+function useCreateCategoryMutation() {
+  return useMutation({
+    mutationFn: createCategory,
+    onSuccess: () => {
+      // Neccessary to return Promise, if we want to wait for the Promise to be resolved!
+      return wait(1000);
+    },
+  });
+}
 
-... which is big problem and a lot of developers are complaining about it. Basically if you visited a page, where you have list of items and then you go to another page, where you're able to add a new item and after adding it, you navigate back to page, where you see list of items, you will get cached route, without new item (even that the page listing all items is server component and has setup fetching data per-request).
-
-PARTIAL RENDERING
-
-Partial rendering means only the route segments that change on navigation re-render on the client, and any shared segments are preserved.
-
-## Dynamic routes
-
-When you don't know the exact segment names ahead of time and want to create routes from dynamic data, you can use Dynamic Segments that are filled in at request time or prerendered at build time.
-
-A Dynamic Segment can be created by wrapping a folder's name in square brackets: `[folderName]`. For example, `[id]` or `[slug]`
-
-Dynamic segments are passed as the `params` prop to layout, page, route and generateMetadata functions.
-
-Think about a blog website. You want a separate page for each blog post. The layout of each page is the same, except for the actual blog content. So, you can set up a dynamic route for these pages to handle different blog posts.
-
-<img width="881" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/d9875822-4c9f-45e5-9441-60b5d16befc1">
-
-```js
-type BlogPostPageProps = {
-  params: {
-    slug: string
-  }
-};
-
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const response = await fetch(`https://example.com/posts/${params.slug}`);
-  const post = await response.json();
+function Home({ category }: { category: string }) {
+  const mutation = useCreateCategoryMutation();
 
   return (
-    <div>
-      <h1>{post.title}</h1>
-    </div>
+    <button
+      onClick={() =>
+        mutation.mutate(category, {
+          onSuccess: () => {
+            console.log('onSuccess inside mutation.mutate');
+          },
+        })
+      }
+    >
+      Create category
+    </button>
   );
 }
 ```
 
-### Generate Static Params
+In the `useMutation` hook, it is useful to define the invalidation of another query in `onSuccess`.Then in `mutate` it is better to define only some UI changes or component-specific things.
 
-The `generateStaticParams` function can be used in combination with dynamic route segments to statically generate routes at build time instead of on-demand at request time.
+## Zod
 
-In certain situations, you might need to utilize dynamic route segments while having advance knowledge of the routes you want to define. For instance, if you have five distinct posts and intend to create a unique page for each of them, you can employ the `generateStaticParams` function to precompute and generate these routes during the build process.
+Typescript helps us in application development by allowing us to define types for all our variables, functions, components, etc. This way we can expose a lot of bugs that would otherwise become apparent while the application is running.
 
-```js
-export async function generateStaticParams() {
-  const response = await fetch('https://.../posts');
-  const posts = await response.json();
+However, Typescript does not help us with runtime data validation, which means that if we have a variable that is supposed to be, for example, a string, but during the runtime of the application, it happens to have a number in it, Typescript will not detect this error. In other words, if we define the result of some `query` as returning a `string` in this way:
 
-  return posts.map(post => ({
-    slug: post.slug
-  }));
+```ts
+async function getCategory(category: string) {
+  ...
+
+  return data as string
 }
 ```
 
-Using `dynamicSegments` property, you can specify, what should happen if unknown slug is provided:
+We can work with the fact that the result of this `query` is of type `string`.However, if the result of this `query` happens to be of a different type, for example `number`, typescript will not detect this error.
 
-- **true**: (default) Dynamic segments not included in generateStaticParams are generated on demand.
-- **false**: Dynamic segments not included in generateStaticParams will return a 404
+Generally speaking, typescript does not help us check for data that arrives at runtime from external sources such as APIs or user input.
 
-```js
-export const dynamicParams = true;
+The `zod` library is used for exactly these purposes, specifically runtime data validation. Using this library, we can define a schema, similar to how we define types, and then validate data that comes in from various sources at runtime through this schema.
 
-export async function generateStaticParams() {
-  return [...]
+```ts
+const schema = z.string();
+
+async function getCategory(category: string) {
+  ...
+
+  return schema.parse(data);
 }
 ```
 
-### Catch-all Segments
+> Typescript can also efficiently infer the `schema.parse(data)` result type and mark the return function as a `Promise<string>` type.
 
-Dynamic Segments can be extended to catch-all subsequent segments by adding an ellipsis inside the brackets `[...folderName]`.
+**parse**
 
-<img width="936" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/9971734b-c49b-4bae-be52-775d0f14ab5a">
+We can call the `parse` function on any defined schema, passing the data we want to validate to this function. If the data matches the schema, the function returns the data; otherwise, it throws an error. An alternative is the `safeParse` function, which does not immediately throw an error but provides information about whether the validation was successful.
 
-This is a common approach when working with authentication using the NextAuth library. More specifically, NextAuth relies on numerous API routes that you must incorporate into your application. While the library already includes these API routes, you must instruct your application to direct any requests to NextAuth's API routes to be processed by the NextAuth library. You can achieve this by establishing a catch-all route.
+The error itself, which the `parse` function throws, makes it easy for the developer to read and quickly see where the error occurred in validating the data.
 
-<img width="1186" alt="image" src="https://github.com/FI-PV247/materials/assets/72815195/b708b5af-88eb-4c62-9892-a94d242da382">
+![lecture6-zod-error](https://github.com/FI-PV247/materials/assets/72815195/ed0ba7a3-6fbd-4c78-b4c0-e2f921f366ab)
 
-## Metadata
+> In this case, the schema was expecting to get a string, but instead got a number.
+
+It is possible to define arbitrarily complex types. It is also possible to create a Typescript type from a Zod schema, which we can further use in the application. At the same time, it's linked, so if we modify the schema, the Typescript type is also automatically modified.
+
+![lecture6-zod-infer](https://github.com/FI-PV247/materials/assets/72815195/c6cfa603-0c68-4036-be06-c2e30d9f836b)
+
+## Forms
+
+Forms are one of the essential components of most web applications. We have worked with forms during the semester but in an elementary form. There are two primary types of form - controlled and uncontrolled.
+
+### Controlled vs uncontrolled forms
+
+A controlled form is one where we have control over all the values in the form. This means that all values in the inputs are defined by `value` and all changes to the values are captured by the `onChange` event.
+
+![lecture6-example-controlled-form](https://github.com/FI-PV247/materials/assets/72815195/a89d81ae-f9ef-426b-8aad-bdb0fc168cfe)
+
+> In this example we have a controlled form where we have control over the `name` value in `<input />`. We hold the value in a state where we update this state every time we change it using the `setName` function.
+
+![lecture6-example-uncontrolled-form](https://github.com/FI-PV247/materials/assets/72815195/3df1601f-84c1-47c6-9c68-a66e71fec9ce)
+
+> In this example, we have an uncontrolled form where we have no control over the `name` value in `<input />`. We retrieve the value via event after submitting the form. As we can see, without proper event typing, TypeScript will not be happy with this entry
+
+![lecture6-example-uncontrolled-form-ref](https://github.com/FI-PV247/materials/assets/72815195/76e86d46-0a6b-4293-819b-3dbf55031360)
+
+> This is the second example of the uncontrolled form, where we define our own reference for `<input />` using the `useRef` hook. We then use the `onSubmit` function to pull the value from this reference.
+
+In all cases, if we had multiple fields, we would have to perform validation over individual values, react dynamically to changes in individual field values, etc., and it would be tough to scale these solutions. That's why libraries for implementing forms were created, where the most popular ones are Formik and React Hook Form. In this tutorial, we will be looking at React Hook Form.
+
+## React Hook Form
+
+React Hook Form (RHF) helps us to reduce the amount of code along with reducing the number of unwanted rerenders. We, as developers, can decide which field needs to be rerendered and which does not. By default, no field will be rerendered, and thus, RHF works as an uncontrolled form.
+
+After installing this library, we need to create a form instance using the `useForm` hook. This does not necessarily take any options. When used with TypeScript, defining the type of fields the form will contain is useful.
+
+**useForm - defaultValues, resolver**
+
+These two options are commonly used. The `defaultValues` option defines the default values for the fields in the form. The `resolver` function is when the form is submitted and validates all fields. RHF is often used with `zod`, where we define a form schema using Zod and then pass this resolver as an option to `useForm` using the `zodResolver` adapter.
+
+![lecture6-useForm](https://github.com/FI-PV247/materials/assets/72815195/79c15e86-7c69-435d-86db-87ce65c4a580)
+
+> In this example, we create a form instance that we define with only one field, `name`. This field has a default value of `""` and will be validated using the `from` schema as a string.
+
+**register, handleSubmit**
+
+We need two functions from the `form` instance - `handleSubmit` and register` to create a basic form.
+
+- The `handleSubmit` function wraps the call to our own `onSubmit` function. It ensures that the resolver is called before our `onSubmit` is called to validate all the fields. If the validation is successful, `onSubmit` is called; if not, errors are displayed.
+
+- The `register` function is used to register a field to a form. This function takes several parameters; the first is the name of the field we want to register, and the second is an options object. Options include `required`, which tells us that this field is required.
+
+![lecture6-form-submit-register](https://github.com/FI-PV247/materials/assets/72815195/e0380ca5-83d5-4096-a822-27a18ef9ec8f)
+
+**FormProvider, formState, useWatch/watch, control**
+
+The `FormProvider` component is often used to pass all `form` methods to all its `children` via Context. If we have our own form field components, they just need to be wrapped by this Provider, and they can then access the form methods via `useFormContext` and other hooks that RHF provides.
+
+The `formState` contains various form state information such as `isDirty`, `isSubmitting`, `errors`, etc.
+
+The `useWatch` is a hook that allows us to track changes to the field's value. We can use this hook if we need to react to a field value change in a component. It is also important to note that the hook will re-render this field every time the field changes.
+
+- An interesting custom hook is this `useFormValues`, which keeps track of all the form fields. If hooked, the component will update whenever any value of any field in the form changes.
+
+  ```tsx
+  const useFormValues = () => {
+    const { getValues } = useFormContext();
+
+    return {
+      ...useWatch(), // subscribe to form value updates
+      ...getValues(), // always merge with latest form values
+    };
+  };
+  ```
+
+The `control` in combination with the `Controller` component is used in case we have our own field component that we want to register in the form.
+
+![lecture6-form-example](https://github.com/FI-PV247/materials/assets/72815195/d0169353-615f-4a3e-9964-6fcf4fe9b9eb)
+
+> In this example, they wrapped the entire form in a `FormProvider`, which allowed the use of hooks like `useFormContext`. We also created a custom `CustomInput` component that does not register the field using `register`, but uses a `Controller` component and a `control` component that we got from `useFormContext`. In `CustomInput` we also added `watch` to the value of `name`, whereby we can change the component's behavior based on the value of `name`.
+
+## Next lecture
+
+In the next lesson, we will introduce the Next.js framework and explain its essential operation, file-based routing, differences and advantages over React itself, rendering strategies, and more.
+
+## Assignment
+
+This week your task will be to implement a more complex 4 page application where you will need to display, update and create data using APIs and forms.
