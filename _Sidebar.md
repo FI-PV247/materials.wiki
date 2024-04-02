@@ -5,7 +5,7 @@
 1. ### [[State and Hooks]]
 1. ### [[React hooks, refs and table]]
 1. ### [[Async & Forms]]
-1. ### [[Next.js - Loading UI & Streaming, API routes, RSC]]
+1. ### [[Next.js The React Framework]]
 1. ### [[Next.js - Caching & DB]]
 1. ### [[Auth, Metadata, Deployment]]
 1. ### [[Testing]]
