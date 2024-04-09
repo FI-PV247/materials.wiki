@@ -6,6 +6,6 @@
 1. ### [[React hooks, refs and table]]
 1. ### [[Async & Forms]]
 1. ### [[Next.js The React Framework]]
-1. ### [[Next.js - Caching & DB]]
+1. ### [[Next.js Suspense, Streaming, React Server Components]]
 1. ### [[Auth, Metadata, Deployment]]
 1. ### [[Testing]]
