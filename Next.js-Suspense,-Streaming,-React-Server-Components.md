@@ -266,11 +266,10 @@ It may seem that it is no longer possible to use all the technologies needed for
 
 Even though data retrieval is now more preferred on the server using asynchronous RSCs in Next.js, retrieving data from the client as before is possible. For Tanstack query to work correctly, it is necessary to define a `QueryClientProvider` at the top level of the application. Of course, this **doesn't** mean that the entire application will have to be implemented using only Client components. Using the same principle as in the `Counter` component example, we wrap the whole application with all the necessary providers, with the possibility of using RSC components further within the application.
 
-
 ## Next lecture
 
 In the next lesson, we'll look at other things about Next.js. Specifically, the ability to create custom API endpoints in our application. We'll talk about what route segments are used for, explain the complex issue of caching and the possibility of invalidating each caching layer. Finally, we'll look at how to create a database and work with it in Next.js.
 
 ## Assignment
 
-TBA
+This week your task is to implement an application that will allow CRUD operations over a movie database. The retrieval of movie data will be exclusively via asynchronous RSC. Create, update, and delete will be via the API by default.
